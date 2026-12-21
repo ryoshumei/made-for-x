@@ -38,12 +38,17 @@ export default function ProgressBar({
 
   return (
     <div className="flex flex-col gap-5">
-      <div>
-        <p className="text-base font-bold text-ink" role="status">
-          {message}
-        </p>
+      <div className="on-frame rounded-control px-4 py-4">
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="text-base font-bold text-sign" role="status">
+            {message}
+          </p>
+          <p className="tnum shrink-0 text-sm text-frame-ink-2">
+            {finishing ? '最終処理中...' : `予想残り時間: ${Math.ceil(remaining)}秒`}
+          </p>
+        </div>
         <div
-          className="mt-3 h-3 overflow-hidden rounded-[3px] bg-sign"
+          className="mt-3 h-2.5 overflow-hidden rounded-[2px] bg-white/15"
           role="progressbar"
           aria-label={message}
           aria-valuemin={0}
@@ -51,13 +56,10 @@ export default function ProgressBar({
           aria-valuenow={Math.round(progress)}
         >
           <div
-            className="h-full bg-sign-ink transition-[width] duration-200 ease-linear"
+            className="h-full bg-sign transition-[width] duration-200 ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <p className="tnum mt-2 text-sm text-ink-3">
-          {finishing ? '最終処理中...' : `予想残り時間: ${Math.ceil(remaining)}秒`}
-        </p>
       </div>
       {additionalContent}
     </div>

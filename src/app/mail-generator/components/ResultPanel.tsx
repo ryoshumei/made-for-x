@@ -1,8 +1,11 @@
 'use client';
 
-import { forwardRef, useState, type ReactNode } from 'react';
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, CircleAlert, Copy, RotateCcw } from 'lucide-react';
 import Step, { type StepState } from '@/components/ui/Step';
+
+// Layout effect on the client (no flash), plain effect during SSR.
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export const EXAMPLES = {
   email: `件名：打ち合わせ日程のご相談
@@ -74,6 +77,21 @@ const ResultPanel = forwardRef<HTMLElement, ResultPanelProps>(function ResultPan
   ref
 ) {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
+  const textRef = useRef<HTMLTextAreaElement>(null);
+
+  // The result box grows with its text (floor of about six lines), so a short
+  // reply is not lost in a tall empty box and a long email needs no inner scroll.
+  useIsomorphicLayoutEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight + 2}px`;
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [result, status]);
 
   const handleCopy = async () => {
     try {
@@ -132,9 +150,10 @@ const ResultPanel = forwardRef<HTMLElement, ResultPanelProps>(function ResultPan
               {textareaLabel}
             </label>
             <textarea
+              ref={textRef}
               id="result"
-              rows={12}
-              className="block min-h-[16rem] w-full resize-y border-0 bg-transparent p-4 text-[0.9375rem] leading-[1.85] text-ink placeholder:text-ink-3 focus-visible:outline-offset-[-3px] sm:p-5"
+              rows={6}
+              className="block min-h-[13rem] w-full resize-none overflow-hidden border-0 bg-transparent p-4 text-[0.9375rem] leading-[1.85] text-ink placeholder:text-ink-3 focus-visible:outline-offset-[-3px] sm:p-5"
               value={result}
               onChange={(e) => onResultChange(e.target.value)}
               placeholder={placeholder}

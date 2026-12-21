@@ -45,23 +45,26 @@ export default function QuickActionTags({
   };
 
   return (
-    <div role="group" aria-labelledby={labelId}>
-      <p id={labelId} className="mb-1.5 text-sm text-ink-3">
-        例から選ぶ
-      </p>
-      <div className="flex flex-wrap gap-1.5 sm:gap-2">
-        {tags.map((tag) => (
-          <button
-            key={tag.id}
-            type="button"
-            onClick={() => handleTagClick(tag)}
-            disabled={disabled}
-            className="chip px-2.5 sm:px-3.5"
-          >
-            {tag.label}
-          </button>
-        ))}
-      </div>
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+    >
+      <span id={labelId} className="shrink-0 pr-1 text-sm text-ink-3">
+        <span aria-hidden="true">例</span>
+        <span className="sr-only">例から選ぶ</span>
+      </span>
+      {tags.map((tag) => (
+        <button
+          key={tag.id}
+          type="button"
+          onClick={() => handleTagClick(tag)}
+          disabled={disabled}
+          className="chip shrink-0 px-2.5 sm:px-3.5"
+        >
+          {tag.label}
+        </button>
+      ))}
     </div>
   );
 }

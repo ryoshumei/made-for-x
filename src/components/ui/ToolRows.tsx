@@ -30,11 +30,12 @@ export default function ToolRows({ label = 'ツール一覧' }: { label?: string
                 </span>
                 <span className="mt-1.5 block text-[0.9375rem] leading-relaxed">{tool.does}</span>
               </span>
-              <ArrowRight
-                className="h-6 w-6 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
-                strokeWidth={2.5}
+              <span
+                className="picto h-10 w-10 transition-transform duration-150 group-hover:translate-x-1 group-hover:bg-sign group-hover:text-sign-ink"
                 aria-hidden="true"
-              />
+              >
+                <ArrowRight className="h-5 w-5" strokeWidth={2.5} />
+              </span>
             </Link>
             {tool.extras && (
               <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 pl-1 text-sm font-semibold">

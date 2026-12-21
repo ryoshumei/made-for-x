@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CircleAlert, Download, Info, Trash2, TriangleAlert } from 'lucide-react';
+import { ChevronDown, CircleAlert, Download, Info, Trash2, TriangleAlert } from 'lucide-react';
 import { useKoreaVisaStore } from '@/lib/korea-visa/form/state';
 import { useFilledPdf } from '@/lib/korea-visa/fill/useFilledPdf';
 import { FormView } from './FormView';
@@ -90,28 +90,39 @@ export function KoreaVisaTool() {
             本ツールは非公式の入力補助ツールであり、韓国政府・大使館・領事館とは一切関係ありません。
             / Unofficial helper tool — not affiliated with the Korean government or any consulate.
           </p>
-          <p>
-            <a
-              href={OFFICIAL_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-ink underline decoration-ink-3/60 hover:decoration-ink"
-            >
-              最新の公式様式はこちらで確認 / Verify the current official form here
-              (overseas.mofa.go.kr)
-            </a>
-          </p>
-          <p className="text-xs leading-relaxed text-ink-3">
-            {FORM_VERSION_JA} / {FORM_VERSION_EN}{' '}
-            <a
-              href={FORM_REFERENCE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-ink-2 underline decoration-ink-3/60 hover:decoration-ink"
-            >
-              参照元 / Reference
-            </a>
-          </p>
+          <details className="group">
+            <summary className="inline-flex min-h-[32px] cursor-pointer list-none items-center gap-1.5 font-medium text-ink underline decoration-ink-3/60 [&::-webkit-details-marker]:hidden">
+              最新の公式様式と収録版 / Official form &amp; bundled version
+              <ChevronDown
+                className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="mt-1.5 space-y-1.5">
+              <p>
+                <a
+                  href={OFFICIAL_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ink underline decoration-ink-3/60 hover:decoration-ink"
+                >
+                  最新の公式様式はこちらで確認 / Verify the current official form here
+                  (overseas.mofa.go.kr)
+                </a>
+              </p>
+              <p className="text-xs leading-relaxed text-ink-3">
+                {FORM_VERSION_JA} / {FORM_VERSION_EN}{' '}
+                <a
+                  href={FORM_REFERENCE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ink-2 underline decoration-ink-3/60 hover:decoration-ink"
+                >
+                  参照元 / Reference
+                </a>
+              </p>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -209,7 +220,10 @@ export function KoreaVisaTool() {
               }`}
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              {clearArmed ? '本当に削除しますか？ / Sure?' : 'すべてクリア / Clear all'}
+              <span className="sm:hidden">{clearArmed ? '本当に削除？' : 'クリア'}</span>
+              <span className="hidden sm:inline">
+                {clearArmed ? '本当に削除しますか？ / Sure?' : 'すべてクリア / Clear all'}
+              </span>
             </button>
             <button
               type="button"

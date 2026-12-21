@@ -66,7 +66,7 @@ export default function Dialog({
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className="relative max-h-[92vh] w-full animate-band-in overflow-y-auto rounded-t-panel border border-rule bg-panel text-ink shadow-[0_24px_64px_-12px_rgb(0_0_0_/_0.45)] focus:outline-none sm:max-w-lg sm:rounded-panel"
+        className="relative max-h-[92vh] w-full animate-band-in overflow-y-auto rounded-t-panel border border-rule bg-panel text-ink focus:outline-none sm:max-w-lg sm:rounded-panel"
       >
         {children}
       </div>

@@ -41,7 +41,9 @@ export default function ReplyForm() {
     hasResult &&
     generatedFor?.text === formData.text &&
     generatedFor?.receivedMail === formData.receivedMail;
-  const step1: StepState = hasMail || hasText ? 'done' : 'current';
+  // Pasting the received mail is optional: done only when it is there,
+  // receded (not checked) when the visitor skips straight to step 2.
+  const step1: StepState = hasMail ? 'done' : hasText ? 'todo' : 'current';
   const step2: StepState =
     isLoading || (hasText && !fresh) || (hasMail && !hasText)
       ? 'current'
@@ -62,7 +64,7 @@ export default function ReplyForm() {
   // Generate reply
   const handleGenerateReply = async () => {
     if (!formData.text.trim()) {
-      setFieldError('返信の要点を入力してください。');
+      setFieldError('入力してください');
       textRef.current?.focus();
       return;
     }
@@ -117,7 +119,7 @@ export default function ReplyForm() {
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
       <form
-        className="flex min-w-0 flex-col gap-8 sm:gap-9"
+        className="flex min-w-0 flex-col gap-7 sm:gap-9"
         method="post"
         action=""
         onSubmit={(e) => {
@@ -131,7 +133,7 @@ export default function ReplyForm() {
         <Step
           n={1}
           state={step1}
-          title="受信したメールを貼り付け"
+          title="受信したメールを貼り付け（任意）"
           id="step-received"
           aside={<CharMeter count={formData.receivedMail.length} id="received-count" />}
         >
@@ -141,7 +143,7 @@ export default function ReplyForm() {
           <textarea
             id="receivedMail"
             rows={4}
-            className="field min-h-[7.5rem] resize-y sm:min-h-[9.5rem]"
+            className="field h-[6.5rem] resize-y sm:h-auto sm:min-h-[9.5rem]"
             placeholder="受け取ったメールの本文をここに貼り付けます"
             value={formData.receivedMail}
             onChange={(e) => handleInputChange('receivedMail', e.target.value)}
@@ -155,7 +157,19 @@ export default function ReplyForm() {
           state={step2}
           title="返信の要点を書いて作成"
           id="step-reply"
-          aside={<CharMeter count={formData.text.length} id="reply-count" />}
+          aside={
+            fieldError ? (
+              <p
+                id="reply-error"
+                role="alert"
+                className="shrink-0 text-right text-sm font-semibold leading-tight text-danger"
+              >
+                {fieldError}
+              </p>
+            ) : (
+              <CharMeter count={formData.text.length} id="reply-count" />
+            )
+          }
         >
           <div className="flex flex-col gap-4">
             {/* New Year Reply Feature - Time-limited until 2026-01-31 */}
@@ -187,19 +201,14 @@ export default function ReplyForm() {
                 ref={textRef}
                 id="requirements"
                 rows={4}
-                className="field min-h-[7.5rem] resize-y"
+                className="field h-[6.5rem] resize-y sm:h-auto sm:min-h-[7.5rem]"
                 placeholder="例：水曜15時でOK。資料は前日までに送ると伝えたい"
                 value={formData.text}
                 onChange={(e) => handleInputChange('text', e.target.value)}
                 disabled={isLoading}
                 aria-invalid={fieldError ? true : undefined}
-                aria-describedby={`reply-count${fieldError ? ' reply-error' : ''}`}
+                aria-describedby={fieldError ? 'reply-error' : 'reply-count'}
               />
-              {fieldError && (
-                <p id="reply-error" className="mt-2 text-sm font-semibold text-danger">
-                  {fieldError}
-                </p>
-              )}
             </div>
 
             <button

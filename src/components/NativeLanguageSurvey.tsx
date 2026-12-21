@@ -41,9 +41,11 @@ export default function NativeLanguageSurvey() {
 
   return (
     <div className="rounded-control border border-rule bg-panel px-4 py-3.5">
-      <p className="text-xs text-ink-3">サービス向上のために / To help us improve</p>
-      <p className="mt-0.5 text-sm font-semibold text-ink">
-        あなたの母語は？ / What is your native language?
+      <p className="text-sm font-semibold text-ink">
+        あなたの母語は？ / What is your native language?{' '}
+        <span className="text-xs font-normal text-ink-3">
+          サービス向上のために / To help us improve
+        </span>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {LANGUAGE_OPTIONS.map((option) => (

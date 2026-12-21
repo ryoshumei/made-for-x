@@ -27,7 +27,7 @@ export default function PageSign({
 }: PageSignProps) {
   return (
     <div className="on-sign">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-4 pt-5 sm:px-6 sm:pb-7 sm:pt-9">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-4 pt-4 sm:px-6 sm:pb-7 sm:pt-9">
         <div className="flex items-start gap-3.5 sm:gap-5">
           <span className="picto h-12 w-12 sm:h-[4.5rem] sm:w-[4.5rem]" aria-hidden="true">
             <span className="[&>svg]:h-7 [&>svg]:w-7 sm:[&>svg]:h-10 sm:[&>svg]:w-10">{icon}</span>

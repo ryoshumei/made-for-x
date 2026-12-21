@@ -10,6 +10,7 @@ import type {
 } from '@/lib/korea-visa/template/schema';
 import { isFieldVisible } from '@/lib/korea-visa/form/visibility';
 import { DateParts, FieldLabel, OptionPills, TableRows, TextInput } from './fields';
+import { GATE_SIZE } from '@/components/ui/Step';
 
 export function FormView({
   template,
@@ -111,12 +112,14 @@ export function FormView({
         if (fields.length === 0) return null;
         return (
           <section key={section.id} id={`section-${section.id}`} className="scroll-mt-20">
-            <h2 className="mb-5 flex items-start gap-3 border-b-2 border-ink pb-3">
-              <span className="tnum inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-control bg-ink px-2 text-xl font-bold leading-none text-panel">
+            <h2 className="mb-5 flex items-center gap-3 border-b-2 border-ink pb-3 sm:gap-4">
+              <span
+                className={`tnum inline-flex shrink-0 items-center justify-center rounded-control bg-ink font-bold leading-none text-panel ${GATE_SIZE}`}
+              >
                 {section.index + 1}
               </span>
-              <span className="min-w-0 flex-1 pt-0.5">
-                <span className="block text-lg font-bold leading-snug text-ink">
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-bold leading-snug text-ink sm:text-xl">
                   {section.label.ko}
                 </span>
                 <span className="mt-0.5 block text-sm font-normal leading-snug text-ink-3">
@@ -124,8 +127,21 @@ export function FormView({
                   {section.label.ja && <span className="ml-2">{section.label.ja}</span>}
                 </span>
               </span>
-              <span className="tnum mt-1 shrink-0 rounded-[3px] border border-rule px-1.5 py-0.5 text-xs font-medium text-ink-3">
-                p.{fields[0].page + 1}
+              {/* The PDF page this section prints on, as a gate number: outlined so it
+                  reads as a reference next to the filled section number. */}
+              <span
+                className={`tnum inline-flex shrink-0 flex-col items-center justify-center rounded-control border-2 border-ink-3/60 font-bold leading-none text-ink-2 ${GATE_SIZE}`}
+              >
+                <span className="sr-only">（PDF {fields[0].page + 1}ページ目）</span>
+                <span
+                  className="text-[0.625rem] font-semibold leading-none sm:text-xs"
+                  aria-hidden="true"
+                >
+                  p.
+                </span>
+                <span className="text-[1.375rem] leading-none sm:text-[2.5rem]" aria-hidden="true">
+                  {fields[0].page + 1}
+                </span>
               </span>
             </h2>
             <div className="space-y-6">{fields.map(renderField)}</div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Smile, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown, Languages, Smile, Sparkles } from 'lucide-react';
 import ProgressBar from '@/components/ProgressBar';
 import { shouldShowNewYearFeature } from '@/utils/feature-notifications';
 import { MAIL_GENERATOR_CONSTANTS, UI_CONSTANTS } from '@/config/models';
@@ -192,7 +192,7 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
       <form
-        className="flex min-w-0 flex-col gap-8 sm:gap-9"
+        className="flex min-w-0 flex-col gap-7 sm:gap-9"
         method="post"
         action=""
         onSubmit={(e) => {
@@ -208,7 +208,19 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
           state={step1}
           title="用件を書く"
           id="step-request"
-          aside={<CharMeter count={charCount} id="requirements-count" />}
+          aside={
+            fieldError ? (
+              <p
+                id="requirements-error"
+                role="alert"
+                className="shrink-0 text-right text-sm font-semibold leading-tight text-danger"
+              >
+                {fieldError}
+              </p>
+            ) : (
+              <CharMeter count={charCount} id="requirements-count" />
+            )
+          }
         >
           <div className="flex flex-col gap-4">
             {/* New Year Email Feature - Time-limited until 2026-01-31 */}
@@ -240,7 +252,7 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
                 ref={textRef}
                 id="requirements"
                 rows={4}
-                className="field min-h-[7.5rem] resize-y sm:min-h-[9.5rem]"
+                className="field h-[6.5rem] resize-y sm:h-auto sm:min-h-[9.5rem]"
                 placeholder={
                   mode === 'chat'
                     ? '例：明日のリリースを15時から始めることをチームに伝えたい'
@@ -250,13 +262,68 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
                 onChange={(e) => handleInputChange('text', e.target.value)}
                 disabled={isLoading}
                 aria-invalid={fieldError ? true : undefined}
-                aria-describedby={`requirements-count${fieldError ? ' requirements-error' : ''}`}
+                aria-describedby={fieldError ? 'requirements-error' : 'requirements-count'}
               />
-              {fieldError && (
-                <p id="requirements-error" className="mt-2 text-sm font-semibold text-danger">
-                  {fieldError}
-                </p>
-              )}
+            </div>
+          </div>
+        </Step>
+
+        <Step n={2} state={step2} title="言語を選んで作成" id="step-generate">
+          <div className="flex flex-col gap-4">
+            {mode === 'chat' && (
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-[0.9375rem] text-ink">
+                <input
+                  type="checkbox"
+                  checked={includeEmoji}
+                  onChange={(e) => setIncludeEmoji(e.target.checked)}
+                  disabled={isLoading}
+                  className="h-5 w-5 rounded-[3px]"
+                />
+                <span>絵文字を含める</span>
+              </label>
+            )}
+
+            <div className="flex items-end gap-3">
+              <div className="relative w-[8.25rem] shrink-0 sm:w-44">
+                <label htmlFor="language" className="sr-only">
+                  出力言語
+                </label>
+                <Languages
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3"
+                  aria-hidden="true"
+                />
+                <select
+                  id="language"
+                  className="field min-h-[52px] pl-9"
+                  title="出力言語"
+                  value={formData.lang}
+                  onChange={(e) => handleInputChange('lang', parseInt(e.target.value))}
+                  disabled={isLoading}
+                >
+                  <option value={1}>日本語</option>
+                  <option value={2}>English</option>
+                  <option value={3}>简体中文</option>
+                  <option value={4}>繁體中文</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] flex-1 justify-start pr-4 text-[1.0625rem] sm:flex-none sm:min-w-[13rem] sm:pr-6`}
+              >
+                {step2 !== 'done' && (
+                  <span className="btn-sign__arrow">
+                    <ArrowRight className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                )}
+                {isLoading
+                  ? '作成中...'
+                  : hasResult
+                    ? 'もう一度作成'
+                    : mode === 'chat'
+                      ? 'チャットを作成'
+                      : 'メールを作成'}
+              </button>
             </div>
 
             {mode === 'email' && (
@@ -300,61 +367,6 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
                 </div>
               </details>
             )}
-          </div>
-        </Step>
-
-        <Step n={2} state={step2} title="言語を選んで作成" id="step-generate">
-          <div className="flex flex-col gap-4">
-            {mode === 'chat' && (
-              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-[0.9375rem] text-ink">
-                <input
-                  type="checkbox"
-                  checked={includeEmoji}
-                  onChange={(e) => setIncludeEmoji(e.target.checked)}
-                  disabled={isLoading}
-                  className="h-5 w-5 rounded-[3px]"
-                />
-                <span>絵文字を含める</span>
-              </label>
-            )}
-
-            <div className="flex items-end gap-3">
-              <div className="w-[7.5rem] shrink-0 sm:w-44">
-                <label htmlFor="language" className="label">
-                  出力言語
-                </label>
-                <select
-                  id="language"
-                  className="field"
-                  value={formData.lang}
-                  onChange={(e) => handleInputChange('lang', parseInt(e.target.value))}
-                  disabled={isLoading}
-                >
-                  <option value={1}>日本語</option>
-                  <option value={2}>English</option>
-                  <option value={3}>简体中文</option>
-                  <option value={4}>繁體中文</option>
-                </select>
-              </div>
-              <button
-                type="submit"
-                disabled={isLoading}
-                className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] flex-1 justify-start pr-4 text-[1.0625rem] sm:flex-none sm:min-w-[13rem] sm:pr-6`}
-              >
-                {step2 !== 'done' && (
-                  <span className="btn-sign__arrow">
-                    <ArrowRight className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                )}
-                {isLoading
-                  ? '作成中...'
-                  : hasResult
-                    ? 'もう一度作成'
-                    : mode === 'chat'
-                      ? 'チャットを作成'
-                      : 'メールを作成'}
-              </button>
-            </div>
 
             <PrivacyNote poweredBy={UI_CONSTANTS.POWERED_BY_TEXT} />
           </div>

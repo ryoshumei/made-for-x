@@ -29,6 +29,14 @@ export default function DimensionInput({
   };
 
   const hasErrors = validationErrors.length > 0;
+  // Which side is wrong (the rules mirror useShippingCalculator's validation).
+  const fieldProblem = (v: number): string | null =>
+    v > 200 ? '200cmを超えています' : v > 0 && v < 0.1 ? '0.1cm以上で入力してください' : null;
+  const badFields = FIELDS.filter(({ key }) => fieldProblem(dimensions[key]));
+  const messages =
+    badFields.length > 0
+      ? badFields.map(({ key, label }) => `${label}：${fieldProblem(dimensions[key])}`)
+      : validationErrors;
 
   return (
     <div>
@@ -51,7 +59,11 @@ export default function DimensionInput({
                 className="field tnum h-14 pr-10 text-xl font-bold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 placeholder={placeholder}
                 disabled={disabled}
-                aria-invalid={hasErrors ? true : undefined}
+                aria-invalid={
+                  hasErrors && (badFields.length === 0 || !!fieldProblem(dimensions[key]))
+                    ? true
+                    : undefined
+                }
                 aria-describedby={hasErrors ? 'dimension-errors' : 'dimension-hint'}
               />
               <span
@@ -65,25 +77,25 @@ export default function DimensionInput({
         ))}
       </div>
 
-      {/* Validation Errors */}
-      {hasErrors && (
+      {/* Errors take the hint's place, so nothing below moves. */}
+      {hasErrors ? (
         <div
           id="dimension-errors"
           role="alert"
-          className="mt-3 flex items-start gap-2.5 rounded-control bg-danger-bg px-3.5 py-3 text-sm text-danger"
+          className="mt-3 flex min-h-[3rem] items-start gap-2 text-sm font-semibold leading-relaxed text-danger"
         >
-          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <ul className="space-y-1 font-medium">
-            {validationErrors.map((error, index) => (
-              <li key={index}>{error}</li>
+          <CircleAlert className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+          <ul>
+            {messages.map((message, index) => (
+              <li key={index}>{message}</li>
             ))}
           </ul>
         </div>
+      ) : (
+        <p id="dimension-hint" className="hint mt-3 min-h-[3rem]">
+          小数も入力できます（例: 2.5cm）。どの順番で入力しても、自動で判定します。
+        </p>
       )}
-
-      <p id="dimension-hint" className="hint mt-3">
-        小数も入力できます（例: 2.5cm）。どの順番で入力しても、自動で判定します。
-      </p>
 
       <details className="group mt-3 rounded-control border border-rule bg-panel">
         <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.9375rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">

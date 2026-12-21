@@ -72,7 +72,7 @@ export default function ReplyPage() {
       >
         <MailModeTabs active="reply" />
       </PageSign>
-      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:py-12">
         <ReplyForm />
       </div>
     </>
