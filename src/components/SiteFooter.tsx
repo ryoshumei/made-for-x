@@ -26,6 +26,7 @@ export default function SiteFooter() {
                 <li key={tool.href}>
                   <Link
                     href={tool.href}
+                    prefetch={tool.prefetch}
                     className="text-frame-ink-2 underline-offset-4 hover:text-frame-ink hover:underline"
                   >
                     {tool.name}

@@ -14,7 +14,7 @@ export default function HeaderNav() {
 
   return (
     <header className="on-frame border-b border-frame-rule">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4 sm:h-16 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-4 min-[360px]:gap-3 sm:h-16 sm:gap-6 sm:px-6">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5 rounded-control"
@@ -34,8 +34,9 @@ export default function HeaderNav() {
                 <li key={tool.href}>
                   <Link
                     href={tool.href}
+                    prefetch={tool.prefetch}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex h-10 items-center whitespace-nowrap rounded-control px-2.5 text-sm font-semibold transition-colors duration-150 sm:h-11 sm:px-3.5 sm:text-[0.9375rem] ${
+                    className={`flex h-10 items-center whitespace-nowrap rounded-control px-2 text-xs font-semibold transition-colors duration-150 min-[360px]:px-2.5 min-[360px]:text-sm sm:h-11 sm:px-3.5 sm:text-[0.9375rem] ${
                       active
                         ? 'bg-sign text-sign-ink'
                         : 'text-frame-ink-2 hover:bg-white/10 hover:text-frame-ink'

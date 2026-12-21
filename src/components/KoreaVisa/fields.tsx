@@ -15,15 +15,36 @@ import { TriangleAlert } from 'lucide-react';
 const inputCls =
   'w-full rounded-control border border-control bg-panel px-3 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-2 focus-visible:border-ink focus-visible:outline-offset-1 sm:py-2 sm:text-[0.9375rem]';
 
-export function FieldLabel({ field, warned }: { field: Field; warned: boolean }) {
+/** id of a field's visible label, used by groups (date parts, options, tables) */
+export const labelId = (field: Field) => `l-${field.id}`;
+
+/**
+ * The visible label. With `htmlFor` it is a real <label> for a single input;
+ * without it, it names a group of controls through aria-labelledby.
+ */
+export function FieldLabel({
+  field,
+  warned,
+  htmlFor,
+}: {
+  field: Field;
+  warned: boolean;
+  htmlFor?: string;
+}) {
+  const Tag = htmlFor ? 'label' : 'p';
   return (
-    <label className="mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm leading-snug">
+    <Tag
+      id={labelId(field)}
+      htmlFor={htmlFor}
+      className="mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm leading-snug"
+    >
       <span className="font-semibold text-ink">{field.label.ko}</span>
       <span className="text-xs text-ink-3">{field.label.en}</span>
       {field.label.ja && <span className="text-xs text-ink-3">{field.label.ja}</span>}
       {field.required && (
-        <span className="font-bold text-danger" aria-label="必須 / required">
-          *
+        <span className="font-bold text-danger">
+          <span aria-hidden="true">*</span>
+          <span className="sr-only">必須 / required</span>
         </span>
       )}
       {warned && (
@@ -35,7 +56,7 @@ export function FieldLabel({ field, warned }: { field: Field; warned: boolean })
           枠超過 / Overflow
         </span>
       )}
-    </label>
+    </Tag>
   );
 }
 
@@ -71,6 +92,8 @@ export function TextInput({
   );
 }
 
+const DATE_PART_NAMES = { yyyy: '年 / Year', mm: '月 / Month', dd: '日 / Day' } as const;
+
 export function DateParts({
   field,
   value,
@@ -94,6 +117,7 @@ export function DateParts({
       className={`${inputCls} ${w} text-center tabular-nums`}
       type="text"
       inputMode="numeric"
+      aria-label={DATE_PART_NAMES[key]}
       maxLength={key === 'yyyy' ? 4 : 2}
       placeholder={placeholder}
       value={value[key]}
@@ -105,7 +129,7 @@ export function DateParts({
     />
   );
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5" role="group" aria-labelledby={labelId(field)}>
       {part('yyyy', 'YYYY', 'w-[5.5rem]', mmRef)}
       <span className="text-ink-3">/</span>
       {part('mm', 'MM', 'w-16', ddRef)}
@@ -136,7 +160,7 @@ export function OptionPills({
     }
   };
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label={field.label.en}>
+    <div className="flex flex-wrap gap-2" role="group" aria-labelledby={labelId(field)}>
       {field.options.map((o) => {
         const on = selected.has(o.value);
         return (
@@ -181,7 +205,7 @@ export function TableRows({
   };
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-separate border-spacing-1">
+      <table className="w-full border-separate border-spacing-1" aria-labelledby={labelId(field)}>
         <thead>
           <tr>
             {field.columns.map((col) => (
@@ -201,6 +225,7 @@ export function TableRows({
                     id={`f-${field.id}-${r}-${c}`}
                     className={`${inputCls} min-w-[7rem] px-2 py-1.5 sm:text-sm`}
                     type="text"
+                    aria-label={`${field.columns[c].label.ko} ${field.columns[c].label.en} (${r + 1})`}
                     value={cell}
                     onChange={(e) => setCell(r, c, e.target.value)}
                   />

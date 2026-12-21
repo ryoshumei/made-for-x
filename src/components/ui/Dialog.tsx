@@ -12,9 +12,20 @@ interface DialogProps {
   children: ReactNode;
 }
 
+const FOCUSABLE = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  'summary',
+  '[tabindex]:not([tabindex="-1"])',
+].join(',');
+
 /**
  * A small modal: a bottom sheet on phones, a centred panel on desktop.
- * Focus moves into it on open and back to the opener on close; Escape closes.
+ * Focus moves into it on open, Tab and Shift+Tab stay inside it, Escape
+ * closes it, and focus returns to the opener on close.
  */
 export default function Dialog({
   open,
@@ -37,7 +48,33 @@ export default function Dialog({
     const opener = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !lockedRef.current) onCloseRef.current();
+      if (e.key === 'Escape') {
+        if (!lockedRef.current) onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      // Focus trap: wrap at the ends, and pull focus back in if it got out.
+      const panel = panelRef.current;
+      if (!panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (items.length === 0) {
+        e.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      const inside = !!active && panel.contains(active);
+      if (e.shiftKey) {
+        if (!inside || active === first || active === panel) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!inside || active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     const previousOverflow = document.body.style.overflow;

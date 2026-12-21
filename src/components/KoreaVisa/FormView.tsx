@@ -99,7 +99,13 @@ export function FormView({
         data-field={field.id}
         className={field.needsReview ? '-m-2 rounded-control bg-danger-bg p-2' : undefined}
       >
-        <FieldLabel field={field} warned={warned} />
+        <FieldLabel
+          field={field}
+          warned={warned}
+          htmlFor={
+            field.type === 'text' || field.type === 'multiline' ? `f-${field.id}` : undefined
+          }
+        />
         {control}
       </div>
     );

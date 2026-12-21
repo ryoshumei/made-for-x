@@ -15,6 +15,7 @@ export default function ToolRows({ label = 'ツール一覧' }: { label?: string
           <li key={tool.href}>
             <Link
               href={tool.href}
+              prefetch={tool.prefetch}
               className="group flex items-center gap-4 rounded-panel border-2 border-sign-ink bg-sign px-3 py-3.5 transition-colors duration-150 hover:bg-sign-ink hover:text-sign sm:gap-5 sm:px-4 sm:py-4"
             >
               <span className="picto h-14 w-14 group-hover:bg-sign group-hover:text-sign-ink">

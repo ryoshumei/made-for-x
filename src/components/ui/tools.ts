@@ -12,6 +12,11 @@ export interface ToolEntry {
   does: string;
   icon: 'mail' | 'visa' | 'shipping';
   extras?: { href: string; label: string }[];
+  /**
+   * false: links to this tool never prefetch (Next Link prefetch={false}).
+   * Used for the visa tool, whose bundle carries pdf-lib and fontkit.
+   */
+  prefetch?: false;
 }
 
 export const TOOLS: ToolEntry[] = [
@@ -34,6 +39,7 @@ export const TOOLS: ToolEntry[] = [
     nameEn: 'Korea Visa Application Filler',
     does: '公式PDFにブラウザだけで記入して、そのままダウンロード。',
     icon: 'visa',
+    prefetch: false,
   },
   {
     href: '/shipping-calculator',

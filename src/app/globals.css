@@ -90,6 +90,9 @@
     line-height: 1.7;
     line-break: strict;
     word-break: auto-phrase;
+    /* auto-phrase keeps a phrase whole; when one phrase is wider than its box
+       (e.g. メルカリ配送料金計算器 on a 320-360px phone), break it anyway. */
+    overflow-wrap: anywhere;
   }
 
   h1,

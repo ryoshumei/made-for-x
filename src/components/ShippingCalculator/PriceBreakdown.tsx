@@ -6,6 +6,8 @@ interface PriceBreakdownProps {
   packagingPrice?: number;
   packagingName?: string;
   compact?: boolean;
+  /** on the yellow-tinted cheapest row: secondary text uses ink-2 for contrast */
+  onTint?: boolean;
 }
 
 export default function PriceBreakdown({
@@ -14,6 +16,7 @@ export default function PriceBreakdown({
   packagingPrice,
   packagingName,
   compact = false,
+  onTint = false,
 }: PriceBreakdownProps) {
   // Boolean, so a zero packaging price never renders a stray "0".
   const hasBreakdown = !!(basePrice && packagingPrice && packagingPrice > 0);
@@ -26,7 +29,7 @@ export default function PriceBreakdown({
           {totalPrice.toLocaleString()}
         </div>
         {hasBreakdown && (
-          <div className="tnum mt-1 text-xs text-ink-3">
+          <div className={`tnum mt-1 text-xs ${onTint ? 'text-ink-2' : 'text-ink-3'}`}>
             ¥{basePrice!.toLocaleString()} + ¥{packagingPrice!.toLocaleString()}
           </div>
         )}

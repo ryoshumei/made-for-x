@@ -19,6 +19,7 @@ export default function ShippingOptionCard({
 
   return (
     <li className={`flex gap-4 px-4 py-4 ${isRecommended ? 'bg-sign/10' : ''}`}>
+      {/* The yellow tint lowers contrast, so secondary text steps up to ink-2 there. */}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h4 className="text-base font-bold leading-snug text-ink">{option.optionName}</h4>
@@ -28,7 +29,9 @@ export default function ShippingOptionCard({
             </span>
           )}
         </div>
-        <p className="text-sm text-ink-3">{option.serviceName}</p>
+        <p className={`text-sm ${isRecommended ? 'text-ink-2' : 'text-ink-3'}`}>
+          {option.serviceName}
+        </p>
 
         <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-2">
           {option.deliveryInfo && (
@@ -95,6 +98,7 @@ export default function ShippingOptionCard({
         packagingPrice={option.packagingPrice}
         packagingName={option.packagingName}
         compact
+        onTint={isRecommended}
       />
     </li>
   );
