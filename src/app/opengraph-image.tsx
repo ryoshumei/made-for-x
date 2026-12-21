@@ -7,14 +7,7 @@ export const alt = 'Made for X - 日本の生活とビジネスを支える無�
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const TOOLS = [
-  'AIメール作成',
-  'メルカリ配送料計算',
-  '千葉県ごみ収集',
-  '輸出インボイス',
-  '祝日カウントダウン',
-  '休憩タイマー',
-];
+const TOOLS = ['AIメール作成', 'メルカリ配送料計算', '韓国ビザ申請書入力'];
 
 export default async function OpenGraphImage() {
   return new ImageResponse(

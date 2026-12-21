@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
     short_name: 'Made for X',
     description:
-      'AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウン。日本での生活と仕事を効率化する無料ツールを提供します。',
+      'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力。日本での生活と仕事を効率化する無料ツールを提供します。',
     start_url: '/',
     display: 'standalone',
     background_color: '#f9fafb',

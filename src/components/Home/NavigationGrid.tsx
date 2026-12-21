@@ -1,13 +1,5 @@
 import Link from 'next/link';
-import {
-  FaMailBulk,
-  FaTrash,
-  FaEnvelope,
-  FaCalculator,
-  FaClock,
-  FaCalendarAlt,
-  FaPassport,
-} from 'react-icons/fa';
+import { FaEnvelope, FaCalculator, FaPassport } from 'react-icons/fa';
 
 interface NavItem {
   title: string;
@@ -45,54 +37,6 @@ const NAV_ITEMS: NavItem[] = [
       iconColor: 'text-orange-600',
       iconBg: 'bg-orange-50 group-hover:bg-orange-100',
       border: 'hover:border-orange-200',
-    },
-  },
-  {
-    title: '千葉県ごみ収集スケジュール',
-    subtitle: 'Chiba Waste Collection',
-    description: '住所から地区別の収集日を検索',
-    icon: <FaTrash size={28} />,
-    href: '/waste-collection',
-    accent: {
-      iconColor: 'text-green-600',
-      iconBg: 'bg-green-50 group-hover:bg-green-100',
-      border: 'hover:border-green-200',
-    },
-  },
-  {
-    title: '日本郵便 輸出インボイス',
-    subtitle: 'Japan Post Export Invoice',
-    description: '商品名からHSコードを自動生成',
-    icon: <FaMailBulk size={28} />,
-    href: '/japanpost',
-    accent: {
-      iconColor: 'text-blue-600',
-      iconBg: 'bg-blue-50 group-hover:bg-blue-100',
-      border: 'hover:border-blue-200',
-    },
-  },
-  {
-    title: '次の祝日カウントダウン',
-    subtitle: 'Holiday Countdown',
-    description: '有給を活かした連休プランを自動提案',
-    icon: <FaCalendarAlt size={28} />,
-    href: '/holidays',
-    accent: {
-      iconColor: 'text-red-600',
-      iconBg: 'bg-red-50 group-hover:bg-red-100',
-      border: 'hover:border-red-200',
-    },
-  },
-  {
-    title: '休憩タイマー',
-    subtitle: 'Break Timer',
-    description: '短時間・長時間休憩を切り替えて集中力アップ',
-    icon: <FaClock size={28} />,
-    href: '/break',
-    accent: {
-      iconColor: 'text-emerald-600',
-      iconBg: 'bg-emerald-50 group-hover:bg-emerald-100',
-      border: 'hover:border-emerald-200',
     },
   },
   {

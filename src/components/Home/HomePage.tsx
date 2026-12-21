@@ -15,7 +15,7 @@ export default function HomePage() {
             支える<span className="text-blue-600">無料ツール集</span>
           </h1>
           <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
-            AIメール作成、配送料計算、ごみ収集スケジュール、輸出インボイスまで。
+            AIメール作成、配送料計算、韓国ビザ申請書の入力まで。
             <br className="hidden sm:inline" />
             日常の小さな手間を、ここでまとめて解決します。
           </p>
