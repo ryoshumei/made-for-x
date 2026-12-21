@@ -18,6 +18,7 @@ export default function QuickActionTags({
   disabled = false,
 }: QuickActionTagsProps) {
   const tags = getTagsByContext(pageContext);
+  const labelId = `quick-tags-${pageContext}`;
 
   const handleTagClick = async (tag: QuickActionTag) => {
     if (disabled) return;
@@ -44,18 +45,19 @@ export default function QuickActionTags({
   };
 
   return (
-    <div className="mb-4">
-      <label className="block text-sm font-medium text-gray-700 mb-2">クイック入力:</label>
-      <div className="flex flex-wrap gap-2">
+    <div role="group" aria-labelledby={labelId}>
+      <p id={labelId} className="mb-1.5 text-sm text-ink-3">
+        例から選ぶ
+      </p>
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {tags.map((tag) => (
           <button
             key={tag.id}
             type="button"
             onClick={() => handleTagClick(tag)}
             disabled={disabled}
-            className="inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-100 disabled:hover:text-gray-700"
+            className="chip px-2.5 sm:px-3.5"
           >
-            <span className="mr-1.5">{tag.icon}</span>
             {tag.label}
           </button>
         ))}

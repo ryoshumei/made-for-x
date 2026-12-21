@@ -9,23 +9,30 @@ import type {
   TableField,
 } from '@/lib/korea-visa/template/schema';
 import { useRef } from 'react';
+import { TriangleAlert } from 'lucide-react';
 
+// 16px on phones so iOS does not zoom into the field; denser from sm up.
 const inputCls =
-  'w-full rounded-md border border-neutral-300 bg-white px-2.5 py-1.5 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100';
+  'w-full rounded-control border border-rule bg-panel px-3 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-3 focus-visible:border-ink focus-visible:outline-offset-1 sm:py-2 sm:text-[0.9375rem]';
 
 export function FieldLabel({ field, warned }: { field: Field; warned: boolean }) {
   return (
-    <label className="mb-1 flex items-baseline gap-2 text-sm">
-      <span className="font-medium text-neutral-800">{field.label.ko}</span>
-      <span className="text-xs text-neutral-500">{field.label.en}</span>
-      {field.label.ja && <span className="text-xs text-neutral-500">{field.label.ja}</span>}
-      {field.required && <span className="text-red-500">*</span>}
+    <label className="mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm leading-snug">
+      <span className="font-semibold text-ink">{field.label.ko}</span>
+      <span className="text-xs text-ink-3">{field.label.en}</span>
+      {field.label.ja && <span className="text-xs text-ink-3">{field.label.ja}</span>}
+      {field.required && (
+        <span className="font-bold text-danger" aria-label="必須 / required">
+          *
+        </span>
+      )}
       {warned && (
         <span
-          className="text-xs text-amber-600"
+          className="inline-flex items-center gap-1 self-center rounded-[3px] bg-warn-bg px-1.5 py-0.5 text-xs font-semibold text-warn"
           title="枠に収まらない可能性があります / May not fit the printed box"
         >
-          ⚠ 枠超過 / Overflow
+          <TriangleAlert className="h-3 w-3" aria-hidden="true" />
+          枠超過 / Overflow
         </span>
       )}
     </label>
@@ -47,7 +54,7 @@ export function TextInput({
     return (
       <textarea
         id={`f-${field.id}`}
-        className={`${inputCls} min-h-16 resize-y`}
+        className={`${inputCls} min-h-20 resize-y`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -99,11 +106,11 @@ export function DateParts({
   );
   return (
     <div className="flex items-center gap-1.5">
-      {part('yyyy', 'YYYY', 'w-20', mmRef)}
-      <span className="text-neutral-400">/</span>
-      {part('mm', 'MM', 'w-14', ddRef)}
-      <span className="text-neutral-400">/</span>
-      {part('dd', 'DD', 'w-14')}
+      {part('yyyy', 'YYYY', 'w-[5.5rem]', mmRef)}
+      <span className="text-ink-3">/</span>
+      {part('mm', 'MM', 'w-16', ddRef)}
+      <span className="text-ink-3">/</span>
+      {part('dd', 'DD', 'w-16')}
     </div>
   );
 }
@@ -129,7 +136,7 @@ export function OptionPills({
     }
   };
   return (
-    <div className="flex flex-wrap gap-1.5" role="group" aria-label={field.label.en}>
+    <div className="flex flex-wrap gap-2" role="group" aria-label={field.label.en}>
       {field.options.map((o) => {
         const on = selected.has(o.value);
         return (
@@ -139,16 +146,16 @@ export function OptionPills({
             type="button"
             aria-pressed={on}
             onClick={() => toggle(o.value)}
-            className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+            className={`min-h-[40px] rounded-control border px-3 py-1.5 text-left text-sm leading-snug transition-colors duration-150 ${
               on
-                ? 'border-blue-600 bg-blue-600 text-white'
-                : 'border-neutral-300 bg-white text-neutral-700 hover:border-blue-400'
+                ? 'border-ink bg-ink font-semibold text-panel'
+                : 'border-rule bg-panel text-ink hover:border-ink'
             }`}
           >
             {o.label.ko}{' '}
-            <span className={on ? 'text-blue-100' : 'text-neutral-400'}>{o.label.en}</span>{' '}
+            <span className={on ? 'font-normal text-panel/75' : 'text-ink-3'}>{o.label.en}</span>{' '}
             {o.label.ja && (
-              <span className={on ? 'text-blue-100' : 'text-neutral-400'}>{o.label.ja}</span>
+              <span className={on ? 'font-normal text-panel/75' : 'text-ink-3'}>{o.label.ja}</span>
             )}
           </button>
         );
@@ -178,7 +185,7 @@ export function TableRows({
         <thead>
           <tr>
             {field.columns.map((col) => (
-              <th key={col.key} className="text-left text-xs font-medium text-neutral-500">
+              <th key={col.key} className="pb-1 text-left text-xs font-medium text-ink-3">
                 {col.label.ko} <span className="font-normal">{col.label.en}</span>{' '}
                 {col.label.ja && <span className="font-normal">{col.label.ja}</span>}
               </th>
@@ -192,7 +199,7 @@ export function TableRows({
                 <td key={c}>
                   <input
                     id={`f-${field.id}-${r}-${c}`}
-                    className={`${inputCls} px-2 py-1 text-xs`}
+                    className={`${inputCls} min-w-[7rem] px-2 py-1.5 sm:text-sm`}
                     type="text"
                     value={cell}
                     onChange={(e) => setCell(r, c, e.target.value)}

@@ -85,36 +85,37 @@ export function PdfPreview({
   );
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-1">
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center gap-1.5">
+        <span className="mr-1 text-xs font-semibold text-ink-3">プレビュー / Preview</span>
         {Array.from({ length: pageCount }, (_, i) => (
           <button
             key={i}
             type="button"
             onClick={() => setPage(i)}
-            className={`rounded px-2.5 py-1 text-xs ${
+            aria-pressed={page === i}
+            aria-label={`${i + 1}ページ目 / page ${i + 1}`}
+            className={`tnum inline-flex h-9 w-9 items-center justify-center rounded-control text-sm font-bold transition-colors duration-150 ${
               page === i
-                ? 'bg-blue-600 text-white'
-                : 'bg-neutral-200 text-neutral-600 hover:bg-neutral-300'
+                ? 'bg-ink text-panel'
+                : 'border border-rule bg-panel text-ink-2 hover:border-ink hover:text-ink'
             }`}
           >
             {i + 1}
           </button>
         ))}
         <span
-          className={`ml-2 text-xs text-neutral-400 transition-opacity ${filling ? 'opacity-100' : 'opacity-0'}`}
+          className={`ml-2 text-xs text-ink-3 transition-opacity ${filling ? 'opacity-100' : 'opacity-0'}`}
+          aria-hidden={!filling}
         >
           描画中… / Rendering…
         </span>
       </div>
-      <div
-        ref={wrapRef}
-        className="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm"
-      >
+      <div ref={wrapRef} className="overflow-hidden rounded-panel border border-rule bg-white">
         {bytes ? (
           <canvas ref={canvasRef} data-testid="preview-canvas" className="block w-full" />
         ) : (
-          <div className="flex aspect-[595/841] items-center justify-center text-sm text-neutral-400">
+          <div className="flex aspect-[595/841] items-center justify-center text-sm text-ink-3">
             プレビュー準備中… / Preparing preview…
           </div>
         )}

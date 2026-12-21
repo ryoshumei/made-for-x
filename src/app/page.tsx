@@ -1,4 +1,5 @@
 import HomePage from '@/components/Home/HomePage';
+import FeedbackButton from '@/components/Home/FeedbackButton';
 import { FAQStructuredData } from '@/components/StructuredData';
 import FAQSection from '@/components/FAQSection';
 
@@ -67,6 +68,7 @@ export default function Home() {
       <FAQStructuredData items={FAQ_ITEMS} id="home-faq" />
       <HomePage />
       <FAQSection items={FAQ_ITEMS} />
+      <FeedbackButton />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { ArrowLeft, Signpost } from 'lucide-react';
+import ToolRows from '@/components/ui/ToolRows';
 
 export const metadata = {
   title: 'ページが見つかりません - 404 Error | Made for X',
@@ -11,52 +12,48 @@ export const metadata = {
   },
 };
 
+/** A re-route sign: this way is closed, here is where you can go. */
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
-      {/* 404 error graphic/number */}
-      <div className="relative mb-8">
-        <h1 className="text-9xl font-bold text-gray-200">404</h1>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Image
-            src="/404-icon.svg"
-            alt="404"
-            width={120}
-            height={120}
-            className="opacity-80"
-            // Fallback if the image doesn't exist
-          />
+    <div className="on-sign flex-1">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pb-20 lg:pt-16">
+        <div>
+          <div className="flex items-center gap-4">
+            <span className="picto h-14 w-14 sm:h-16 sm:w-16" aria-hidden="true">
+              <Signpost className="h-8 w-8" />
+            </span>
+            <p className="tnum text-monument-lg font-bold" aria-hidden="true">
+              404
+            </p>
+          </div>
+          <h1 className="mt-6 text-[1.75rem] font-bold leading-tight tracking-tight sm:text-4xl">
+            ページが見つかりません
+            <span
+              className="mt-1 block text-base font-medium tracking-normal text-sign-ink-2"
+              lang="en"
+            >
+              Page not found
+            </span>
+          </h1>
+          <p className="mt-4 max-w-[30em] text-base font-medium leading-relaxed">
+            URLが変わったか、提供を終了したページです。行き先を選んでください。
+            <span className="mt-1 block text-sm text-sign-ink-2" lang="en">
+              The page may have moved or been retired. Pick a destination below.
+            </span>
+          </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-control bg-sign-ink py-1.5 pl-1.5 pr-5 font-semibold text-sign transition-colors duration-150 hover:bg-sign-ink/85"
+          >
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] bg-sign text-sign-ink">
+              <ArrowLeft className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+            </span>
+            トップページへ戻る
+          </Link>
         </div>
+
+        <ToolRows label="使えるツール" />
       </div>
-
-      {/* Error message */}
-      <h2 className="text-3xl font-bold text-gray-800 mb-4">Page Not Found</h2>
-      <p className="text-gray-600 mb-8 max-w-md">
-        The page you are looking for doesn&apos;t exist or has been removed. Please check the URL or
-        use the button below to return to the homepage.
-      </p>
-
-      {/* Back to home button */}
-      <Link
-        href="/"
-        className="px-6 py-3 bg-gray-800 text-white rounded-md hover:bg-gray-700 transition-colors duration-300 flex items-center"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-5 w-5 mr-2"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M10 19l-7-7m0 0l7-7m-7 7h18"
-          />
-        </svg>
-        Back to Home
-      </Link>
     </div>
   );
 }

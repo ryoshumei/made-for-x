@@ -1,24 +1,26 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import GoogleAnalytics from '../components/GoogleAnalytics';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { UI_CONSTANTS } from '@/config/models';
 import { OrganizationStructuredData, WebSiteStructuredData } from '@/components/StructuredData';
 import { HeaderNav } from '@/components/Header';
+import SiteFooter from '@/components/SiteFooter';
 
-const geistSans = localFont({
-  src: './fonts/GeistVF.woff',
-  variable: '--font-geist-sans',
-  weight: '100 900',
+// Signika was drawn for wayfinding and signage; Latin and numerals only.
+// Japanese falls through to the system gothic (see tailwind.config.ts).
+const signika = localFont({
+  src: './fonts/Signika-Latin-Variable.woff2',
+  variable: '--font-signika',
+  weight: '300 700',
+  display: 'swap',
 });
 
-const geistMono = localFont({
-  src: './fonts/GeistMonoVF.woff',
-  variable: '--font-geist-mono',
-  weight: '100 900',
-});
+export const viewport: Viewport = {
+  themeColor: '#0B0B0B',
+  colorScheme: 'light dark',
+};
 
 export const metadata: Metadata = {
   title: {
@@ -87,19 +89,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
-      >
+    <html lang="ja" className={signika.variable}>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="on-sign sr-only z-50 rounded-control px-4 py-3 font-semibold focus:not-sr-only focus:absolute focus:left-3 focus:top-3"
+        >
+          本文へスキップ
+        </a>
         <HeaderNav />
 
-        <main className="flex-grow flex flex-col bg-gray-50">{children}</main>
+        <main id="main" className="flex flex-grow flex-col">
+          {children}
+        </main>
 
-        <footer className="bg-gray-800 text-white p-4 text-center">
-          <p className="text-sm">
-            © 2025 madeforx.com All Rights Reserved. Powered by {UI_CONSTANTS.MODEL_DISPLAY_NAME}
-          </p>
-        </footer>
+        <SiteFooter />
 
         <OrganizationStructuredData
           name="Made for X"

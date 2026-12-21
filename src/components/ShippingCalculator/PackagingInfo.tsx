@@ -16,10 +16,12 @@ export default function PackagingInfo({
 }: PackagingInfoProps) {
   if (!requiresSpecialPackaging) {
     return compact ? (
-      <span className="text-xs text-green-600 bg-green-50 px-2 py-1 rounded">専用包装不要</span>
+      <span className="rounded-[3px] bg-ok-bg px-2 py-0.5 text-xs font-medium text-ok">
+        専用包装不要
+      </span>
     ) : (
-      <div className="flex items-center space-x-2 text-green-600">
-        <Package className="w-4 h-4" />
+      <div className="flex items-center gap-2 text-ok">
+        <Package className="h-4 w-4" aria-hidden="true" />
         <span className="text-sm">専用包装は不要です</span>
       </div>
     );
@@ -27,23 +29,21 @@ export default function PackagingInfo({
 
   if (compact) {
     return (
-      <div className="space-y-1">
-        <span className="text-xs text-orange-600 bg-orange-50 px-2 py-1 rounded">
-          {packagingName || '専用包装必要'}
-        </span>
-      </div>
+      <span className="rounded-[3px] bg-warn-bg px-2 py-0.5 text-xs font-medium text-warn">
+        {packagingName || '専用包装必要'}
+      </span>
     );
   }
 
   return (
-    <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
-      <div className="flex items-start space-x-2">
-        <Package className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+    <div className="rounded-control bg-warn-bg p-3">
+      <div className="flex items-start gap-2">
+        <Package className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
         <div>
-          <h4 className="text-sm font-medium text-orange-800">
+          <h4 className="text-sm font-semibold text-warn">
             {packagingName || '専用包装が必要です'}
           </h4>
-          {packagingDetails && <p className="text-xs text-orange-700 mt-1">{packagingDetails}</p>}
+          {packagingDetails && <p className="mt-1 text-xs text-warn">{packagingDetails}</p>}
         </div>
       </div>
     </div>

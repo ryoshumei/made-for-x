@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力。日本での生活と仕事を効率化する無料ツールを提供します。',
     start_url: '/',
     display: 'standalone',
-    background_color: '#f9fafb',
-    theme_color: '#2563eb',
+    background_color: '#FFCC00',
+    theme_color: '#0B0B0B',
     lang: 'ja',
     icons: [
       {

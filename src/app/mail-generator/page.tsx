@@ -1,7 +1,7 @@
+import { Mail } from 'lucide-react';
 import MailGeneratorForm from './components/MailGeneratorForm';
-import Link from 'next/link';
-import { shouldShowNewTag } from '@/utils/feature-notifications';
-import { UI_CONSTANTS } from '@/config/models';
+import MailModeTabs from './components/MailModeTabs';
+import PageSign from '@/components/ui/PageSign';
 import {
   ServiceStructuredData,
   BreadcrumbStructuredData,
@@ -78,8 +78,6 @@ const FAQ_ITEMS = [
 ];
 
 export default function MailGeneratorPage() {
-  const showNewTag = shouldShowNewTag();
-
   return (
     <>
       <ServiceStructuredData
@@ -103,39 +101,16 @@ export default function MailGeneratorPage() {
         ]}
       />
       <FAQStructuredData items={FAQ_ITEMS} id="mail-generator-faq" />
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          {/* Navigation */}
-          <nav className="flex space-x-6 mb-8 border-b border-gray-200 pb-4">
-            <Link
-              href="/mail-generator"
-              className="text-blue-600 border-b-2 border-blue-600 pb-2 font-medium"
-            >
-              メール作成
-            </Link>
-            <Link href="/mail-generator/reply" className="text-gray-600 hover:text-blue-600 pb-2">
-              返信作成
-            </Link>
-            <Link
-              href="/mail-generator/chat"
-              className="text-gray-600 hover:text-blue-600 pb-2 relative"
-            >
-              チャット作成
-              {showNewTag && (
-                <span className="ml-1 px-1.5 py-0.5 text-xs font-bold text-white bg-red-500 rounded-full">
-                  NEW
-                </span>
-              )}
-            </Link>
-          </nav>
-
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">日本語メール作成 AI</h1>
-            <p className="text-gray-600">{UI_CONSTANTS.POWERED_BY_TEXT}</p>
-          </div>
-
-          <MailGeneratorForm />
-        </div>
+      <PageSign
+        icon={<Mail />}
+        title="日本語メール作成 AI"
+        titleEn="Japanese Email Writer"
+        lead="用件を書くだけで、丁寧なビジネスメールが完成します。日本語・英語・中国語に対応。"
+      >
+        <MailModeTabs active="email" />
+      </PageSign>
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <MailGeneratorForm />
       </div>
       <FAQSection items={FAQ_ITEMS} />
     </>

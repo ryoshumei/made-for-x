@@ -1,7 +1,7 @@
+import { MessageSquareText } from 'lucide-react';
 import MailGeneratorForm from '../components/MailGeneratorForm';
-import Link from 'next/link';
-import { shouldShowNewTag } from '@/utils/feature-notifications';
-import { UI_CONSTANTS } from '@/config/models';
+import MailModeTabs from '../components/MailModeTabs';
+import PageSign from '@/components/ui/PageSign';
 import { ServiceStructuredData, BreadcrumbStructuredData } from '@/components/StructuredData';
 
 export const metadata = {
@@ -41,8 +41,6 @@ export const metadata = {
 };
 
 export default function ChatGeneratorPage() {
-  const showNewTag = shouldShowNewTag();
-
   return (
     <>
       <ServiceStructuredData
@@ -66,36 +64,16 @@ export default function ChatGeneratorPage() {
           { name: 'AIチャット形式メール作成', url: 'https://madeforx.com/mail-generator/chat' },
         ]}
       />
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          {/* Navigation */}
-          <nav className="flex space-x-6 mb-8 border-b border-gray-200 pb-4">
-            <Link href="/mail-generator" className="text-gray-600 hover:text-blue-600 pb-2">
-              メール作成
-            </Link>
-            <Link href="/mail-generator/reply" className="text-gray-600 hover:text-blue-600 pb-2">
-              返信作成
-            </Link>
-            <Link
-              href="/mail-generator/chat"
-              className="text-blue-600 border-b-2 border-blue-600 pb-2 font-medium relative"
-            >
-              チャット作成
-              {showNewTag && (
-                <span className="ml-1 px-1.5 py-0.5 text-xs font-bold text-white bg-red-500 rounded-full">
-                  NEW
-                </span>
-              )}
-            </Link>
-          </nav>
-
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">ビジネスチャット作成 AI</h1>
-            <p className="text-gray-600">{UI_CONSTANTS.POWERED_BY_TEXT} - Slack、Teams向け</p>
-          </div>
-
-          <MailGeneratorForm mode="chat" />
-        </div>
+      <PageSign
+        icon={<MessageSquareText />}
+        title="ビジネスチャット作成 AI"
+        titleEn="Business Chat Writer for Slack and Teams"
+        lead="Slack・Teams向けのメッセージを、ちょうどいい丁寧さで作ります。"
+      >
+        <MailModeTabs active="chat" />
+      </PageSign>
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <MailGeneratorForm mode="chat" />
       </div>
     </>
   );

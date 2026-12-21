@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Send } from 'lucide-react';
+import { MessageSquareText } from 'lucide-react';
 import FeedbackModal from './FeedbackModal';
 import { ShippingDimensions, ShippingResult } from './types';
 
@@ -23,16 +23,19 @@ export default function FeedbackButton({ userDimensions, calculationResult }: Fe
 
   return (
     <>
-      {/* Floating feedback button */}
-      <button
-        onClick={() => setIsModalOpen(true)}
-        className="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-3 shadow-lg transition-all duration-200 hover:scale-105 z-50 flex items-center space-x-2"
-        title="フィードバックを送信"
-        aria-label="フィードバックを送信"
-      >
-        <Send className="w-5 h-5" />
-        <span className="text-sm font-medium">フィードバック / Feedback</span>
-      </button>
+      {/* Inline, after the results: a floating button would cover the prices. */}
+      <div className="mt-10 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-ink-2">料金や配送方法が実際と違うときは、教えてください。</p>
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className="btn-quiet shrink-0 min-h-[44px] px-4 text-[0.9375rem]"
+          aria-label="フィードバックを送信"
+        >
+          <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+          <span>フィードバックを送信</span>
+        </button>
+      </div>
 
       {/* Feedback modal */}
       <FeedbackModal

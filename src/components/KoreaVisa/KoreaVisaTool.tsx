@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { CircleAlert, Download, Info, Trash2, TriangleAlert } from 'lucide-react';
 import { useKoreaVisaStore } from '@/lib/korea-visa/form/state';
 import { useFilledPdf } from '@/lib/korea-visa/fill/useFilledPdf';
 import { FormView } from './FormView';
@@ -79,67 +80,69 @@ export function KoreaVisaTool() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 text-neutral-900">
-      <header className="mb-4">
-        <h1 className="text-xl font-bold text-neutral-900">
-          韓国ビザ申請書 入力ツール{' '}
-          <span className="text-base font-medium text-neutral-600">
-            사증발급신청서 / Korea Visa Application Filler
-          </span>
-        </h1>
-        <p className="mt-0.5 text-sm text-neutral-500">
-          公式PDFにブラウザだけで記入し、そのままダウンロード / Fill the official PDF entirely in
-          your browser
-        </p>
-      </header>
-
-      <div className="mb-4 space-y-1 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
-        <p>
-          本ツールは非公式の入力補助ツールであり、韓国政府・大使館・領事館とは一切関係ありません。 /
-          Unofficial helper tool — not affiliated with the Korean government or any consulate.
-        </p>
-        <p>
-          {FORM_VERSION_JA} / {FORM_VERSION_EN}{' '}
-          <a
-            href={FORM_REFERENCE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline"
-          >
-            参照元 / Reference
-          </a>
-        </p>
-        <p>
-          <a
-            href={OFFICIAL_PORTAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline"
-          >
-            最新の公式様式はこちらで確認 / Verify the current official form here
-            (overseas.mofa.go.kr)
-          </a>
-        </p>
+    <div className="mx-auto w-full max-w-7xl flex-1 px-4 pb-6 pt-6 sm:px-6 sm:pt-8">
+      <div className="mb-6 flex items-start gap-3 rounded-panel border border-rule bg-panel p-4 text-sm leading-relaxed text-ink-2 sm:p-5">
+        <span className="picto mt-0.5 h-8 w-8" aria-hidden="true">
+          <Info className="h-4 w-4" />
+        </span>
+        <div className="min-w-0 space-y-1.5">
+          <p className="font-semibold text-ink">
+            本ツールは非公式の入力補助ツールであり、韓国政府・大使館・領事館とは一切関係ありません。
+            / Unofficial helper tool — not affiliated with the Korean government or any consulate.
+          </p>
+          <p>
+            <a
+              href={OFFICIAL_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink underline decoration-ink-3/60 hover:decoration-ink"
+            >
+              最新の公式様式はこちらで確認 / Verify the current official form here
+              (overseas.mofa.go.kr)
+            </a>
+          </p>
+          <p className="text-xs leading-relaxed text-ink-3">
+            {FORM_VERSION_JA} / {FORM_VERSION_EN}{' '}
+            <a
+              href={FORM_REFERENCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink-2 underline decoration-ink-3/60 hover:decoration-ink"
+            >
+              参照元 / Reference
+            </a>
+          </p>
+        </div>
       </div>
-
-      <p className="mb-4 text-xs text-neutral-500">
-        PDFと入力内容はブラウザ内で処理され、サーバーには送信されません。 / Your PDF and answers
-        never leave your browser.
-      </p>
 
       {s.stage === 'error' && (
         <div
           data-testid="load-error"
-          className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          role="alert"
+          className="mb-4 flex items-start gap-3 rounded-panel bg-danger-bg px-4 py-3.5 text-sm font-medium text-danger"
         >
-          {s.error}
+          <CircleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>{s.error}</span>
         </div>
       )}
 
       {s.stage === 'loading' && (
-        <div className="mx-auto flex max-w-md flex-col items-center gap-3 pt-24 text-sm text-neutral-600">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
-          <p>フォームを準備中… / Preparing the form…</p>
+        <div
+          className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,480px)]"
+          role="status"
+          aria-label="フォームを準備中… / Preparing the form…"
+        >
+          <div className="space-y-5">
+            <div className="h-11 animate-pulse rounded-control bg-panel-2" />
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="space-y-2">
+                <div className="h-4 w-40 animate-pulse rounded bg-panel-2" />
+                <div className="h-11 animate-pulse rounded-control bg-panel-2" />
+              </div>
+            ))}
+            <p className="text-sm text-ink-3">フォームを準備中… / Preparing the form…</p>
+          </div>
+          <div className="hidden aspect-[595/841] animate-pulse rounded-panel bg-panel-2 lg:block" />
         </div>
       )}
 
@@ -148,21 +151,26 @@ export function KoreaVisaTool() {
           {fillError && (
             <div
               data-testid="fill-error"
-              className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              role="alert"
+              className="mb-4 flex items-start gap-3 rounded-panel bg-danger-bg px-4 py-3.5 text-sm font-medium text-danger"
             >
-              PDFの生成に失敗しました。接続を確認してもう一度入力してください / Failed to generate
-              the PDF — check your connection and edit a field to retry: {fillError}
+              <CircleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>
+                PDFの生成に失敗しました。接続を確認してもう一度入力してください / Failed to generate
+                the PDF — check your connection and edit a field to retry: {fillError}
+              </span>
             </div>
           )}
-          {/* Sticky below the site header (h-16) so download/clear stay reachable while scrolling the long form. */}
+          {/* Sticky at the top so download/clear stay reachable while scrolling the long form. */}
           <div
-            className="sticky top-16 z-30 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b border-neutral-200 bg-gray-50/95 px-4 py-2.5 text-sm backdrop-blur"
+            className="on-frame sticky top-0 z-30 -mx-4 mb-6 flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm sm:-mx-6 sm:px-6"
             data-testid="toolbar"
           >
             {s.downloadNoticeVisible && (
               <span
                 data-testid="download-notice"
-                className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs text-green-800"
+                role="status"
+                className="rounded-control bg-ok-bg px-2.5 py-1 text-xs font-semibold text-ok"
               >
                 ダウンロードしました。入力内容は削除されました / Downloaded — your entered data has
                 been cleared
@@ -171,20 +179,21 @@ export function KoreaVisaTool() {
             {s.draftRestored && (
               <span
                 data-testid="draft-banner"
-                className="rounded-full bg-purple-50 px-2.5 py-0.5 text-xs text-purple-700"
+                className="rounded-control bg-white/10 px-2.5 py-1 text-xs font-medium text-frame-ink"
               >
                 下書きを復元しました / Draft restored
                 {s.draftSavedAt ? ` · ${new Date(s.draftSavedAt).toLocaleString()}` : ''}
               </span>
             )}
             {s.fillWarnings.length > 0 && (
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs text-amber-700">
-                ⚠ {s.fillWarnings.length}項目が枠に収まっていません / fields overflow their boxes
+              <span className="inline-flex items-center gap-1.5 rounded-control bg-warn-bg px-2.5 py-1 text-xs font-semibold text-warn">
+                <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                {s.fillWarnings.length}項目が枠に収まっていません / fields overflow their boxes
               </span>
             )}
             <span className="grow" />
             {s.draftSavedAt && (
-              <span data-testid="draft-saved" className="text-xs text-neutral-400">
+              <span data-testid="draft-saved" className="text-xs text-frame-ink-2">
                 自動保存済み / Auto-saved
               </span>
             )}
@@ -193,12 +202,13 @@ export function KoreaVisaTool() {
               data-testid="clear-all"
               onClick={onClearClick}
               onBlur={() => setClearArmed(false)}
-              className={`rounded-lg border px-3 py-1.5 text-xs ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-control border px-3 text-xs font-semibold transition-colors duration-150 ${
                 clearArmed
-                  ? 'border-red-400 bg-red-50 font-medium text-red-700'
-                  : 'border-neutral-300 text-neutral-600 hover:border-neutral-400'
+                  ? 'border-danger bg-danger-bg text-danger'
+                  : 'border-frame-ink/30 text-frame-ink-2 hover:border-frame-ink hover:text-frame-ink'
               }`}
             >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               {clearArmed ? '本当に削除しますか？ / Sure?' : 'すべてクリア / Clear all'}
             </button>
             <button
@@ -206,13 +216,21 @@ export function KoreaVisaTool() {
               data-testid="download"
               onClick={download}
               disabled={!filledBytes || stale}
-              className="rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-control bg-sign py-1 pl-1 pr-3.5 text-sm font-bold text-sign-ink transition-colors duration-150 hover:bg-sign-hover disabled:opacity-50"
             >
-              記入済みPDFをダウンロード / Download filled PDF
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] bg-sign-ink text-white">
+                <Download className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="flex flex-col items-start text-left leading-tight sm:flex-row sm:gap-1">
+                <span>記入済みPDFをダウンロード</span>
+                <span className="text-xs font-semibold text-sign-ink-2 sm:text-sm sm:font-bold sm:text-sign-ink">
+                  <span className="hidden sm:inline">/ </span>Download filled PDF
+                </span>
+              </span>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,480px)]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,480px)] lg:gap-10">
             <div className="min-w-0">
               <FormView
                 template={s.template}
@@ -221,8 +239,8 @@ export function KoreaVisaTool() {
                 onChange={s.setValue}
               />
             </div>
-            {/* top clears the sticky header (64px) + toolbar (~45px) so the page tabs stay visible too. */}
-            <div className="lg:sticky lg:top-32 lg:self-start">
+            {/* top clears the sticky toolbar so the page tabs stay visible too. */}
+            <div className="lg:sticky lg:top-20 lg:self-start">
               <PdfPreview
                 bytes={filledBytes}
                 pageCount={s.template.pdf.pageCount}
@@ -232,6 +250,6 @@ export function KoreaVisaTool() {
           </div>
         </>
       )}
-    </main>
+    </div>
   );
 }

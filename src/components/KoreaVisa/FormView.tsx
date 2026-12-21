@@ -96,7 +96,7 @@ export function FormView({
       <div
         key={field.id}
         data-field={field.id}
-        className={field.needsReview ? 'rounded-md bg-red-50 p-2 -m-2' : undefined}
+        className={field.needsReview ? '-m-2 rounded-control bg-danger-bg p-2' : undefined}
       >
         <FieldLabel field={field} warned={warned} />
         {control}
@@ -105,26 +105,30 @@ export function FormView({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {template.sections.map((section) => {
         const fields = bySection.get(section.id) ?? [];
         if (fields.length === 0) return null;
         return (
-          <section key={section.id} id={`section-${section.id}`}>
-            <h2 className="mb-3 border-b border-neutral-200 pb-1.5 text-base font-semibold text-neutral-800">
-              <span className="mr-2 text-blue-600">{section.index + 1}.</span>
-              {section.label.ko}
-              <span className="ml-2 text-sm font-normal text-neutral-500">{section.label.en}</span>
-              {section.label.ja && (
-                <span className="ml-2 text-sm font-normal text-neutral-500">
-                  {section.label.ja}
+          <section key={section.id} id={`section-${section.id}`} className="scroll-mt-20">
+            <h2 className="mb-5 flex items-start gap-3 border-b-2 border-ink pb-3">
+              <span className="tnum inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-control bg-ink px-2 text-xl font-bold leading-none text-panel">
+                {section.index + 1}
+              </span>
+              <span className="min-w-0 flex-1 pt-0.5">
+                <span className="block text-lg font-bold leading-snug text-ink">
+                  {section.label.ko}
                 </span>
-              )}
-              <span className="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-normal text-neutral-500">
+                <span className="mt-0.5 block text-sm font-normal leading-snug text-ink-3">
+                  {section.label.en}
+                  {section.label.ja && <span className="ml-2">{section.label.ja}</span>}
+                </span>
+              </span>
+              <span className="tnum mt-1 shrink-0 rounded-[3px] border border-rule px-1.5 py-0.5 text-xs font-medium text-ink-3">
                 p.{fields[0].page + 1}
               </span>
             </h2>
-            <div className="space-y-4">{fields.map(renderField)}</div>
+            <div className="space-y-6">{fields.map(renderField)}</div>
           </section>
         );
       })}

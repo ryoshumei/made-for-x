@@ -1,3 +1,5 @@
+import { ChevronDown } from 'lucide-react';
+
 interface FAQItem {
   question: string;
   answer: string;
@@ -9,22 +11,32 @@ interface FAQSectionProps {
 
 // Visible FAQ that mirrors FAQStructuredData: Google requires FAQ structured data
 // to reflect content that is actually on the page, and AI search engines can only
-// cite content present in the rendered HTML.
+// cite content present in the rendered HTML. Answers sit in <details>, so they
+// stay in the HTML while the page leads with the tool.
 export default function FAQSection({ items }: FAQSectionProps) {
   return (
-    <section aria-labelledby="faq-heading" className="container mx-auto px-4 py-8">
-      <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6">
-        <h2 id="faq-heading" className="text-xl font-semibold text-gray-900 mb-4">
-          よくある質問
-        </h2>
-        <div className="space-y-4">
-          {items.map((item) => (
-            <div key={item.question}>
-              <h3 className="font-medium text-gray-800 mb-2">Q. {item.question}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{item.answer}</p>
-            </div>
-          ))}
-        </div>
+    <section
+      aria-labelledby="faq-heading"
+      className="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16"
+    >
+      <h2 id="faq-heading" className="text-xl font-bold text-ink sm:text-2xl">
+        よくある質問
+      </h2>
+      <div className="mt-4 max-w-3xl divide-y divide-rule border-y border-rule">
+        {items.map((item) => (
+          <details key={item.question} className="group">
+            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-3.5 [&::-webkit-details-marker]:hidden">
+              <h3 className="text-base font-semibold leading-snug text-ink">{item.question}</h3>
+              <ChevronDown
+                className="h-5 w-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <p className="pb-5 pr-2 text-[0.9375rem] leading-[1.85] text-ink-2 sm:pr-10">
+              {item.answer}
+            </p>
+          </details>
+        ))}
       </div>
     </section>
   );
