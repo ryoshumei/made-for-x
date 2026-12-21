@@ -133,10 +133,7 @@ export function FormView({
                 className={`tnum inline-flex shrink-0 flex-col items-center justify-center rounded-control border-2 border-ink-3/60 font-bold leading-none text-ink-2 ${GATE_SIZE}`}
               >
                 <span className="sr-only">（PDF {fields[0].page + 1}ページ目）</span>
-                <span
-                  className="text-[0.625rem] font-semibold leading-none sm:text-xs"
-                  aria-hidden="true"
-                >
+                <span className="text-xs font-semibold leading-none" aria-hidden="true">
                   p.
                 </span>
                 <span className="text-[1.375rem] leading-none sm:text-[2.5rem]" aria-hidden="true">

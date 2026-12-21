@@ -214,7 +214,7 @@ export default function ReplyForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] w-full text-[1.0625rem] sm:w-auto sm:min-w-[13rem] sm:justify-start sm:self-start sm:pr-6`}
+              className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] w-full text-lg sm:w-auto sm:min-w-[13rem] sm:justify-start sm:self-start sm:pr-6`}
             >
               {step2 !== 'done' && (
                 <span className="btn-sign__arrow">

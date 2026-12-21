@@ -98,7 +98,7 @@ export function PdfPreview({
             className={`tnum inline-flex h-9 w-9 items-center justify-center rounded-control text-sm font-bold transition-colors duration-150 ${
               page === i
                 ? 'bg-ink text-panel'
-                : 'border border-rule bg-panel text-ink-2 hover:border-ink hover:text-ink'
+                : 'border border-control bg-panel text-ink-2 hover:border-ink hover:text-ink'
             }`}
           >
             {i + 1}

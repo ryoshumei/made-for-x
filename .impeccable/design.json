@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T13:29:28+00:00",
+  "title": "Design System: Made for X",
+  "extensions": {
+    "colorMeta": {
+      "sign": {
+        "role": "primary",
+        "displayName": "Sign Yellow",
+        "canonical": "rgb(255 204 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 90.4)",
+          "oklch(26.4% 0.054 90.4)",
+          "oklch(37.9% 0.078 90.4)",
+          "oklch(49.3% 0.101 90.4)",
+          "oklch(60.7% 0.124 90.4)",
+          "oklch(72.1% 0.147 90.4)",
+          "oklch(83.6% 0.116 90.4)",
+          "oklch(95.0% 0.058 90.4)"
+        ]
+      },
+      "sign-hover": {
+        "role": "primary",
+        "displayName": "Deep Sign Yellow",
+        "canonical": "rgb(242 186 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 86.6)",
+          "oklch(26.4% 0.054 86.6)",
+          "oklch(37.9% 0.078 86.6)",
+          "oklch(49.3% 0.101 86.6)",
+          "oklch(60.7% 0.124 86.6)",
+          "oklch(72.1% 0.147 86.6)",
+          "oklch(83.6% 0.110 86.6)",
+          "oklch(95.0% 0.055 86.6)"
+        ]
+      },
+      "sign-ink": {
+        "role": "primary",
+        "displayName": "Sign Black",
+        "canonical": "rgb(11 11 11)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "sign-ink-2": {
+        "role": "primary",
+        "displayName": "Olive Sign Ink",
+        "canonical": "rgb(74 63 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 98.0)",
+          "oklch(26.4% 0.050 98.0)",
+          "oklch(37.9% 0.067 98.0)",
+          "oklch(49.3% 0.075 98.0)",
+          "oklch(60.7% 0.075 98.0)",
+          "oklch(72.1% 0.067 98.0)",
+          "oklch(83.6% 0.050 98.0)",
+          "oklch(95.0% 0.025 98.0)"
+        ]
+      },
+      "frame": {
+        "role": "secondary",
+        "displayName": "Frame Black",
+        "canonical": "rgb(11 11 11)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "frame-ink": {
+        "role": "secondary",
+        "displayName": "Frame White",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "frame-ink-2": {
+        "role": "secondary",
+        "displayName": "Frame Grey",
+        "canonical": "rgb(185 188 193)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 260.7)",
+          "oklch(26.4% 0.005 260.7)",
+          "oklch(37.9% 0.007 260.7)",
+          "oklch(49.3% 0.008 260.7)",
+          "oklch(60.7% 0.008 260.7)",
+          "oklch(72.1% 0.007 260.7)",
+          "oklch(83.6% 0.005 260.7)",
+          "oklch(95.0% 0.003 260.7)"
+        ]
+      },
+      "frame-rule": {
+        "role": "secondary",
+        "displayName": "Frame Seam",
+        "canonical": "rgb(46 48 52)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 264.5)",
+          "oklch(26.4% 0.005 264.5)",
+          "oklch(37.9% 0.007 264.5)",
+          "oklch(49.3% 0.008 264.5)",
+          "oklch(60.7% 0.008 264.5)",
+          "oklch(72.1% 0.007 264.5)",
+          "oklch(83.6% 0.005 264.5)",
+          "oklch(95.0% 0.003 264.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink Black",
+        "canonical": "rgb(11 11 11)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "rgb(74 77 82)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 260.7)",
+          "oklch(26.4% 0.006 260.7)",
+          "oklch(37.9% 0.008 260.7)",
+          "oklch(49.3% 0.009 260.7)",
+          "oklch(60.7% 0.009 260.7)",
+          "oklch(72.1% 0.008 260.7)",
+          "oklch(83.6% 0.006 260.7)",
+          "oklch(95.0% 0.003 260.7)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Receded Grey",
+        "canonical": "rgb(99 103 110)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 261.8)",
+          "oklch(26.4% 0.008 261.8)",
+          "oklch(37.9% 0.011 261.8)",
+          "oklch(49.3% 0.012 261.8)",
+          "oklch(60.7% 0.012 261.8)",
+          "oklch(72.1% 0.011 261.8)",
+          "oklch(83.6% 0.008 261.8)",
+          "oklch(95.0% 0.004 261.8)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Concourse Grey",
+        "canonical": "rgb(238 239 240)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 247.8)",
+          "oklch(26.4% 0.001 247.8)",
+          "oklch(37.9% 0.002 247.8)",
+          "oklch(49.3% 0.002 247.8)",
+          "oklch(60.7% 0.002 247.8)",
+          "oklch(72.1% 0.002 247.8)",
+          "oklch(83.6% 0.001 247.8)",
+          "oklch(95.0% 0.001 247.8)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Tray Grey",
+        "canonical": "rgb(245 245 246)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 286.4)",
+          "oklch(26.4% 0.001 286.4)",
+          "oklch(37.9% 0.001 286.4)",
+          "oklch(49.3% 0.001 286.4)",
+          "oklch(60.7% 0.001 286.4)",
+          "oklch(72.1% 0.001 286.4)",
+          "oklch(83.6% 0.001 286.4)",
+          "oklch(95.0% 0.000 286.4)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Grey",
+        "canonical": "rgb(214 216 219)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 258.3)",
+          "oklch(26.4% 0.003 258.3)",
+          "oklch(37.9% 0.004 258.3)",
+          "oklch(49.3% 0.005 258.3)",
+          "oklch(60.7% 0.005 258.3)",
+          "oklch(72.1% 0.004 258.3)",
+          "oklch(83.6% 0.003 258.3)",
+          "oklch(95.0% 0.002 258.3)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "rgb(126 130 136)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 258.3)",
+          "oklch(26.4% 0.003 258.3)",
+          "oklch(37.9% 0.004 258.3)",
+          "oklch(49.3% 0.005 258.3)",
+          "oklch(60.7% 0.005 258.3)",
+          "oklch(72.1% 0.004 258.3)",
+          "oklch(83.6% 0.003 258.3)",
+          "oklch(95.0% 0.002 258.3)"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Stop Red",
+        "canonical": "rgb(200 37 27)",
+        "tonalRamp": [
+          "oklch(15.0% 0.063 29.2)",
+          "oklch(26.4% 0.109 29.2)",
+          "oklch(37.9% 0.156 29.2)",
+          "oklch(49.3% 0.196 29.2)",
+          "oklch(60.7% 0.196 29.2)",
+          "oklch(72.1% 0.174 29.2)",
+          "oklch(83.6% 0.091 29.2)",
+          "oklch(95.0% 0.025 29.2)"
+        ]
+      },
+      "danger-bg": {
+        "role": "status",
+        "displayName": "Stop Wash",
+        "canonical": "rgb(253 236 234)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 25.6)",
+          "oklch(26.4% 0.012 25.6)",
+          "oklch(37.9% 0.016 25.6)",
+          "oklch(49.3% 0.018 25.6)",
+          "oklch(60.7% 0.018 25.6)",
+          "oklch(72.1% 0.016 25.6)",
+          "oklch(83.6% 0.012 25.6)",
+          "oklch(95.0% 0.006 25.6)"
+        ]
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "Go Green",
+        "canonical": "rgb(11 122 59)",
+        "tonalRamp": [
+          "oklch(15.0% 0.042 151.0)",
+          "oklch(26.4% 0.071 151.0)",
+          "oklch(37.9% 0.102 151.0)",
+          "oklch(49.3% 0.131 151.0)",
+          "oklch(60.7% 0.131 151.0)",
+          "oklch(72.1% 0.117 151.0)",
+          "oklch(83.6% 0.087 151.0)",
+          "oklch(95.0% 0.044 151.0)"
+        ]
+      },
+      "ok-bg": {
+        "role": "status",
+        "displayName": "Go Wash",
+        "canonical": "rgb(231 246 236)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 156.8)",
+          "oklch(26.4% 0.014 156.8)",
+          "oklch(37.9% 0.018 156.8)",
+          "oklch(49.3% 0.020 156.8)",
+          "oklch(60.7% 0.020 156.8)",
+          "oklch(72.1% 0.018 156.8)",
+          "oklch(83.6% 0.014 156.8)",
+          "oklch(95.0% 0.007 156.8)"
+        ]
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "rgb(154 70 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.041 50.0)",
+          "oklch(26.4% 0.070 50.0)",
+          "oklch(37.9% 0.100 50.0)",
+          "oklch(49.3% 0.129 50.0)",
+          "oklch(60.7% 0.129 50.0)",
+          "oklch(72.1% 0.115 50.0)",
+          "oklch(83.6% 0.086 50.0)",
+          "oklch(95.0% 0.028 50.0)"
+        ]
+      },
+      "warn-bg": {
+        "role": "status",
+        "displayName": "Caution Wash",
+        "canonical": "rgb(255 241 224)",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 72.8)",
+          "oklch(26.4% 0.018 72.8)",
+          "oklch(37.9% 0.024 72.8)",
+          "oklch(49.3% 0.027 72.8)",
+          "oklch(60.7% 0.027 72.8)",
+          "oklch(72.1% 0.024 72.8)",
+          "oklch(83.6% 0.018 72.8)",
+          "oklch(95.0% 0.009 72.8)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink Black (dark)",
+        "canonical": "rgb(243 243 241)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 106.4)",
+          "oklch(26.4% 0.002 106.4)",
+          "oklch(37.9% 0.002 106.4)",
+          "oklch(49.3% 0.003 106.4)",
+          "oklch(60.7% 0.003 106.4)",
+          "oklch(72.1% 0.002 106.4)",
+          "oklch(83.6% 0.002 106.4)",
+          "oklch(95.0% 0.001 106.4)"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Graphite (dark)",
+        "canonical": "rgb(171 175 181)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 258.3)",
+          "oklch(26.4% 0.006 258.3)",
+          "oklch(37.9% 0.008 258.3)",
+          "oklch(49.3% 0.010 258.3)",
+          "oklch(60.7% 0.010 258.3)",
+          "oklch(72.1% 0.008 258.3)",
+          "oklch(83.6% 0.006 258.3)",
+          "oklch(95.0% 0.003 258.3)"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Receded Grey (dark)",
+        "canonical": "rgb(139 144 151)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 256.7)",
+          "oklch(26.4% 0.008 256.7)",
+          "oklch(37.9% 0.010 256.7)",
+          "oklch(49.3% 0.012 256.7)",
+          "oklch(60.7% 0.012 256.7)",
+          "oklch(72.1% 0.010 256.7)",
+          "oklch(83.6% 0.008 256.7)",
+          "oklch(95.0% 0.004 256.7)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Concourse Grey (dark)",
+        "canonical": "rgb(13 14 15)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 248.0)",
+          "oklch(26.4% 0.002 248.0)",
+          "oklch(37.9% 0.002 248.0)",
+          "oklch(49.3% 0.003 248.0)",
+          "oklch(60.7% 0.003 248.0)",
+          "oklch(72.1% 0.002 248.0)",
+          "oklch(83.6% 0.002 248.0)",
+          "oklch(95.0% 0.001 248.0)"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Panel White (dark)",
+        "canonical": "rgb(23 24 26)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 264.5)",
+          "oklch(26.4% 0.003 264.5)",
+          "oklch(37.9% 0.004 264.5)",
+          "oklch(49.3% 0.004 264.5)",
+          "oklch(60.7% 0.004 264.5)",
+          "oklch(72.1% 0.004 264.5)",
+          "oklch(83.6% 0.003 264.5)",
+          "oklch(95.0% 0.001 264.5)"
+        ]
+      },
+      "panel-2-dark": {
+        "role": "neutral",
+        "displayName": "Tray Grey (dark)",
+        "canonical": "rgb(31 32 35)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 271.2)",
+          "oklch(26.4% 0.004 271.2)",
+          "oklch(37.9% 0.005 271.2)",
+          "oklch(49.3% 0.006 271.2)",
+          "oklch(60.7% 0.006 271.2)",
+          "oklch(72.1% 0.005 271.2)",
+          "oklch(83.6% 0.004 271.2)",
+          "oklch(95.0% 0.002 271.2)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Grey (dark)",
+        "canonical": "rgb(46 48 52)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 264.5)",
+          "oklch(26.4% 0.005 264.5)",
+          "oklch(37.9% 0.007 264.5)",
+          "oklch(49.3% 0.008 264.5)",
+          "oklch(60.7% 0.008 264.5)",
+          "oklch(72.1% 0.007 264.5)",
+          "oklch(83.6% 0.005 264.5)",
+          "oklch(95.0% 0.003 264.5)"
+        ]
+      },
+      "control-dark": {
+        "role": "neutral",
+        "displayName": "Control Edge (dark)",
+        "canonical": "rgb(98 102 108)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 264.5)",
+          "oklch(26.4% 0.005 264.5)",
+          "oklch(37.9% 0.007 264.5)",
+          "oklch(49.3% 0.008 264.5)",
+          "oklch(60.7% 0.008 264.5)",
+          "oklch(72.1% 0.007 264.5)",
+          "oklch(83.6% 0.005 264.5)",
+          "oklch(95.0% 0.003 264.5)"
+        ]
+      },
+      "frame-dark": {
+        "role": "secondary",
+        "displayName": "Frame Black (dark)",
+        "canonical": "rgb(0 0 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 0.0)",
+          "oklch(26.4% 0.000 0.0)",
+          "oklch(37.9% 0.000 0.0)",
+          "oklch(49.3% 0.000 0.0)",
+          "oklch(60.7% 0.000 0.0)",
+          "oklch(72.1% 0.000 0.0)",
+          "oklch(83.6% 0.000 0.0)",
+          "oklch(95.0% 0.000 0.0)"
+        ]
+      },
+      "frame-rule-dark": {
+        "role": "secondary",
+        "displayName": "Frame Seam (dark)",
+        "canonical": "rgb(38 40 44)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 264.4)",
+          "oklch(26.4% 0.005 264.4)",
+          "oklch(37.9% 0.007 264.4)",
+          "oklch(49.3% 0.008 264.4)",
+          "oklch(60.7% 0.008 264.4)",
+          "oklch(72.1% 0.007 264.4)",
+          "oklch(83.6% 0.005 264.4)",
+          "oklch(95.0% 0.003 264.4)"
+        ]
+      },
+      "danger-dark": {
+        "role": "status",
+        "displayName": "Stop Red (dark)",
+        "canonical": "rgb(255 123 112)",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 26.6)",
+          "oklch(26.4% 0.107 26.6)",
+          "oklch(37.9% 0.143 26.6)",
+          "oklch(49.3% 0.161 26.6)",
+          "oklch(60.7% 0.161 26.6)",
+          "oklch(72.1% 0.143 26.6)",
+          "oklch(83.6% 0.091 26.6)",
+          "oklch(95.0% 0.025 26.6)"
+        ]
+      },
+      "danger-bg-dark": {
+        "role": "status",
+        "displayName": "Stop Wash (dark)",
+        "canonical": "rgb(58 23 21)",
+        "tonalRamp": [
+          "oklch(15.0% 0.018 25.1)",
+          "oklch(26.4% 0.037 25.1)",
+          "oklch(37.9% 0.049 25.1)",
+          "oklch(49.3% 0.055 25.1)",
+          "oklch(60.7% 0.055 25.1)",
+          "oklch(72.1% 0.049 25.1)",
+          "oklch(83.6% 0.037 25.1)",
+          "oklch(95.0% 0.018 25.1)"
+        ]
+      },
+      "ok-dark": {
+        "role": "status",
+        "displayName": "Go Green (dark)",
+        "canonical": "rgb(91 214 141)",
+        "tonalRamp": [
+          "oklch(15.0% 0.039 154.6)",
+          "oklch(26.4% 0.066 154.6)",
+          "oklch(37.9% 0.095 154.6)",
+          "oklch(49.3% 0.123 154.6)",
+          "oklch(60.7% 0.150 154.6)",
+          "oklch(72.1% 0.134 154.6)",
+          "oklch(83.6% 0.100 154.6)",
+          "oklch(95.0% 0.050 154.6)"
+        ]
+      },
+      "ok-bg-dark": {
+        "role": "status",
+        "displayName": "Go Wash (dark)",
+        "canonical": "rgb(15 42 26)",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 155.4)",
+          "oklch(26.4% 0.030 155.4)",
+          "oklch(37.9% 0.040 155.4)",
+          "oklch(49.3% 0.044 155.4)",
+          "oklch(60.7% 0.044 155.4)",
+          "oklch(72.1% 0.040 155.4)",
+          "oklch(83.6% 0.030 155.4)",
+          "oklch(95.0% 0.015 155.4)"
+        ]
+      },
+      "warn-dark": {
+        "role": "status",
+        "displayName": "Caution Amber (dark)",
+        "canonical": "rgb(253 186 116)",
+        "tonalRamp": [
+          "oklch(15.0% 0.035 66.3)",
+          "oklch(26.4% 0.059 66.3)",
+          "oklch(37.9% 0.084 66.3)",
+          "oklch(49.3% 0.110 66.3)",
+          "oklch(60.7% 0.115 66.3)",
+          "oklch(72.1% 0.102 66.3)",
+          "oklch(83.6% 0.077 66.3)",
+          "oklch(95.0% 0.034 66.3)"
+        ]
+      },
+      "warn-bg-dark": {
+        "role": "status",
+        "displayName": "Caution Wash (dark)",
+        "canonical": "rgb(51 33 13)",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 67.1)",
+          "oklch(26.4% 0.028 67.1)",
+          "oklch(37.9% 0.037 67.1)",
+          "oklch(49.3% 0.042 67.1)",
+          "oklch(60.7% 0.042 67.1)",
+          "oklch(72.1% 0.037 67.1)",
+          "oklch(83.6% 0.028 67.1)",
+          "oklch(95.0% 0.014 67.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "monument-lg": {
+        "displayName": "Monument Large",
+        "purpose": "The 404 numeral only."
+      },
+      "monument": {
+        "displayName": "Monument",
+        "purpose": "Gate numbers: step numbers and the best price from 640px; phones use 28px step numerals and a 44px price."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home page H1 only (3rem from 640px, 3.25rem from 1024px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The H1 on every page sign (2.5rem from 640px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles and the FAQ heading (1.5rem from 640px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; also the 16px floor for inputs, so iOS never zooms into a field."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Long Japanese text: results, examples, FAQ answers."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button text; a step's lit button goes to 17px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, legends and the header's tool links."
+      },
+      "label-en": {
+        "displayName": "English Label",
+        "purpose": "The English line under a Japanese title, in the surface's secondary ink (1rem from 640px)."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tags, small sublabels, the footer's legal line."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The entrance curve (Tailwind ease-out override): fast start, soft landing. Used by the step flip and the dialog entrance."
+      },
+      {
+        "name": "flip",
+        "value": "220ms cubic-bezier(0.16, 1, 0.3, 1) both; rotateX(90deg) to 0, opacity 0.4 to 1, under perspective 400px",
+        "purpose": "A step marker re-signs once when its state changes, like a split-flap."
+      },
+      {
+        "name": "band-in",
+        "value": "200ms cubic-bezier(0.16, 1, 0.3, 1) both; translateY(4px) to 0, opacity 0 to 1",
+        "purpose": "Dialog entrance."
+      },
+      {
+        "name": "color-change",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover colour and border changes on buttons, chips, fields, links and tool bands."
+      },
+      {
+        "name": "disclosure",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1); rotate(180deg)",
+        "purpose": "Chevron turn on FAQ rows and the optional-field disclosure; also the step title's colour change."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "150ms; translateX(4px)",
+        "purpose": "The tool band's arrow square on hover."
+      },
+      {
+        "name": "progress-fill",
+        "value": "width 200ms linear",
+        "purpose": "The progress board's yellow bar; it stops at 95% until the answer arrives."
+      },
+      {
+        "name": "skeleton-pulse",
+        "value": "2s cubic-bezier(0.4, 0, 0.6, 1) infinite (opacity)",
+        "purpose": "Loading placeholders for shipping results and the visa form."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.01ms",
+        "purpose": "Under prefers-reduced-motion every animation and transition collapses, and the scroll to the result jumps instead of gliding."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sign Button",
+      "kind": "button",
+      "refersTo": "button-sign",
+      "description": "The one lit action on screen: a yellow plate with a black arrow square and a black label. Turns quiet in place once its step is done.",
+      "html": "<button class=\"ds-btn-sign\" type=\"button\"><span class=\"ds-btn-sign__arrow\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"20\" height=\"20\" stroke-width=\"2.5\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span>メールを作成</button>",
+      "css": ".ds-btn-sign { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px 0 6px; border: 0; border-radius: 4px; background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-sign:hover { background: rgb(var(--c-sign-hover, 242 186 0)); } .ds-btn-sign:focus-visible { outline: 2px solid rgb(11 11 11); outline-offset: 2px; } .ds-btn-sign:disabled { opacity: 0.5; cursor: not-allowed; } .ds-btn-sign:disabled:hover { background: rgb(var(--c-sign, 255 204 0)); } .ds-btn-sign__arrow { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 3px; background: rgb(var(--c-sign-ink, 11 11 11)); color: #FFFFFF; } @media (prefers-color-scheme: dark) { .ds-btn-sign:focus-visible { outline-color: rgb(255 204 0); } }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Every other action, and the primary once its step is done: white plate, near-black 1px outline, tray-grey hover.",
+      "html": "<button class=\"ds-btn-quiet\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"16\" height=\"16\" stroke-width=\"2\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>コピー</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid rgb(var(--c-rule-strong, 11 11 11) / 0.8); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-quiet:hover { background: rgb(var(--c-panel-2, 245 245 246)); } .ds-btn-quiet:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-btn-quiet:disabled { opacity: 0.5; cursor: not-allowed; } .ds-btn-quiet:disabled:hover { background: rgb(var(--c-panel, 255 255 255)); }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action inside a dialog (sending feedback), where yellow stays reserved for the task.",
+      "html": "<button class=\"ds-btn-ink\" type=\"button\">送信する</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 4px; background: rgb(var(--c-ink, 11 11 11)); color: rgb(var(--c-panel, 255 255 255)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-ink:hover { background: rgb(var(--c-ink, 11 11 11) / 0.85); } .ds-btn-ink:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-btn-ink:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text field with its label above: white, control-edge border, ink border and outline on focus, red border when invalid.",
+      "html": "<div class=\"ds-field-group\"><label class=\"ds-label\" for=\"ds-recipient\">宛先</label><input id=\"ds-recipient\" class=\"ds-field\" type=\"text\" placeholder=\"例：株式会社〇〇 山田様\"></div>",
+      "css": ".ds-label { display: block; margin-bottom: 6px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.375; color: rgb(var(--c-ink, 11 11 11)); } .ds-field { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid rgb(var(--c-control, 126 130 136)); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); caret-color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; line-height: 1.625; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-field::placeholder { color: rgb(var(--c-ink-3, 99 103 110)); } .ds-field:hover { border-color: rgb(var(--c-ink-2, 74 77 82)); } .ds-field:focus-visible { border-color: rgb(var(--c-ink, 11 11 11)); outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 1px; } .ds-field[aria-invalid='true'] { border-color: rgb(var(--c-danger, 200 37 27)); } .ds-field:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Example Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Example prompts that fill the request box, led by a quiet 例 label. On phones the row scrolls sideways instead of wrapping.",
+      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"例から選ぶ\"><span class=\"ds-chips__label\" aria-hidden=\"true\">例</span><button class=\"ds-chip\" type=\"button\">会議依頼</button><button class=\"ds-chip\" type=\"button\">お礼</button><button class=\"ds-chip\" type=\"button\">お詫び</button><button class=\"ds-chip\" type=\"button\">問い合わせ</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-chips__label { padding-right: 4px; font-size: 0.875rem; color: rgb(var(--c-ink-3, 99 103 110)); } .ds-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid rgb(var(--c-control, 126 130 136)); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.25; cursor: pointer; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-chip:hover { border-color: rgb(var(--c-ink, 11 11 11)); } .ds-chip:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-chip:disabled { opacity: 0.5; cursor: not-allowed; } .ds-chip:disabled:hover { border-color: rgb(var(--c-control, 126 130 136)); }"
+    },
+    {
+      "name": "Frame Header",
+      "kind": "nav",
+      "refersTo": "frame-bar",
+      "description": "The black frame every sign hangs from: the mark, then the three tools with the current one lit yellow. No menu button.",
+      "html": "<header class=\"ds-frame\"><a class=\"ds-frame__home\" href=\"#\" aria-label=\"Made for X ホーム\"><svg viewBox=\"0 0 200 200\" width=\"32\" height=\"32\" aria-hidden=\"true\"><rect x=\"20\" y=\"20\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#60a5fa\"/><rect x=\"77.5\" y=\"20\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#34d399\"/><rect x=\"135\" y=\"20\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#f87171\"/><rect x=\"20\" y=\"77.5\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#fb923c\"/><rect x=\"77.5\" y=\"77.5\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#a78bfa\"/><rect x=\"135\" y=\"77.5\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#22d3ee\"/><rect x=\"20\" y=\"135\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#fbbf24\"/><rect x=\"77.5\" y=\"135\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#e5e7eb\"/><rect x=\"135\" y=\"135\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#10b981\"/></svg><span lang=\"en\">Made for X</span></a><nav class=\"ds-frame__nav\" aria-label=\"ツール\"><a class=\"ds-frame__link\" href=\"#\" aria-current=\"page\">メール作成</a><a class=\"ds-frame__link\" href=\"#\">韓国ビザ</a><a class=\"ds-frame__link\" href=\"#\">メルカリ送料</a></nav></header>",
+      "css": ".ds-frame { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 24px; border-bottom: 1px solid rgb(var(--c-frame-rule, 46 48 52)); background: rgb(var(--c-frame, 11 11 11)); color: rgb(var(--c-frame-ink, 255 255 255)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-frame__home { display: inline-flex; align-items: center; gap: 10px; border-radius: 4px; color: inherit; text-decoration: none; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.025em; } .ds-frame__nav { display: flex; gap: 4px; margin-left: auto; } .ds-frame__link { display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 4px; color: rgb(var(--c-frame-ink-2, 185 188 193)); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-frame__link:hover { background: rgb(255 255 255 / 0.1); color: rgb(var(--c-frame-ink, 255 255 255)); } .ds-frame__link[aria-current='page'] { background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); } .ds-frame a:focus-visible { outline: 2px solid rgb(255 204 0); outline-offset: 2px; }"
+    },
+    {
+      "name": "Step Markers",
+      "kind": "custom",
+      "refersTo": "step-marker-current",
+      "description": "Gate-number squares that number the task: done (ink with a check), current (lit yellow), not reached (grey outline). A state change flips the face once.",
+      "html": "<div class=\"ds-steps\"><div class=\"ds-step\"><span class=\"ds-step__gate\" aria-hidden=\"true\"><span class=\"ds-step__marker ds-step__marker--done\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"36\" height=\"36\" stroke-width=\"3\"><path d=\"M20 6 9 17l-5-5\"/></svg></span></span><h2 class=\"ds-step__title\">用件を書く</h2></div><div class=\"ds-step\"><span class=\"ds-step__gate\" aria-hidden=\"true\"><span class=\"ds-step__marker ds-step__marker--current\">2</span></span><h2 class=\"ds-step__title\">言語を選んで作成</h2></div><div class=\"ds-step ds-step--todo\"><span class=\"ds-step__gate\" aria-hidden=\"true\"><span class=\"ds-step__marker ds-step__marker--todo\">3</span></span><h2 class=\"ds-step__title\">確認してコピー</h2></div></div>",
+      "css": ".ds-steps { display: flex; flex-direction: column; gap: 36px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-step { display: flex; align-items: center; gap: 16px; } .ds-step__gate { display: inline-flex; flex-shrink: 0; width: 72px; height: 72px; perspective: 400px; } .ds-step__marker { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; border-radius: 4px; font-size: 3.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; animation: ds-flip 220ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-step__marker--current { background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); } .ds-step__marker--done { background: rgb(var(--c-ink, 11 11 11)); color: rgb(var(--c-panel, 255 255 255)); } .ds-step__marker--todo { border: 2px solid rgb(var(--c-ink-3, 99 103 110) / 0.5); color: rgb(var(--c-ink-3, 99 103 110)); } .ds-step__title { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.375; color: rgb(var(--c-ink, 11 11 11)); font-feature-settings: 'palt'; transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-step--todo .ds-step__title { color: rgb(var(--c-ink-3, 99 103 110)); } @keyframes ds-flip { 0% { transform: rotateX(90deg); opacity: 0.4; } 100% { transform: rotateX(0deg); opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-step__marker { animation: none; } }"
+    },
+    {
+      "name": "Page Sign",
+      "kind": "custom",
+      "refersTo": "page-sign",
+      "description": "The yellow sign every page opens with: pictogram square, Japanese H1, English line, one-sentence lead, and the mode tabs with the current one inverted.",
+      "html": "<div class=\"ds-sign\"><div class=\"ds-sign__head\"><span class=\"ds-sign__picto\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"40\" height=\"40\" stroke-width=\"2\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/></svg></span><div class=\"ds-sign__names\"><h1 class=\"ds-sign__title\">日本語メール作成 AI</h1><p class=\"ds-sign__en\" lang=\"en\">Japanese Email Writer</p></div></div><p class=\"ds-sign__lead\">用件を書くだけで、丁寧なビジネスメールが完成します。日本語・英語・中国語に対応。</p><nav class=\"ds-sign__tabs\" aria-label=\"作成モード\"><a class=\"ds-sign__tab\" href=\"#\" aria-current=\"page\">メール作成</a><a class=\"ds-sign__tab\" href=\"#\">返信作成</a><a class=\"ds-sign__tab\" href=\"#\">チャット作成</a></nav></div>",
+      "css": ".ds-sign { padding: 36px 24px 28px; background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-sign__head { display: flex; align-items: flex-start; gap: 20px; } .ds-sign__picto { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 72px; height: 72px; border-radius: 4px; background: rgb(var(--c-sign-ink, 11 11 11)); color: #FFFFFF; } .ds-sign__names { min-width: 0; padding-top: 2px; } .ds-sign__title { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; font-feature-settings: 'palt'; text-wrap: balance; } .ds-sign__en { margin: 2px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.375; color: rgb(var(--c-sign-ink-2, 74 63 0)); } .ds-sign__lead { max-width: 38em; margin: 20px 0 0; font-size: 1.125rem; font-weight: 500; line-height: 1.625; } .ds-sign__tabs { display: flex; gap: 8px; margin-top: 24px; } .ds-sign__tab { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1px solid rgb(var(--c-sign-ink, 11 11 11) / 0.7); border-radius: 4px; color: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-sign__tab:hover { background: rgb(var(--c-sign-ink, 11 11 11) / 0.1); } .ds-sign__tab[aria-current='page'] { border-color: transparent; background: rgb(var(--c-sign-ink, 11 11 11)); color: rgb(var(--c-sign, 255 204 0)); } .ds-sign__tab:focus-visible { outline: 2px solid rgb(11 11 11); outline-offset: 2px; }"
+    },
+    {
+      "name": "Result Panel (example state)",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "The flat work panel, shown in its first state: a real example of the output in receded grey, tagged 例, where the result will appear.",
+      "html": "<section class=\"ds-result\"><div class=\"ds-result__body\"><p class=\"ds-result__hint\"><span class=\"ds-result__tag\">例</span>ここに完成したメールが表示されます</p><p class=\"ds-result__example\">件名：打ち合わせ日程のご相談\n\n株式会社〇〇\n山田様\n\nいつもお世話になっております。\n△△株式会社の佐藤です。</p></div></section>",
+      "css": ".ds-result { overflow: hidden; border: 1px solid rgb(var(--c-rule, 214 216 219)); border-radius: 6px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-result__body { padding: 20px; } .ds-result__hint { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.875rem; color: rgb(var(--c-ink-3, 99 103 110)); } .ds-result__tag { padding: 0 6px; border: 1px solid rgb(var(--c-ink-3, 99 103 110) / 0.6); border-radius: 3px; font-size: 0.75rem; font-weight: 600; line-height: 20px; } .ds-result__example { margin: 0; white-space: pre-wrap; font-size: 0.9375rem; line-height: 1.85; color: rgb(var(--c-ink-3, 99 103 110)); }"
+    },
+    {
+      "name": "Answer Sign",
+      "kind": "custom",
+      "refersTo": "answer-sign",
+      "description": "A computed best answer leading the results as a small yellow sign, with the price at monument size.",
+      "html": "<div class=\"ds-answer\"><p class=\"ds-answer__legend\">いちばん安い配送方法 <span class=\"ds-answer__num\">（全20件中）</span></p><div class=\"ds-answer__row\"><div><h3 class=\"ds-answer__name\">ネコポス</h3><p class=\"ds-answer__meta\">らくらくメルカリ便 · ネコポス</p></div><p class=\"ds-answer__price\"><span class=\"ds-answer__yen\">¥</span>210<span class=\"ds-answer__tax\">税込</span></p></div></div>",
+      "css": ".ds-answer { padding: 20px; border-radius: 6px; background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-answer__legend { margin: 0; font-size: 0.875rem; font-weight: 600; color: rgb(var(--c-sign-ink-2, 74 63 0)); } .ds-answer__num { font-variant-numeric: tabular-nums; } .ds-answer__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 16px; margin-top: 6px; } .ds-answer__name { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.375; } .ds-answer__meta { margin: 0; font-size: 0.875rem; font-weight: 500; color: rgb(var(--c-sign-ink-2, 74 63 0)); } .ds-answer__price { margin: 0; font-size: 3.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-answer__yen { margin-right: 2px; font-size: 0.55em; vertical-align: 0.35em; } .ds-answer__tax { margin-left: 6px; font-size: 0.875rem; font-weight: 600; letter-spacing: normal; color: rgb(var(--c-sign-ink-2, 74 63 0)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sign at the Decision Point",
+    "overview": "Every page is a wayfinding sign hung exactly where a visitor has to decide what to do. A black frame (the header) carries a yellow sign that says what this tool makes. Below it, numbered gate markers say what to do next, and only the step you are on is lit. The look is borrowed from airport and station signage because that signage is built for the same reader: someone in a hurry, often on a phone, often reading a second language.\n\nThe density follows the Japanese web, not the Western landing page: no hero, no padding for its own sake, and the task starts in the first phone screen. Surfaces are flat plates separated by 1px hairlines and changes of tone, with small, nearly square corners and no shadows. Signika, a typeface drawn for wayfinding, sets the Latin letters and numerals; Japanese falls through to the platform's own gothic. Japanese comes first and English follows as a smaller line, as on station signs.\n\nDark mode is the same terminal at night: the frame turns fully black, the ground near-black, the work panels graphite, and the yellow stays lit. The one confirmed rejection is the category default for tool sites: a centred title over a white card form with a blue button and emoji chips.",
+    "keyCharacteristics": [
+      "One yellow page sign opens every page: pictogram square, Japanese title, English line, one-sentence lead.",
+      "Gate-number step markers that flip like a split-flap board when their state changes.",
+      "Exactly one lit (yellow) button on screen at a time.",
+      "Flat: tone and hairlines, zero shadows.",
+      "Pictograms and numbers sit in squares.",
+      "Japanese first, English second, in one font stack.",
+      "Light and dark come from the same tokens; the yellow never changes."
+    ],
+    "rules": [
+      {
+        "name": "The Lit Sign Rule",
+        "body": "Yellow means \"you are here\", \"do this next\", or \"this is your answer\", and nothing else. Why: a colour that guides keeps guiding only while it is rare.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Lit Button Rule",
+        "body": "At most one yellow button is on screen. When its step is done, the same button turns quiet in place and the next step's action lights up (create, then copy). Actions outside the task, such as sending feedback, use the ink button. Why: the eye should find the next action without reading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber, Not Yellow Rule",
+        "body": "Warnings are amber text on an amber wash, never sign yellow. Why: in airport wayfinding yellow is the colour of directions, so a yellow warning would read as an instruction.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Stack Rule",
+        "body": "Every element uses one font stack: Signika draws Latin and numerals, the platform gothic draws Japanese. No second typeface, no monospace, no letter-spaced uppercase labels; Latin is tightened only at display sizes. Why: the two scripts already give enough contrast.",
+        "section": "typography"
+      },
+      {
+        "name": "The Gate Number Rule",
+        "body": "A number that orients the visitor (a step, the best price, a PDF page, a form section, the 404) is bold, tabular and large, set in or beside a square like a gate number. Every other number is tabular too (counts, list prices, timers). Why: numbers are the fastest thing to scan on a sign, and tabular digits don't jitter when they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Station Sign Rule",
+        "body": "Japanese first at full size; English under it, smaller, in the surface's secondary ink (olive on yellow, grey elsewhere), in mixed case: Title Case for names, sentence case for messages. On the visa form the official form's Korean leads, with English and Japanese beneath. Why: Japanese readers are not slowed down, and second-language readers get a lifeline.",
+        "section": "typography"
+      },
+      {
+        "name": "The First Screen Rule",
+        "body": "On a 390 × 844 phone, the lit primary button sits inside the first screen. The build holds the first textarea to 6.5rem on phones, scrolls the example chips sideways instead of wrapping them, and folds optional fields (recipient, signature) into a closed disclosure to make it fit. Why: visitors arrive from search with one job and must be able to start it without scrolling.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Shift Rule",
+        "body": "State changes restyle in place. An error takes the slot the hint held (reserved at 3rem), the character meter's slot swaps for the error message, buttons change colour without changing size, and step markers flip where they stand. Why: borrowed from split-flap boards; nothing jumps under the visitor's thumb.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Plate Rule",
+        "body": "No drop shadows and no blur. A sign is a printed plate; hierarchy comes from yellow, black and hairlines. Why: shadows make cards float, and this layout is ruled, not stacked.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Rule",
+        "body": "Pictograms, step numbers, arrow marks, page numbers and section numbers all sit in squares, as on airport signs; the loading spinner is the only circle. Why: squares tile and align, and they make every pictogram read as part of one sign family.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Inverted-on-Yellow Rule",
+        "body": "On a yellow surface the active element inverts to black with yellow text: the current mode tab, the 404's way back, a hovered tool band. Why: you cannot light yellow on yellow.",
+        "section": "components"
+      },
+      {
+        "name": "The Example-First Rule",
+        "body": "Before the visitor acts, the result area shows a real example of the output in Receded Grey, tagged 例, where the real output will appear. Why: a visible example explains the tool faster than any description.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do open every tool page with the page sign: pictogram square, Japanese H1, English line, one sentence.",
+      "Do number the task as steps with gate-number markers, and light only the current step.",
+      "Do keep one yellow button on screen, and turn it quiet in place when its step is done.",
+      "Do use the colour tokens (ground, panel, ink, rule and the rest), never literal colours, so dark mode follows on its own.",
+      "Do set numbers in tabular figures, and the numbers that orient at gate-number size.",
+      "Do separate sections with 1px hairlines and changes of tone.",
+      "Do draw icons as line icons (2px stroke; 2.5px for arrows, 3px for checks), inside a pictogram square or beside a label."
+    ],
+    "donts": [
+      "Don't use drop shadows, blur or floating cards.",
+      "Don't use yellow for warnings, notification badges or decoration; warnings are amber.",
+      "Don't put pictograms or step numbers in circles or pills.",
+      "Don't use emoji or text characters as icons.",
+      "Don't add eyebrow or kicker lines above headings. A small line above a value is fine only when it says what the value is, like the answer sign's 「いちばん安い配送方法（全20件中）」.",
+      "Don't add letter-spaced uppercase labels.",
+      "Don't take the logo's nine colours into the UI, or place the mark on anything but black (the frame or a pictogram square).",
+      "Don't add a hero or extra whitespace above the tool; the task starts in the first screen.",
+      "Don't fall back to the category default: a centred title over a white card form with a blue button and emoji chips."
+    ]
+  }
+}

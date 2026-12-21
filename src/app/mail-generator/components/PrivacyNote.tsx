@@ -16,7 +16,7 @@ export default function PrivacyNote({ poweredBy }: { poweredBy: string }) {
           プライバシーポリシー
         </Link>
         {shouldShowUpdateNotification() && (
-          <span className="rounded-[3px] bg-sign px-1.5 py-0.5 text-xs font-bold leading-none text-sign-ink">
+          <span className="rounded-[3px] bg-ink px-1.5 py-0.5 text-xs font-bold leading-none text-panel">
             更新
           </span>
         )}

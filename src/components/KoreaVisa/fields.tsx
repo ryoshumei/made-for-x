@@ -13,7 +13,7 @@ import { TriangleAlert } from 'lucide-react';
 
 // 16px on phones so iOS does not zoom into the field; denser from sm up.
 const inputCls =
-  'w-full rounded-control border border-rule bg-panel px-3 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-3 focus-visible:border-ink focus-visible:outline-offset-1 sm:py-2 sm:text-[0.9375rem]';
+  'w-full rounded-control border border-control bg-panel px-3 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-2 focus-visible:border-ink focus-visible:outline-offset-1 sm:py-2 sm:text-[0.9375rem]';
 
 export function FieldLabel({ field, warned }: { field: Field; warned: boolean }) {
   return (
@@ -149,7 +149,7 @@ export function OptionPills({
             className={`min-h-[40px] rounded-control border px-3 py-1.5 text-left text-sm leading-snug transition-colors duration-150 ${
               on
                 ? 'border-ink bg-ink font-semibold text-panel'
-                : 'border-rule bg-panel text-ink hover:border-ink'
+                : 'border-control bg-panel text-ink hover:border-ink'
             }`}
           >
             {o.label.ko}{' '}

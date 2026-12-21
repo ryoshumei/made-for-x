@@ -33,6 +33,7 @@ const config: Config = {
           DEFAULT: token('rule'),
           strong: token('rule-strong'),
         },
+        control: token('control'),
         frame: {
           DEFAULT: token('frame'),
           ink: token('frame-ink'),
@@ -78,15 +79,10 @@ const config: Config = {
           '0%': { opacity: '0', transform: 'translateY(4px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        'progress-sweep': {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(250%)' },
-        },
       },
       animation: {
         flip: 'flip 220ms cubic-bezier(0.16, 1, 0.3, 1) both',
         'band-in': 'band-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both',
-        'progress-sweep': 'progress-sweep 1.4s ease-in-out infinite',
       },
     },
   },

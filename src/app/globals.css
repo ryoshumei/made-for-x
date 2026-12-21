@@ -24,6 +24,8 @@
   --c-panel-2: 245 245 246;
   --c-rule: 214 216 219;
   --c-rule-strong: 11 11 11;
+  /* Resting edge of a control: >= 3:1 against ground and panels (WCAG 1.4.11). */
+  --c-control: 126 130 136;
 
   --c-frame: 11 11 11;
   --c-frame-ink: 255 255 255;
@@ -58,6 +60,7 @@
     --c-panel-2: 31 32 35;
     --c-rule: 46 48 52;
     --c-rule-strong: 243 243 241;
+    --c-control: 98 102 108;
 
     --c-frame: 0 0 0;
     --c-frame-rule: 38 40 44;
@@ -166,7 +169,7 @@
   }
 
   .field {
-    @apply block w-full rounded-control border border-rule bg-panel px-3.5 py-3 text-base leading-relaxed text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-3 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply block w-full rounded-control border border-control bg-panel px-3.5 py-3 text-base leading-relaxed text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .field:focus-visible {
@@ -214,11 +217,7 @@
   }
 
   .chip {
-    @apply inline-flex min-h-[40px] items-center rounded-control border border-rule bg-panel px-3.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-rule;
-  }
-
-  .prose-ja {
-    @apply max-w-[40em] text-base leading-[1.9] text-ink-2;
+    @apply inline-flex min-h-[40px] items-center rounded-control border border-control bg-panel px-3.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-control;
   }
 }
 

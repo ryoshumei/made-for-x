@@ -32,7 +32,7 @@ export default function MailModeTabs({ active }: { active: Mode }) {
                 <Icon className="hidden h-[1.1rem] w-[1.1rem] sm:block" aria-hidden="true" />
                 {label}
                 {key === 'chat' && showNewTag && (
-                  <span className="rounded-[3px] bg-sign-ink px-1.5 py-0.5 text-[0.6875rem] font-bold leading-none text-sign">
+                  <span className="rounded-[3px] bg-sign-ink px-1.5 py-0.5 text-xs font-bold leading-none text-sign">
                     NEW
                   </span>
                 )}

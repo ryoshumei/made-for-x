@@ -309,7 +309,7 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] flex-1 justify-start pr-4 text-[1.0625rem] sm:flex-none sm:min-w-[13rem] sm:pr-6`}
+                className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] flex-1 justify-start pr-4 text-lg sm:flex-none sm:min-w-[13rem] sm:pr-6`}
               >
                 {step2 !== 'done' && (
                   <span className="btn-sign__arrow">
@@ -327,7 +327,7 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
             </div>
 
             {mode === 'email' && (
-              <details className="group rounded-control border border-rule bg-panel">
+              <details className="group rounded-control border border-control bg-panel">
                 <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.9375rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   宛先・署名を入れる（任意）
                   <ChevronDown

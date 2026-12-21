@@ -10,9 +10,9 @@ interface DimensionInputProps {
 }
 
 const FIELDS: { key: keyof ShippingDimensions; label: string; placeholder: string }[] = [
-  { key: 'length', label: '長さ', placeholder: '25.0' },
-  { key: 'width', label: '幅', placeholder: '18.0' },
-  { key: 'height', label: '高さ', placeholder: '2.5' },
+  { key: 'length', label: '長さ', placeholder: '例 25' },
+  { key: 'width', label: '幅', placeholder: '例 18' },
+  { key: 'height', label: '高さ', placeholder: '例 2.5' },
 ];
 
 export default function DimensionInput({
@@ -56,7 +56,7 @@ export default function DimensionInput({
                 step="0.1"
                 value={dimensions[key] === 0 ? '' : dimensions[key]}
                 onChange={(e) => handleInputChange(key, e.target.value)}
-                className="field tnum h-14 pr-10 text-xl font-bold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                className="field tnum h-14 pr-10 text-xl font-bold placeholder:text-base placeholder:font-normal [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 placeholder={placeholder}
                 disabled={disabled}
                 aria-invalid={
@@ -97,7 +97,7 @@ export default function DimensionInput({
         </p>
       )}
 
-      <details className="group mt-3 rounded-control border border-rule bg-panel">
+      <details className="group mt-3 rounded-control border border-control bg-panel">
         <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.9375rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
           寸法の測り方
           <ChevronDown
