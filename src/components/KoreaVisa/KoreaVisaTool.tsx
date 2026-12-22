@@ -91,10 +91,10 @@ export function KoreaVisaTool() {
             / Unofficial helper tool — not affiliated with the Korean government or any consulate.
           </p>
           <details className="group">
-            <summary className="inline-flex min-h-[32px] cursor-pointer list-none items-center gap-1.5 font-medium text-ink underline decoration-ink-3/60 [&::-webkit-details-marker]:hidden">
+            <summary className="step-link inline-flex min-h-[32px] cursor-pointer list-none items-center gap-1.5 font-medium text-ink underline decoration-ink-3/60 [&::-webkit-details-marker]:hidden">
               最新の公式様式と収録版 / Official form &amp; bundled version
               <ChevronDown
-                className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+                className="h-4 w-4 shrink-0 text-ink-3 transition-transform group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
@@ -104,7 +104,7 @@ export function KoreaVisaTool() {
                   href={OFFICIAL_PORTAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-ink underline decoration-ink-3/60 hover:decoration-ink"
+                  className="step-link font-medium text-ink underline decoration-ink-3/60"
                 >
                   最新の公式様式はこちらで確認 / Verify the current official form here
                   (overseas.mofa.go.kr)
@@ -116,7 +116,7 @@ export function KoreaVisaTool() {
                   href={FORM_REFERENCE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-ink-2 underline decoration-ink-3/60 hover:decoration-ink"
+                  className="step-link font-medium text-ink-2 underline decoration-ink-3/60"
                 >
                   参照元 / Reference
                 </a>
@@ -213,10 +213,10 @@ export function KoreaVisaTool() {
               data-testid="clear-all"
               onClick={onClearClick}
               onBlur={() => setClearArmed(false)}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-control border px-3 text-xs font-semibold transition-colors duration-150 ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-control border px-3 text-xs font-semibold ${
                 clearArmed
                   ? 'border-danger bg-danger-bg text-danger'
-                  : 'border-frame-ink/30 text-frame-ink-2 hover:border-frame-ink hover:text-frame-ink'
+                  : 'step-ghost-frame border-frame-ink/30 text-frame-ink-2'
               }`}
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -230,7 +230,7 @@ export function KoreaVisaTool() {
               data-testid="download"
               onClick={download}
               disabled={!filledBytes || stale}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-control bg-sign py-1 pl-1 pr-3.5 text-sm font-bold text-sign-ink transition-colors duration-150 hover:bg-sign-hover disabled:opacity-50"
+              className="step-sign inline-flex min-h-[40px] items-center gap-2 rounded-control py-1 pl-1 pr-3.5 text-sm font-bold text-sign-ink disabled:opacity-50 disabled:hover:bg-sign"
             >
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] bg-sign-ink text-white">
                 <Download className="h-4 w-4" aria-hidden="true" />

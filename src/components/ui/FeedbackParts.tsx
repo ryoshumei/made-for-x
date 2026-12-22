@@ -26,7 +26,7 @@ export function FeedbackHeader({
         onClick={onClose}
         disabled={disabled}
         aria-label="閉じる"
-        className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-control text-ink-2 hover:bg-panel-2 hover:text-ink disabled:opacity-50"
+        className="step-ghost -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-control text-ink-2 disabled:opacity-50 disabled:hover:bg-transparent"
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -46,7 +46,7 @@ export function CheckRow({
   children: ReactNode;
 }) {
   return (
-    <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-control px-2 py-1.5 hover:bg-panel-2">
+    <label className="step-ghost flex min-h-[44px] cursor-pointer items-center gap-3 rounded-control px-2 py-1.5 has-[:disabled]:hover:bg-transparent">
       <input
         type="checkbox"
         checked={checked}

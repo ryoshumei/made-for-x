@@ -5,6 +5,9 @@ import type { Config } from 'tailwindcss';
 const token = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 const config: Config = {
+  // Hover styles only on devices that really hover (mouse, trackpad), so a tap
+  // on a phone never leaves a control stuck in its hover colour.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -16,6 +19,7 @@ const config: Config = {
         sign: {
           DEFAULT: token('sign'),
           hover: token('sign-hover'),
+          press: token('sign-press'),
           ink: token('sign-ink'),
           'ink-2': token('sign-ink-2'),
         },
@@ -28,6 +32,8 @@ const config: Config = {
         panel: {
           DEFAULT: token('panel'),
           2: token('panel-2'),
+          3: token('panel-3'),
+          4: token('panel-4'),
         },
         rule: {
           DEFAULT: token('rule'),
@@ -67,8 +73,13 @@ const config: Config = {
         control: '4px',
         panel: '6px',
       },
+      // The One Step Rule (DESIGN.md): every hover, focus and press change uses
+      // the same 150ms ease-out, so all the parts that change move together.
+      transitionDuration: {
+        DEFAULT: '150ms',
+      },
       transitionTimingFunction: {
-        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        DEFAULT: 'cubic-bezier(0.2, 0, 0, 1)',
       },
       keyframes: {
         flip: {

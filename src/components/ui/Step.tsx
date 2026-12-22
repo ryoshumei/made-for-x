@@ -58,7 +58,7 @@ const Step = forwardRef<HTMLElement, StepProps>(function Step(
         <StepMarker n={n} state={state} />
         <h2
           id={headingId}
-          className={`min-w-0 flex-1 text-lg font-bold leading-snug transition-colors duration-200 sm:text-2xl ${
+          className={`min-w-0 flex-1 text-lg font-bold leading-snug transition-colors sm:text-2xl ${
             state === 'todo' ? 'text-ink-3' : 'text-ink'
           }`}
         >

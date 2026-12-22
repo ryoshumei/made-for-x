@@ -13,7 +13,7 @@ import { TriangleAlert } from 'lucide-react';
 
 // 16px on phones so iOS does not zoom into the field; denser from sm up.
 const inputCls =
-  'w-full rounded-control border border-control bg-panel px-3 py-2.5 text-base text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-2 focus-visible:border-ink focus-visible:outline-offset-1 sm:py-2 sm:text-[0.9375rem]';
+  'w-full rounded-control border border-control bg-panel px-3 py-2.5 text-base text-ink transition-colors placeholder:text-ink-3 hover:border-ink-2 focus-visible:border-ink focus-visible:outline-offset-1 sm:py-2 sm:text-[0.9375rem]';
 
 /** id of a field's visible label, used by groups (date parts, options, tables) */
 export const labelId = (field: Field) => `l-${field.id}`;
@@ -170,10 +170,10 @@ export function OptionPills({
             type="button"
             aria-pressed={on}
             onClick={() => toggle(o.value)}
-            className={`min-h-[40px] rounded-control border px-3 py-1.5 text-left text-sm leading-snug transition-colors duration-150 ${
+            className={`min-h-[40px] rounded-control border px-3 py-1.5 text-left text-sm leading-snug ${
               on
-                ? 'border-ink bg-ink font-semibold text-panel'
-                : 'border-control bg-panel text-ink hover:border-ink'
+                ? 'step-ink border-ink font-semibold text-panel'
+                : 'step-edge border-control text-ink'
             }`}
           >
             {o.label.ko}{' '}

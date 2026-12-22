@@ -34,6 +34,21 @@
           "oklch(95.0% 0.055 86.6)"
         ]
       },
+      "sign-press": {
+        "role": "primary",
+        "displayName": "Pressed Sign Yellow",
+        "canonical": "rgb(227 170 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 86.6)",
+          "oklch(26.4% 0.054 86.6)",
+          "oklch(37.9% 0.078 86.6)",
+          "oklch(49.3% 0.101 86.6)",
+          "oklch(60.7% 0.124 86.6)",
+          "oklch(72.1% 0.147 86.6)",
+          "oklch(83.6% 0.110 86.6)",
+          "oklch(95.0% 0.055 86.6)"
+        ]
+      },
       "sign-ink": {
         "role": "primary",
         "displayName": "Sign Black",
@@ -203,6 +218,36 @@
         "role": "neutral",
         "displayName": "Tray Grey",
         "canonical": "rgb(245 245 246)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 286.4)",
+          "oklch(26.4% 0.001 286.4)",
+          "oklch(37.9% 0.001 286.4)",
+          "oklch(49.3% 0.001 286.4)",
+          "oklch(60.7% 0.001 286.4)",
+          "oklch(72.1% 0.001 286.4)",
+          "oklch(83.6% 0.001 286.4)",
+          "oklch(95.0% 0.000 286.4)"
+        ]
+      },
+      "panel-3": {
+        "role": "neutral",
+        "displayName": "Step Grey",
+        "canonical": "rgb(235 236 238)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 286.4)",
+          "oklch(26.4% 0.001 286.4)",
+          "oklch(37.9% 0.001 286.4)",
+          "oklch(49.3% 0.001 286.4)",
+          "oklch(60.7% 0.001 286.4)",
+          "oklch(72.1% 0.001 286.4)",
+          "oklch(83.6% 0.001 286.4)",
+          "oklch(95.0% 0.000 286.4)"
+        ]
+      },
+      "panel-4": {
+        "role": "neutral",
+        "displayName": "Pressed Grey",
+        "canonical": "rgb(225 226 229)",
         "tonalRamp": [
           "oklch(15.0% 0.000 286.4)",
           "oklch(26.4% 0.001 286.4)",
@@ -424,6 +469,36 @@
           "oklch(95.0% 0.002 271.2)"
         ]
       },
+      "panel-3-dark": {
+        "role": "neutral",
+        "displayName": "Step Grey (dark)",
+        "canonical": "rgb(38 39 42)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 271.2)",
+          "oklch(26.4% 0.004 271.2)",
+          "oklch(37.9% 0.005 271.2)",
+          "oklch(49.3% 0.006 271.2)",
+          "oklch(60.7% 0.006 271.2)",
+          "oklch(72.1% 0.005 271.2)",
+          "oklch(83.6% 0.004 271.2)",
+          "oklch(95.0% 0.002 271.2)"
+        ]
+      },
+      "panel-4-dark": {
+        "role": "neutral",
+        "displayName": "Pressed Grey (dark)",
+        "canonical": "rgb(46 47 51)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 271.2)",
+          "oklch(26.4% 0.004 271.2)",
+          "oklch(37.9% 0.005 271.2)",
+          "oklch(49.3% 0.006 271.2)",
+          "oklch(60.7% 0.006 271.2)",
+          "oklch(72.1% 0.005 271.2)",
+          "oklch(83.6% 0.004 271.2)",
+          "oklch(95.0% 0.002 271.2)"
+        ]
+      },
       "rule-dark": {
         "role": "neutral",
         "displayName": "Hairline Grey (dark)",
@@ -624,9 +699,9 @@
     "shadows": [],
     "motion": [
       {
-        "name": "ease-out",
+        "name": "entrance-curve",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The entrance curve (Tailwind ease-out override): fast start, soft landing. Used by the step flip and the dialog entrance."
+        "purpose": "The entrance curve: fast start, soft landing. Written into the step flip and the dialog entrance."
       },
       {
         "name": "flip",
@@ -640,18 +715,13 @@
       },
       {
         "name": "color-change",
-        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Hover colour and border changes on buttons, chips, fields, links and tool bands."
+        "value": "150ms cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Tailwind's default transition here: every hover, focus and pressed colour step (The One Step Rule), on fills, edges and link underlines, including the tool bands."
       },
       {
         "name": "disclosure",
-        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1); rotate(180deg)",
+        "value": "150ms cubic-bezier(0.2, 0, 0, 1); rotate(180deg)",
         "purpose": "Chevron turn on FAQ rows and the optional-field disclosure; also the step title's colour change."
-      },
-      {
-        "name": "arrow-nudge",
-        "value": "150ms; translateX(4px)",
-        "purpose": "The tool band's arrow square on hover."
       },
       {
         "name": "progress-fill",
@@ -687,7 +757,7 @@
       "refersTo": "button-sign",
       "description": "The one lit action on screen: a yellow plate with a black arrow square and a black label. Turns quiet in place once its step is done.",
       "html": "<button class=\"ds-btn-sign\" type=\"button\"><span class=\"ds-btn-sign__arrow\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"20\" height=\"20\" stroke-width=\"2.5\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span>メールを作成</button>",
-      "css": ".ds-btn-sign { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px 0 6px; border: 0; border-radius: 4px; background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-sign:hover { background: rgb(var(--c-sign-hover, 242 186 0)); } .ds-btn-sign:focus-visible { outline: 2px solid rgb(11 11 11); outline-offset: 2px; } .ds-btn-sign:disabled { opacity: 0.5; cursor: not-allowed; } .ds-btn-sign:disabled:hover { background: rgb(var(--c-sign, 255 204 0)); } .ds-btn-sign__arrow { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 3px; background: rgb(var(--c-sign-ink, 11 11 11)); color: #FFFFFF; } @media (prefers-color-scheme: dark) { .ds-btn-sign:focus-visible { outline-color: rgb(255 204 0); } }"
+      "css": ".ds-btn-sign { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px 0 6px; border: 0; border-radius: 4px; background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-sign:hover, .ds-btn-sign:focus-visible { background: rgb(var(--c-sign-hover, 242 186 0)); } .ds-btn-sign:active { background: rgb(var(--c-sign-press, 227 170 0)); } .ds-btn-sign:focus-visible { outline: 2px solid rgb(11 11 11); outline-offset: 2px; } .ds-btn-sign:disabled { opacity: 0.5; cursor: not-allowed; } .ds-btn-sign:disabled:hover { background: rgb(var(--c-sign, 255 204 0)); } .ds-btn-sign__arrow { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 3px; background: rgb(var(--c-sign-ink, 11 11 11)); color: #FFFFFF; } @media (prefers-color-scheme: dark) { .ds-btn-sign:focus-visible { outline-color: rgb(255 204 0); } }"
     },
     {
       "name": "Quiet Button",
@@ -695,7 +765,7 @@
       "refersTo": "button-quiet",
       "description": "Every other action, and the primary once its step is done: white plate, near-black 1px outline, tray-grey hover.",
       "html": "<button class=\"ds-btn-quiet\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"16\" height=\"16\" stroke-width=\"2\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>コピー</button>",
-      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid rgb(var(--c-rule-strong, 11 11 11) / 0.8); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-quiet:hover { background: rgb(var(--c-panel-2, 245 245 246)); } .ds-btn-quiet:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-btn-quiet:disabled { opacity: 0.5; cursor: not-allowed; } .ds-btn-quiet:disabled:hover { background: rgb(var(--c-panel, 255 255 255)); }"
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid rgb(var(--c-rule-strong, 11 11 11) / 0.8); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-quiet:hover, .ds-btn-quiet:focus-visible { background: rgb(var(--c-panel-3, 235 236 238)); } .ds-btn-quiet:active { background: rgb(var(--c-panel-4, 225 226 229)); } .ds-btn-quiet:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-btn-quiet:disabled { opacity: 0.5; cursor: not-allowed; } .ds-btn-quiet:disabled:hover { background: rgb(var(--c-panel, 255 255 255)); }"
     },
     {
       "name": "Ink Button",
@@ -703,7 +773,7 @@
       "refersTo": "button-ink",
       "description": "The primary action inside a dialog (sending feedback), where yellow stays reserved for the task.",
       "html": "<button class=\"ds-btn-ink\" type=\"button\">送信する</button>",
-      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 4px; background: rgb(var(--c-ink, 11 11 11)); color: rgb(var(--c-panel, 255 255 255)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-ink:hover { background: rgb(var(--c-ink, 11 11 11) / 0.85); } .ds-btn-ink:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-btn-ink:disabled { opacity: 0.5; cursor: not-allowed; }"
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 4px; background: rgb(var(--c-ink, 11 11 11)); color: rgb(var(--c-panel, 255 255 255)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; user-select: none; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-ink:hover, .ds-btn-ink:focus-visible { background: rgb(var(--c-ink, 11 11 11) / 0.85); } .ds-btn-ink:active { background: rgb(var(--c-ink, 11 11 11) / 0.75); } .ds-btn-ink:disabled:hover { background: rgb(var(--c-ink, 11 11 11)); } .ds-btn-ink:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-btn-ink:disabled { opacity: 0.5; cursor: not-allowed; }"
     },
     {
       "name": "Field",
@@ -711,7 +781,7 @@
       "refersTo": "field",
       "description": "Text field with its label above: white, control-edge border, ink border and outline on focus, red border when invalid.",
       "html": "<div class=\"ds-field-group\"><label class=\"ds-label\" for=\"ds-recipient\">宛先</label><input id=\"ds-recipient\" class=\"ds-field\" type=\"text\" placeholder=\"例：株式会社〇〇 山田様\"></div>",
-      "css": ".ds-label { display: block; margin-bottom: 6px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.375; color: rgb(var(--c-ink, 11 11 11)); } .ds-field { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid rgb(var(--c-control, 126 130 136)); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); caret-color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; line-height: 1.625; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-field::placeholder { color: rgb(var(--c-ink-3, 99 103 110)); } .ds-field:hover { border-color: rgb(var(--c-ink-2, 74 77 82)); } .ds-field:focus-visible { border-color: rgb(var(--c-ink, 11 11 11)); outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 1px; } .ds-field[aria-invalid='true'] { border-color: rgb(var(--c-danger, 200 37 27)); } .ds-field:disabled { opacity: 0.6; cursor: not-allowed; }"
+      "css": ".ds-label { display: block; margin-bottom: 6px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.375; color: rgb(var(--c-ink, 11 11 11)); } .ds-field { display: block; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid rgb(var(--c-control, 126 130 136)); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); caret-color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 1rem; line-height: 1.625; transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-field::placeholder { color: rgb(var(--c-ink-3, 99 103 110)); } .ds-field:hover { border-color: rgb(var(--c-ink-2, 74 77 82)); } .ds-field:focus-visible { border-color: rgb(var(--c-ink, 11 11 11)); outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 1px; } .ds-field[aria-invalid='true'] { border-color: rgb(var(--c-danger, 200 37 27)); } .ds-field:disabled { opacity: 0.6; cursor: not-allowed; }"
     },
     {
       "name": "Example Chips",
@@ -719,7 +789,7 @@
       "refersTo": "chip",
       "description": "Example prompts that fill the request box, led by a quiet 例 label. On phones the row scrolls sideways instead of wrapping.",
       "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"例から選ぶ\"><span class=\"ds-chips__label\" aria-hidden=\"true\">例</span><button class=\"ds-chip\" type=\"button\">会議依頼</button><button class=\"ds-chip\" type=\"button\">お礼</button><button class=\"ds-chip\" type=\"button\">お詫び</button><button class=\"ds-chip\" type=\"button\">問い合わせ</button></div>",
-      "css": ".ds-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-chips__label { padding-right: 4px; font-size: 0.875rem; color: rgb(var(--c-ink-3, 99 103 110)); } .ds-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid rgb(var(--c-control, 126 130 136)); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.25; cursor: pointer; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-chip:hover { border-color: rgb(var(--c-ink, 11 11 11)); } .ds-chip:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-chip:disabled { opacity: 0.5; cursor: not-allowed; } .ds-chip:disabled:hover { border-color: rgb(var(--c-control, 126 130 136)); }"
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-chips__label { padding-right: 4px; font-size: 0.875rem; color: rgb(var(--c-ink-3, 99 103 110)); } .ds-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid rgb(var(--c-control, 126 130 136)); border-radius: 4px; background: rgb(var(--c-panel, 255 255 255)); color: rgb(var(--c-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.25; cursor: pointer; transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-chip:hover, .ds-chip:focus-visible { border-color: rgb(var(--c-ink, 11 11 11)); } .ds-chip:active { border-color: rgb(var(--c-ink, 11 11 11)); background: rgb(var(--c-panel-3, 235 236 238)); } .ds-chip:focus-visible { outline: 2px solid rgb(var(--c-focus, 11 11 11)); outline-offset: 2px; } .ds-chip:disabled { opacity: 0.5; cursor: not-allowed; } .ds-chip:disabled:hover { border-color: rgb(var(--c-control, 126 130 136)); }"
     },
     {
       "name": "Frame Header",
@@ -727,7 +797,7 @@
       "refersTo": "frame-bar",
       "description": "The black frame every sign hangs from: the mark, then the three tools with the current one lit yellow. No menu button.",
       "html": "<header class=\"ds-frame\"><a class=\"ds-frame__home\" href=\"#\" aria-label=\"Made for X ホーム\"><svg viewBox=\"0 0 200 200\" width=\"32\" height=\"32\" aria-hidden=\"true\"><rect x=\"20\" y=\"20\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#60a5fa\"/><rect x=\"77.5\" y=\"20\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#34d399\"/><rect x=\"135\" y=\"20\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#f87171\"/><rect x=\"20\" y=\"77.5\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#fb923c\"/><rect x=\"77.5\" y=\"77.5\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#a78bfa\"/><rect x=\"135\" y=\"77.5\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#22d3ee\"/><rect x=\"20\" y=\"135\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#fbbf24\"/><rect x=\"77.5\" y=\"135\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#e5e7eb\"/><rect x=\"135\" y=\"135\" width=\"45\" height=\"45\" rx=\"8\" fill=\"#10b981\"/></svg><span lang=\"en\">Made for X</span></a><nav class=\"ds-frame__nav\" aria-label=\"ツール\"><a class=\"ds-frame__link\" href=\"#\" aria-current=\"page\">メール作成</a><a class=\"ds-frame__link\" href=\"#\">韓国ビザ</a><a class=\"ds-frame__link\" href=\"#\">メルカリ送料</a></nav></header>",
-      "css": ".ds-frame { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 24px; border-bottom: 1px solid rgb(var(--c-frame-rule, 46 48 52)); background: rgb(var(--c-frame, 11 11 11)); color: rgb(var(--c-frame-ink, 255 255 255)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-frame__home { display: inline-flex; align-items: center; gap: 10px; border-radius: 4px; color: inherit; text-decoration: none; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.025em; } .ds-frame__nav { display: flex; gap: 4px; margin-left: auto; } .ds-frame__link { display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 4px; color: rgb(var(--c-frame-ink-2, 185 188 193)); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-frame__link:hover { background: rgb(255 255 255 / 0.1); color: rgb(var(--c-frame-ink, 255 255 255)); } .ds-frame__link[aria-current='page'] { background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); } .ds-frame a:focus-visible { outline: 2px solid rgb(255 204 0); outline-offset: 2px; }"
+      "css": ".ds-frame { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 24px; border-bottom: 1px solid rgb(var(--c-frame-rule, 46 48 52)); background: rgb(var(--c-frame, 11 11 11)); color: rgb(var(--c-frame-ink, 255 255 255)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-frame__home { display: inline-flex; align-items: center; gap: 10px; border-radius: 4px; color: inherit; text-decoration: none; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.025em; } .ds-frame__nav { display: flex; gap: 4px; margin-left: auto; } .ds-frame__link { display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 4px; color: rgb(var(--c-frame-ink-2, 185 188 193)); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-frame__link:hover, .ds-frame__link:focus-visible { background: rgb(255 255 255 / 0.1); } .ds-frame__link:active { background: rgb(255 255 255 / 0.15); } .ds-frame__link[aria-current='page'] { background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); } .ds-frame a:focus-visible { outline: 2px solid rgb(255 204 0); outline-offset: 2px; }"
     },
     {
       "name": "Step Markers",
@@ -735,7 +805,7 @@
       "refersTo": "step-marker-current",
       "description": "Gate-number squares that number the task: done (ink with a check), current (lit yellow), not reached (grey outline). A state change flips the face once.",
       "html": "<div class=\"ds-steps\"><div class=\"ds-step\"><span class=\"ds-step__gate\" aria-hidden=\"true\"><span class=\"ds-step__marker ds-step__marker--done\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"36\" height=\"36\" stroke-width=\"3\"><path d=\"M20 6 9 17l-5-5\"/></svg></span></span><h2 class=\"ds-step__title\">用件を書く</h2></div><div class=\"ds-step\"><span class=\"ds-step__gate\" aria-hidden=\"true\"><span class=\"ds-step__marker ds-step__marker--current\">2</span></span><h2 class=\"ds-step__title\">言語を選んで作成</h2></div><div class=\"ds-step ds-step--todo\"><span class=\"ds-step__gate\" aria-hidden=\"true\"><span class=\"ds-step__marker ds-step__marker--todo\">3</span></span><h2 class=\"ds-step__title\">確認してコピー</h2></div></div>",
-      "css": ".ds-steps { display: flex; flex-direction: column; gap: 36px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-step { display: flex; align-items: center; gap: 16px; } .ds-step__gate { display: inline-flex; flex-shrink: 0; width: 72px; height: 72px; perspective: 400px; } .ds-step__marker { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; border-radius: 4px; font-size: 3.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; animation: ds-flip 220ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-step__marker--current { background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); } .ds-step__marker--done { background: rgb(var(--c-ink, 11 11 11)); color: rgb(var(--c-panel, 255 255 255)); } .ds-step__marker--todo { border: 2px solid rgb(var(--c-ink-3, 99 103 110) / 0.5); color: rgb(var(--c-ink-3, 99 103 110)); } .ds-step__title { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.375; color: rgb(var(--c-ink, 11 11 11)); font-feature-settings: 'palt'; transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-step--todo .ds-step__title { color: rgb(var(--c-ink-3, 99 103 110)); } @keyframes ds-flip { 0% { transform: rotateX(90deg); opacity: 0.4; } 100% { transform: rotateX(0deg); opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-step__marker { animation: none; } }"
+      "css": ".ds-steps { display: flex; flex-direction: column; gap: 36px; font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-step { display: flex; align-items: center; gap: 16px; } .ds-step__gate { display: inline-flex; flex-shrink: 0; width: 72px; height: 72px; perspective: 400px; } .ds-step__marker { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; border-radius: 4px; font-size: 3.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; animation: ds-flip 220ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-step__marker--current { background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); } .ds-step__marker--done { background: rgb(var(--c-ink, 11 11 11)); color: rgb(var(--c-panel, 255 255 255)); } .ds-step__marker--todo { border: 2px solid rgb(var(--c-ink-3, 99 103 110) / 0.5); color: rgb(var(--c-ink-3, 99 103 110)); } .ds-step__title { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.375; color: rgb(var(--c-ink, 11 11 11)); font-feature-settings: 'palt'; transition: color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-step--todo .ds-step__title { color: rgb(var(--c-ink-3, 99 103 110)); } @keyframes ds-flip { 0% { transform: rotateX(90deg); opacity: 0.4; } 100% { transform: rotateX(0deg); opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-step__marker { animation: none; } }"
     },
     {
       "name": "Page Sign",
@@ -743,7 +813,7 @@
       "refersTo": "page-sign",
       "description": "The yellow sign every page opens with: pictogram square, Japanese H1, English line, one-sentence lead, and the mode tabs with the current one inverted.",
       "html": "<div class=\"ds-sign\"><div class=\"ds-sign__head\"><span class=\"ds-sign__picto\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" width=\"40\" height=\"40\" stroke-width=\"2\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/></svg></span><div class=\"ds-sign__names\"><h1 class=\"ds-sign__title\">日本語メール作成 AI</h1><p class=\"ds-sign__en\" lang=\"en\">Japanese Email Writer</p></div></div><p class=\"ds-sign__lead\">用件を書くだけで、丁寧なビジネスメールが完成します。日本語・英語・中国語に対応。</p><nav class=\"ds-sign__tabs\" aria-label=\"作成モード\"><a class=\"ds-sign__tab\" href=\"#\" aria-current=\"page\">メール作成</a><a class=\"ds-sign__tab\" href=\"#\">返信作成</a><a class=\"ds-sign__tab\" href=\"#\">チャット作成</a></nav></div>",
-      "css": ".ds-sign { padding: 36px 24px 28px; background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-sign__head { display: flex; align-items: flex-start; gap: 20px; } .ds-sign__picto { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 72px; height: 72px; border-radius: 4px; background: rgb(var(--c-sign-ink, 11 11 11)); color: #FFFFFF; } .ds-sign__names { min-width: 0; padding-top: 2px; } .ds-sign__title { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; font-feature-settings: 'palt'; text-wrap: balance; } .ds-sign__en { margin: 2px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.375; color: rgb(var(--c-sign-ink-2, 74 63 0)); } .ds-sign__lead { max-width: 38em; margin: 20px 0 0; font-size: 1.125rem; font-weight: 500; line-height: 1.625; } .ds-sign__tabs { display: flex; gap: 8px; margin-top: 24px; } .ds-sign__tab { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1px solid rgb(var(--c-sign-ink, 11 11 11) / 0.7); border-radius: 4px; color: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-sign__tab:hover { background: rgb(var(--c-sign-ink, 11 11 11) / 0.1); } .ds-sign__tab[aria-current='page'] { border-color: transparent; background: rgb(var(--c-sign-ink, 11 11 11)); color: rgb(var(--c-sign, 255 204 0)); } .ds-sign__tab:focus-visible { outline: 2px solid rgb(11 11 11); outline-offset: 2px; }"
+      "css": ".ds-sign { padding: 36px 24px 28px; background: rgb(var(--c-sign, 255 204 0)); color: rgb(var(--c-sign-ink, 11 11 11)); font-family: var(--font-signika, Signika), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif; } .ds-sign__head { display: flex; align-items: flex-start; gap: 20px; } .ds-sign__picto { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 72px; height: 72px; border-radius: 4px; background: rgb(var(--c-sign-ink, 11 11 11)); color: #FFFFFF; } .ds-sign__names { min-width: 0; padding-top: 2px; } .ds-sign__title { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; font-feature-settings: 'palt'; text-wrap: balance; } .ds-sign__en { margin: 2px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.375; color: rgb(var(--c-sign-ink-2, 74 63 0)); } .ds-sign__lead { max-width: 38em; margin: 20px 0 0; font-size: 1.125rem; font-weight: 500; line-height: 1.625; } .ds-sign__tabs { display: flex; gap: 8px; margin-top: 24px; } .ds-sign__tab { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1px solid rgb(var(--c-sign-ink, 11 11 11) / 0.7); border-radius: 4px; color: inherit; font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-sign__tab:hover, .ds-sign__tab:focus-visible { background: rgb(var(--c-sign-ink, 11 11 11) / 0.1); } .ds-sign__tab:active { background: rgb(var(--c-sign-ink, 11 11 11) / 0.15); } .ds-sign__tab[aria-current='page'] { border-color: transparent; background: rgb(var(--c-sign-ink, 11 11 11)); color: rgb(var(--c-sign, 255 204 0)); } .ds-sign__tab:focus-visible { outline: 2px solid rgb(11 11 11); outline-offset: 2px; }"
     },
     {
       "name": "Result Panel (example state)",

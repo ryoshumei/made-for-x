@@ -98,10 +98,10 @@ export default function DimensionInput({
       )}
 
       <details className="group mt-3 rounded-control border border-control bg-panel">
-        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.9375rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+        <summary className="step-ghost flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 rounded-[3px] px-4 text-[0.9375rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
           寸法の測り方
           <ChevronDown
-            className="h-5 w-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+            className="h-5 w-5 shrink-0 text-ink-3 transition-transform group-open:rotate-180"
             aria-hidden="true"
           />
         </summary>

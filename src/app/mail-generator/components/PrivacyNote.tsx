@@ -11,7 +11,7 @@ export default function PrivacyNote({ poweredBy }: { poweredBy: string }) {
         <span>入力内容は保存されません。</span>
         <Link
           href="/mail-generator/privacy"
-          className="font-medium text-ink-2 underline decoration-ink-3/50 hover:text-ink hover:decoration-ink"
+          className="step-link font-medium text-ink-2 underline decoration-ink-3/50"
         >
           プライバシーポリシー
         </Link>
