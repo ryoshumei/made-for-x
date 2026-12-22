@@ -16,25 +16,19 @@ export default function ToolRows({ label = 'ツール一覧' }: { label?: string
             <Link
               href={tool.href}
               prefetch={tool.prefetch}
-              className="group flex items-center gap-4 rounded-panel border-2 border-sign-ink bg-sign px-3 py-3.5 transition-colors duration-150 hover:bg-sign-ink hover:text-sign sm:gap-5 sm:px-4 sm:py-4"
+              className="step-sign flex items-center gap-4 rounded-panel border-2 border-sign-ink px-3 py-3.5 sm:gap-5 sm:px-4 sm:py-4"
             >
-              <span className="picto h-14 w-14 group-hover:bg-sign group-hover:text-sign-ink">
+              <span className="picto h-14 w-14">
                 <ToolIcon name={tool.icon} className="h-7 w-7" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-lg font-bold leading-snug sm:text-xl">{tool.name}</span>
-                <span
-                  className="block text-sm font-medium text-sign-ink-2 group-hover:text-sign/80"
-                  lang="en"
-                >
+                <span className="block text-sm font-medium text-sign-ink-2" lang="en">
                   {tool.nameEn}
                 </span>
                 <span className="mt-1.5 block text-[0.9375rem] leading-relaxed">{tool.does}</span>
               </span>
-              <span
-                className="picto h-10 w-10 transition-transform duration-150 group-hover:translate-x-1 group-hover:bg-sign group-hover:text-sign-ink"
-                aria-hidden="true"
-              >
+              <span className="picto h-10 w-10" aria-hidden="true">
                 <ArrowRight className="h-5 w-5" strokeWidth={2.5} />
               </span>
             </Link>
@@ -44,7 +38,7 @@ export default function ToolRows({ label = 'ツール一覧' }: { label?: string
                   <Link
                     key={extra.href}
                     href={extra.href}
-                    className="inline-flex min-h-[32px] items-center gap-1 underline decoration-sign-ink/40 underline-offset-4 hover:decoration-sign-ink"
+                    className="step-link inline-flex min-h-[32px] items-center gap-1"
                   >
                     {extra.label}
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />

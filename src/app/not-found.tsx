@@ -43,7 +43,7 @@ export default function NotFound() {
           </p>
           <Link
             href="/"
-            className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-control bg-sign-ink py-1.5 pl-1.5 pr-5 font-semibold text-sign transition-colors duration-150 hover:bg-sign-ink/85"
+            className="step-sign-ink mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-control py-1.5 pl-1.5 pr-5 font-semibold text-sign"
           >
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] bg-sign text-sign-ink">
               <ArrowLeft className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />

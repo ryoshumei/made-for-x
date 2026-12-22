@@ -95,10 +95,8 @@ export function PdfPreview({
             onClick={() => setPage(i)}
             aria-pressed={page === i}
             aria-label={`${i + 1}ページ目 / page ${i + 1}`}
-            className={`tnum inline-flex h-9 w-9 items-center justify-center rounded-control text-sm font-bold transition-colors duration-150 ${
-              page === i
-                ? 'bg-ink text-panel'
-                : 'border border-control bg-panel text-ink-2 hover:border-ink hover:text-ink'
+            className={`tnum inline-flex h-9 w-9 items-center justify-center rounded-control text-sm font-bold ${
+              page === i ? 'step-ink text-panel' : 'step-quiet border border-control text-ink-2'
             }`}
           >
             {i + 1}

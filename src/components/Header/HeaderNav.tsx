@@ -36,10 +36,8 @@ export default function HeaderNav() {
                     href={tool.href}
                     prefetch={tool.prefetch}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex h-10 items-center whitespace-nowrap rounded-control px-2 text-xs font-semibold transition-colors duration-150 min-[360px]:px-2.5 min-[360px]:text-sm sm:h-11 sm:px-3.5 sm:text-[0.9375rem] ${
-                      active
-                        ? 'bg-sign text-sign-ink'
-                        : 'text-frame-ink-2 hover:bg-white/10 hover:text-frame-ink'
+                    className={`flex h-10 items-center whitespace-nowrap rounded-control px-2 text-xs font-semibold min-[360px]:px-2.5 min-[360px]:text-sm sm:h-11 sm:px-3.5 sm:text-[0.9375rem] ${
+                      active ? 'bg-sign text-sign-ink' : 'step-ghost-frame text-frame-ink-2'
                     }`}
                   >
                     {tool.nav}

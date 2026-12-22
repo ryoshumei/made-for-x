@@ -23,10 +23,8 @@ export default function MailModeTabs({ active }: { active: Mode }) {
               <Link
                 href={href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-control px-1.5 text-[0.9375rem] font-semibold transition-colors duration-150 sm:px-4 ${
-                  isActive
-                    ? 'bg-sign-ink text-sign'
-                    : 'border border-sign-ink/70 hover:bg-sign-ink/10'
+                className={`flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-control px-1.5 text-[0.9375rem] font-semibold sm:px-4 ${
+                  isActive ? 'bg-sign-ink text-sign' : 'step-ghost-sign border border-sign-ink/70'
                 }`}
               >
                 <Icon className="hidden h-[1.1rem] w-[1.1rem] sm:block" aria-hidden="true" />

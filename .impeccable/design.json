@@ -34,6 +34,21 @@
           "oklch(95.0% 0.055 86.6)"
         ]
       },
+      "sign-press": {
+        "role": "primary",
+        "displayName": "Pressed Sign Yellow",
+        "canonical": "rgb(227 170 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 86.6)",
+          "oklch(26.4% 0.054 86.6)",
+          "oklch(37.9% 0.078 86.6)",
+          "oklch(49.3% 0.101 86.6)",
+          "oklch(60.7% 0.124 86.6)",
+          "oklch(72.1% 0.147 86.6)",
+          "oklch(83.6% 0.110 86.6)",
+          "oklch(95.0% 0.055 86.6)"
+        ]
+      },
       "sign-ink": {
         "role": "primary",
         "displayName": "Sign Black",
@@ -203,6 +218,21 @@
         "role": "neutral",
         "displayName": "Tray Grey",
         "canonical": "rgb(245 245 246)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 286.4)",
+          "oklch(26.4% 0.001 286.4)",
+          "oklch(37.9% 0.001 286.4)",
+          "oklch(49.3% 0.001 286.4)",
+          "oklch(60.7% 0.001 286.4)",
+          "oklch(72.1% 0.001 286.4)",
+          "oklch(83.6% 0.001 286.4)",
+          "oklch(95.0% 0.000 286.4)"
+        ]
+      },
+      "panel-3": {
+        "role": "neutral",
+        "displayName": "Pressed Grey",
+        "canonical": "rgb(235 236 238)",
         "tonalRamp": [
           "oklch(15.0% 0.000 286.4)",
           "oklch(26.4% 0.001 286.4)",
@@ -413,6 +443,21 @@
         "role": "neutral",
         "displayName": "Tray Grey (dark)",
         "canonical": "rgb(31 32 35)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 271.2)",
+          "oklch(26.4% 0.004 271.2)",
+          "oklch(37.9% 0.005 271.2)",
+          "oklch(49.3% 0.006 271.2)",
+          "oklch(60.7% 0.006 271.2)",
+          "oklch(72.1% 0.005 271.2)",
+          "oklch(83.6% 0.004 271.2)",
+          "oklch(95.0% 0.002 271.2)"
+        ]
+      },
+      "panel-3-dark": {
+        "role": "neutral",
+        "displayName": "Pressed Grey (dark)",
+        "canonical": "rgb(38 39 42)",
         "tonalRamp": [
           "oklch(15.0% 0.002 271.2)",
           "oklch(26.4% 0.004 271.2)",

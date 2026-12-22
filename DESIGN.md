@@ -4,6 +4,7 @@ description: Free, no-sign-up tools for life and work in Japan, drawn as an airp
 colors:
   sign: '#FFCC00'
   sign-hover: '#F2BA00'
+  sign-press: '#E3AA00'
   sign-ink: '#0B0B0B'
   sign-ink-2: '#4A3F00'
   frame: '#0B0B0B'
@@ -16,6 +17,7 @@ colors:
   ground: '#EEEFF0'
   panel: '#FFFFFF'
   panel-2: '#F5F5F6'
+  panel-3: '#EBECEE'
   rule: '#D6D8DB'
   control: '#7E8288'
   danger: '#C8251B'
@@ -31,6 +33,7 @@ colors:
   ground-dark: '#0D0E0F'
   panel-dark: '#17181A'
   panel-2-dark: '#1F2023'
+  panel-3-dark: '#26272A'
   rule-dark: '#2E3034'
   control-dark: '#62666C'
   frame-dark: '#000000'
@@ -160,6 +163,8 @@ components:
     height: '48px'
   button-sign-hover:
     backgroundColor: '{colors.sign-hover}'
+  button-sign-pressed:
+    backgroundColor: '{colors.sign-press}'
   button-sign-arrow:
     backgroundColor: '{colors.sign-ink}'
     textColor: '{colors.frame-ink}'
@@ -174,6 +179,8 @@ components:
     height: '48px'
   button-quiet-hover:
     backgroundColor: '{colors.panel-2}'
+  button-quiet-pressed:
+    backgroundColor: '{colors.panel-3}'
   button-ink:
     backgroundColor: '{colors.ink}'
     textColor: '{colors.panel}'
@@ -282,7 +289,8 @@ A signage palette: one high-visibility yellow, one black, cool greys for the wor
 ### Primary
 
 - **Sign Yellow** (#FFCC00): the lit colour. It fills the page sign, the current tool in the header, the current step marker, the one primary button, the answer sign, the progress bar, text selection, and the focus ring on dark grounds. It is identical in light and dark mode.
-- **Deep Sign Yellow** (#F2BA00): the hover state of yellow buttons. Darker rather than lighter, so the button reads as pressed into the plate.
+- **Deep Sign Yellow** (#F2BA00): the hover and focus step of everything yellow you can click (buttons, tool bands). Darker rather than lighter, so the control reads as pressed into the plate.
+- **Pressed Sign Yellow** (#E3AA00): one step further, while a yellow control is pressed.
 - **Sign Black** (#0B0B0B): all type and pictogram squares on yellow (13:1). It stays black in dark mode because the yellow does.
 - **Olive Sign Ink** (#4A3F00): secondary text on yellow, such as English lines and legends (6.9:1). Tinted from the yellow's own hue so it reads as part of the sign instead of as grey dirt on it.
 
@@ -300,7 +308,8 @@ A signage palette: one high-visibility yellow, one black, cool greys for the wor
 - **Receded Grey** (#63676E; dark #8B9097): hints, placeholders, the character meter, examples, and the number and title of steps not reached yet. At 4.9:1 on the ground it is the lightest a text colour can go here and still pass WCAG AA.
 - **Concourse Grey** (#EEEFF0; dark #0D0E0F): the page ground. Cool rather than warm, so the yellow is the only warm colour on screen.
 - **Panel White** (#FFFFFF; dark #17181A): work surfaces: fields, the result panel, chips, quiet buttons.
-- **Tray Grey** (#F5F5F6; dark #1F2023): the hover fill of quiet controls, the result's action bar, loading skeletons.
+- **Tray Grey** (#F5F5F6; dark #1F2023): the hover and focus step of quiet controls, the result's action bar, loading skeletons.
+- **Pressed Grey** (#EBECEE; dark #26272A): one step further, while a quiet control is pressed. Receded Grey text still holds 4.5:1 on it.
 - **Hairline Grey** (#D6D8DB; dark #2E3034): 1px dividers between sections, rows and panels.
 - **Control Edge** (#7E8288; dark #62666C): the resting border of fields, chips, option pills and page buttons. It holds 3:1 or better against the ground and panels, so a control's edge is visible without hover (WCAG 1.4.11).
 
@@ -368,6 +377,28 @@ Mobile first, one column, designed at 390px. From 1024px a tool splits into two 
 
 **The No Shift Rule.** State changes restyle in place. An error takes the slot the hint held (reserved at 3rem), the character meter's slot swaps for the error message, buttons change colour without changing size, and step markers flip where they stand. Why: borrowed from split-flap boards; nothing jumps under the visitor's thumb.
 
+## Interaction & Motion
+
+A hover only has to say "you can click this". One colour step on the thing under the pointer says it; anything more is noise.
+
+| Control                                                               | Rest                                | Hover and keyboard focus | Pressed             |
+| --------------------------------------------------------------------- | ----------------------------------- | ------------------------ | ------------------- |
+| Yellow (primary buttons, tool bands, visa download)                   | Sign Yellow                         | Deep Sign Yellow         | Pressed Sign Yellow |
+| Quiet (secondary buttons, chips, option pills, page buttons)          | Panel White                         | Tray Grey                | Pressed Grey        |
+| Ink (dialog primary, selected options)                                | Ink                                 | Ink at 85%               | Ink at 75%          |
+| Black on yellow (the 404's way back)                                  | Sign Black                          | at 85%                   | at 75%              |
+| Transparent rows (FAQ rows, fold-out heads, dialog close, check rows) | none                                | Ink at 5%                | Ink at 10%          |
+| Mode tabs on the yellow sign                                          | none                                | Sign Black at 10%        | at 15%              |
+| Header links and the visa "clear" on the black frame                  | none                                | White at 10%             | at 15%              |
+| Text links (footer, privacy, notices, "返信を作成")                   | underline at 40% of the text colour | underline at full colour | as hover            |
+| Fields (inputs, selects, textareas)                                   | Control Edge border                 | Graphite border          | (focus: Ink border) |
+
+### Named Rules
+
+**The One Step Rule.** Hover, keyboard focus and press change one colour of the control itself, by one step: its fill, or for outline-only controls (fields, text links) its edge. Nothing else changes: no movement, no size or border-width change, no icon, arrow or text colour change inside the control, and nothing around it. Every one of these changes uses the same 150ms ease-out (cubic-bezier(0.2, 0, 0, 1)), Tailwind's default transition here, so all the parts that change move together. Keyboard focus takes the hover step plus the 2px focus ring, which appears at once. Pressed takes one more step of the same colour. Hover exists only on devices that really hover (Tailwind's hoverOnlyWhenSupported: hover with a fine pointer), so a tap on a phone never leaves a control lit, and the browser's grey tap flash is turned off. With reduced motion the colours change at once and nothing moves. Why: on 12/22 the home tool bands inverted from yellow to black over 150ms while their icon squares, English line and arrow square flipped at once and the arrow slid 4px; for about 100ms the band was a muddy olive with near-invisible text and icon squares that vanished into it. One step on one surface cannot fall out of step with itself.
+
+State changes that are not hover (a step marker flipping, a fold-out's chevron turning, the dialog rising) keep their own short motion, also only when reduced motion is off.
+
 ## Elevation & Depth
 
 Flat. The build has no box-shadows at all. Depth comes from three things: tone (ground, then panel, then tray), 1px hairlines, and the two lit planes, yellow sign and black frame. The only overlay is the dialog, which sits over a 60% black scrim and rises 4px as it fades in.
@@ -393,15 +424,15 @@ Corners are small and nearly square: 4px for controls (buttons, fields, chips, t
 Confident and plain: a filled plate with a clear label and nothing else.
 
 - **Shape:** gently squared corners (4px), 48px tall. A step's lit button is 52px with 17px text; compact secondary actions are 44px.
-- **Sign (primary):** Sign Yellow with Sign Black semibold text. A 36px black square holding a white arrow (or the copy and check icons) sits 6px in from the left edge, with 20px padding on the right. Hover: Deep Sign Yellow. Disabled: 50% opacity.
-- **Quiet (secondary):** Panel White with Ink text and a near-black 1px outline (ink at 80%); hover fills Tray Grey. Used for every other action, and for the primary once its step is done.
-- **Ink:** solid Ink with white text (off-white with graphite text in dark mode); hover drops to 85%. The primary action inside a dialog, where yellow stays reserved for the task.
-- **Hover / Focus:** colours change over 150ms; focus is the 2px outline at a 2px offset (see Elevation & Depth).
+- **Sign (primary):** Sign Yellow with Sign Black semibold text. A 36px black square holding a white arrow (or the copy and check icons) sits 6px in from the left edge, with 20px padding on the right. Hover and focus: Deep Sign Yellow; pressed: Pressed Sign Yellow. Disabled: 50% opacity, no hover.
+- **Quiet (secondary):** Panel White with Ink text and a near-black 1px outline (ink at 80%); hover and focus fill Tray Grey, pressed fills Pressed Grey; the outline never changes. Used for every other action, and for the primary once its step is done.
+- **Ink:** solid Ink with white text (off-white with graphite text in dark mode); hover and focus drop to 85%, pressed to 75%. The primary action inside a dialog, where yellow stays reserved for the task.
+- **Hover / Focus / Pressed:** one colour step each, over the shared 150ms ease-out (The One Step Rule); focus adds the 2px outline at a 2px offset (see Elevation & Depth).
 - **On yellow:** the action inverts: black button, yellow text, yellow arrow square (the 404's way back).
 
 ### Chips
 
-- **Style:** Panel White, 1px Control Edge border, 4px corners, 40px tall, 14px medium text; hover darkens the border to Ink.
+- **Style:** Panel White, 1px Control Edge border, 4px corners, 40px tall, 14px medium text; hover and focus fill Tray Grey and pressed fills Pressed Grey, like a quiet button; the border stays.
 - **State:** example chips are actions that fill the textarea. Toggle options (the visa form's choices) use the same shape and turn solid Ink with white text when selected. On phones the example row scrolls sideways rather than wrapping.
 
 ### Cards / Containers
@@ -422,9 +453,9 @@ Confident and plain: a filled plate with a clear label and nothing else.
 
 ### Navigation
 
-- **Header (the frame):** Frame Black, 56px tall (64px from 640px), the mark on the left ("Made for X" appears beside it from 640px), the three tools on the right. There is no menu button: three short links fit on a phone. Links are 14px semibold Frame Grey, 40px tall (15px and 44px from 640px); hover is white text on a 10% white fill; the current tool is lit Sign Yellow with Sign Black text.
+- **Header (the frame):** Frame Black, 56px tall (64px from 640px), the mark on the left ("Made for X" appears beside it from 640px), the three tools on the right. There is no menu button: three short links fit on a phone. Links are 14px semibold Frame Grey, 40px tall (15px and 44px from 640px); hover and focus add a 10% white fill (15% pressed) and the text stays as it is; the current tool is lit Sign Yellow with Sign Black text.
 - **Mode tabs (on the page sign):** three equal tabs (メール作成, 返信作成, チャット作成), 44px tall with a 1px black outline at 70%; the current tab inverts to black with yellow text. Their icons appear from 640px.
-- **Footer:** the frame again: the mark, one line of description, tool links in Frame Grey that turn white and underline on hover, a seam, and the legal line.
+- **Footer:** the frame again: the mark, one line of description, tool links in Frame Grey, underlined at 40%, whose underline turns solid on hover, a seam, and the legal line.
 
 ### Page Sign
 
@@ -442,7 +473,7 @@ When a tool computes one best answer, the answer leads the results as a small ye
 
 ### Tool Bands
 
-The home page and the 404 list every tool as a band on the yellow sign: a 2px black outline, a pictogram square, the name, the English name, one line of what it does, and a black arrow square. Hover inverts the whole band to black and nudges the arrow 4px to the right.
+The home page and the 404 list every tool as a band on the yellow sign: a 2px black outline, a pictogram square, the name, the English name, one line of what it does, and a black arrow square. Hover and focus deepen the band's yellow one step (Deep Sign Yellow), pressed one more (Pressed Sign Yellow); the squares, the text and the arrow stay exactly as they are.
 
 ### Progress Board
 
@@ -459,7 +490,7 @@ A bottom sheet on phones (6px top corners) and a centred panel up to 32rem on de
 
 ### Named Rules
 
-**The Inverted-on-Yellow Rule.** On a yellow surface the active element inverts to black with yellow text: the current mode tab, the 404's way back, a hovered tool band. Why: you cannot light yellow on yellow.
+**The Inverted-on-Yellow Rule.** On a yellow surface the active element inverts to black with yellow text: the current mode tab and the 404's way back. Why: you cannot light yellow on yellow. (A hovered tool band does not invert: see The One Step Rule.)
 
 **The Example-First Rule.** Before the visitor acts, the result area shows a real example of the output in Receded Grey, tagged 例, where the real output will appear. Why: a visible example explains the tool faster than any description.
 
@@ -474,10 +505,12 @@ A bottom sheet on phones (6px top corners) and a centred panel up to 32rem on de
 - **Do** set numbers in tabular figures, and the numbers that orient at gate-number size.
 - **Do** separate sections with 1px hairlines and changes of tone.
 - **Do** draw icons as line icons (2px stroke; 2.5px for arrows, 3px for checks), inside a pictogram square or beside a label.
+- **Do** give every clickable thing the same hover, focus and pressed steps from the Interaction & Motion table, with the shared step classes (`step-sign`, `step-quiet`, `step-ink`, `step-ghost…`, `step-link`).
 
 ### Don't:
 
 - **Don't** use drop shadows, blur or floating cards.
+- **Don't** animate a hover beyond one colour step: no sliding arrows, no growing or lifting, no inverting a whole card, and no part inside a control changing on its own.
 - **Don't** use yellow for warnings, notification badges or decoration; warnings are amber.
 - **Don't** put pictograms or step numbers in circles or pills.
 - **Don't** use emoji or text characters as icons.

@@ -25,10 +25,10 @@ export default function FAQSection({ items }: FAQSectionProps) {
       <div className="mt-4 max-w-3xl divide-y divide-rule border-y border-rule">
         {items.map((item) => (
           <details key={item.question} className="group">
-            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-3.5 [&::-webkit-details-marker]:hidden">
+            <summary className="step-ghost -mx-3 flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-control px-3 py-3.5 [&::-webkit-details-marker]:hidden">
               <h3 className="text-base font-semibold leading-snug text-ink">{item.question}</h3>
               <ChevronDown
-                className="h-5 w-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+                className="h-5 w-5 shrink-0 text-ink-3 transition-transform group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
