@@ -96,7 +96,7 @@ export function PdfPreview({
             aria-pressed={page === i}
             aria-label={`${i + 1}ページ目 / page ${i + 1}`}
             className={`tnum inline-flex h-9 w-9 items-center justify-center rounded-control text-sm font-bold ${
-              page === i ? 'step-ink text-panel' : 'step-quiet border border-control text-ink-2'
+              page === i ? 'bg-ink text-panel' : 'step-edge border border-control text-ink-2'
             }`}
           >
             {i + 1}

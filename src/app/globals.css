@@ -23,7 +23,8 @@
   --c-ground: 238 239 240;
   --c-panel: 255 255 255;
   --c-panel-2: 245 245 246;
-  --c-panel-3: 235 236 238; /* pressed quiet controls */
+  --c-panel-3: 235 236 238; /* one step: quiet hover, outlined press */
+  --c-panel-4: 225 226 229; /* pressed quiet controls */
   --c-rule: 214 216 219;
   --c-rule-strong: 11 11 11;
   /* Resting edge of a control: >= 3:1 against ground and panels (WCAG 1.4.11). */
@@ -61,6 +62,7 @@
     --c-panel: 23 24 26;
     --c-panel-2: 31 32 35;
     --c-panel-3: 38 39 42;
+    --c-panel-4: 46 47 51;
     --c-rule: 46 48 52;
     --c-rule-strong: 243 243 241;
     --c-control: 98 102 108;
@@ -178,17 +180,23 @@
 
   /*
    * The One Step Rule (DESIGN.md). Hover, keyboard focus and press change one
-   * colour of the control itself, by one step: its fill, or for outline-only
-   * controls (fields, text links) its edge. Nothing moves and nothing inside
-   * the control changes. All of it shares the 150ms ease-out set as Tailwind's
-   * DEFAULT, and hover only exists on devices that hover (tailwind.config.ts).
+   * colour of the control itself, by one step: its fill, or for outlined
+   * controls (fields, chips, option pills, page buttons) its edge, and for
+   * text links their underline. Nothing moves and nothing inside the control
+   * changes. All of it shares the 150ms ease-out set as Tailwind's DEFAULT,
+   * and hover only exists on devices that hover (tailwind.config.ts).
    */
   .step-sign {
     @apply bg-sign transition-colors hover:bg-sign-hover focus-visible:bg-sign-hover active:bg-sign-press;
   }
 
   .step-quiet {
-    @apply bg-panel transition-colors hover:bg-panel-2 focus-visible:bg-panel-2 active:bg-panel-3;
+    @apply bg-panel transition-colors hover:bg-panel-3 focus-visible:bg-panel-3 active:bg-panel-4;
+  }
+
+  /* Outlined controls step their edge, as fields do; the fill steps only when pressed. */
+  .step-edge {
+    @apply bg-panel transition-colors hover:border-ink focus-visible:border-ink active:border-ink active:bg-panel-3;
   }
 
   .step-ink {
@@ -201,7 +209,7 @@
 
   /* Controls that are transparent at rest take a tint of the ink they sit on. */
   .step-ghost {
-    @apply transition-colors hover:bg-ink/5 focus-visible:bg-ink/5 active:bg-ink/10;
+    @apply transition-colors hover:bg-ink/[0.08] focus-visible:bg-ink/[0.08] active:bg-ink/[0.12];
   }
 
   .step-ghost-sign {
@@ -212,10 +220,13 @@
     @apply transition-colors hover:bg-white/10 focus-visible:bg-white/10 active:bg-white/15;
   }
 
-  /* Text links: the underline is the edge; it goes from 40% to full colour. */
+  /*
+   * Text links: the underline is the edge. Each link keeps its own resting
+   * underline (colour and offset, or transparent in the footer); hover and
+   * focus draw it in the text colour.
+   */
   .step-link {
-    @apply underline decoration-1 underline-offset-[0.22em] transition-colors hover:decoration-current focus-visible:decoration-current active:decoration-current;
-    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    @apply transition-colors hover:decoration-current focus-visible:decoration-current active:decoration-current;
   }
 
   .field {
@@ -267,7 +278,7 @@
   }
 
   .chip {
-    @apply step-quiet inline-flex min-h-[40px] items-center rounded-control border border-control px-3.5 text-sm font-medium text-ink disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-panel;
+    @apply step-edge inline-flex min-h-[40px] items-center rounded-control border border-control px-3.5 text-sm font-medium text-ink disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-control;
   }
 }
 

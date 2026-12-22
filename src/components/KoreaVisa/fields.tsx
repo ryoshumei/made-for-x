@@ -173,7 +173,7 @@ export function OptionPills({
             className={`min-h-[40px] rounded-control border px-3 py-1.5 text-left text-sm leading-snug ${
               on
                 ? 'step-ink border-ink font-semibold text-panel'
-                : 'step-quiet border-control text-ink'
+                : 'step-edge border-control text-ink'
             }`}
           >
             {o.label.ko}{' '}

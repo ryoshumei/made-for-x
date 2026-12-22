@@ -38,7 +38,7 @@ export default function ToolRows({ label = 'ツール一覧' }: { label?: string
                   <Link
                     key={extra.href}
                     href={extra.href}
-                    className="step-link inline-flex min-h-[32px] items-center gap-1"
+                    className="step-link inline-flex min-h-[32px] items-center gap-1 underline decoration-sign-ink/40 underline-offset-4"
                   >
                     {extra.label}
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />

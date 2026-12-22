@@ -33,6 +33,7 @@ const config: Config = {
           DEFAULT: token('panel'),
           2: token('panel-2'),
           3: token('panel-3'),
+          4: token('panel-4'),
         },
         rule: {
           DEFAULT: token('rule'),
@@ -79,7 +80,6 @@ const config: Config = {
       },
       transitionTimingFunction: {
         DEFAULT: 'cubic-bezier(0.2, 0, 0, 1)',
-        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       keyframes: {
         flip: {

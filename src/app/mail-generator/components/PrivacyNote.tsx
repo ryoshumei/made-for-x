@@ -9,7 +9,10 @@ export default function PrivacyNote({ poweredBy }: { poweredBy: string }) {
       <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>入力内容は保存されません。</span>
-        <Link href="/mail-generator/privacy" className="step-link font-medium text-ink-2">
+        <Link
+          href="/mail-generator/privacy"
+          className="step-link font-medium text-ink-2 underline decoration-ink-3/50"
+        >
           プライバシーポリシー
         </Link>
         {shouldShowUpdateNotification() && (

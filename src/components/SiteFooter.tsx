@@ -27,14 +27,17 @@ export default function SiteFooter() {
                   <Link
                     href={tool.href}
                     prefetch={tool.prefetch}
-                    className="step-link text-frame-ink-2"
+                    className="step-link text-frame-ink-2 underline decoration-transparent underline-offset-4"
                   >
                     {tool.name}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/mail-generator/privacy" className="step-link text-frame-ink-2">
+                <Link
+                  href="/mail-generator/privacy"
+                  className="step-link text-frame-ink-2 underline decoration-transparent underline-offset-4"
+                >
                   プライバシーポリシー
                 </Link>
               </li>

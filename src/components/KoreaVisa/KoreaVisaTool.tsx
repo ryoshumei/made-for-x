@@ -91,7 +91,7 @@ export function KoreaVisaTool() {
             / Unofficial helper tool — not affiliated with the Korean government or any consulate.
           </p>
           <details className="group">
-            <summary className="step-link inline-flex min-h-[32px] cursor-pointer list-none items-center gap-1.5 font-medium text-ink [&::-webkit-details-marker]:hidden">
+            <summary className="step-link inline-flex min-h-[32px] cursor-pointer list-none items-center gap-1.5 font-medium text-ink underline decoration-ink-3/60 [&::-webkit-details-marker]:hidden">
               最新の公式様式と収録版 / Official form &amp; bundled version
               <ChevronDown
                 className="h-4 w-4 shrink-0 text-ink-3 transition-transform group-open:rotate-180"
@@ -104,7 +104,7 @@ export function KoreaVisaTool() {
                   href={OFFICIAL_PORTAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="step-link font-medium text-ink"
+                  className="step-link font-medium text-ink underline decoration-ink-3/60"
                 >
                   最新の公式様式はこちらで確認 / Verify the current official form here
                   (overseas.mofa.go.kr)
@@ -116,7 +116,7 @@ export function KoreaVisaTool() {
                   href={FORM_REFERENCE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="step-link font-medium text-ink-2"
+                  className="step-link font-medium text-ink-2 underline decoration-ink-3/60"
                 >
                   参照元 / Reference
                 </a>
