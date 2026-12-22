@@ -1,11 +1,12 @@
 'use client';
 
 import React from 'react';
-import { Calculator, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useShippingCalculator } from './hooks/useShippingCalculator';
 import DimensionInput from './DimensionInput';
 import ShippingResults from './ShippingResults';
 import FeedbackButton from './FeedbackButton';
+import Step, { type StepState } from '@/components/ui/Step';
 
 export default function ShippingCalculator() {
   const { dimensions, result, loading, error, validationErrors, updateDimensions, reset } =
@@ -16,120 +17,59 @@ export default function ShippingCalculator() {
   };
 
   const hasAnyInput = dimensions.length > 0 || dimensions.width > 0 || dimensions.height > 0;
+  const hasAllInput = dimensions.length > 0 && dimensions.width > 0 && dimensions.height > 0;
+  const hasOptions = !!result && result.groups.length > 0;
+  // Before all three sizes are in, "missing" is not an error: only show the
+  // over-200cm rule; the rest appear once the visitor has entered every side.
+  const tooLong = [dimensions.length, dimensions.width, dimensions.height].some((v) => v > 200);
+  const visibleErrors = hasAllInput
+    ? validationErrors
+    : tooLong
+      ? validationErrors.filter((e) => e.includes('200cm'))
+      : [];
+
+  const step1: StepState = hasAllInput && validationErrors.length === 0 ? 'done' : 'current';
+  const step2: StepState = hasOptions || loading ? 'current' : 'todo';
 
   return (
-    <div className="bg-gray-50 min-h-screen py-8">
-      <div className="max-w-6xl mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center space-x-3 mb-4">
-            <Calculator className="w-8 h-8 text-blue-600" />
-            <h1 className="text-3xl font-bold text-gray-900">メルカリ配送料金計算器</h1>
-          </div>
-          <p className="text-gray-600 text-lg">
-            商品の寸法を入力するだけで、最適な配送方法と料金をすぐに確認できます
-          </p>
-          <div className="flex items-center justify-center space-x-4 mt-4 text-sm text-gray-500">
-            <span className="flex items-center space-x-1">
-              <div className="w-3 h-3 bg-green-600 rounded-full"></div>
-              <span>らくらくメルカリ便</span>
-            </span>
-            <span className="flex items-center space-x-1">
-              <div className="w-3 h-3 bg-red-600 rounded-full"></div>
-              <span>ゆうゆうメルカリ便</span>
-            </span>
-          </div>
+    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+        <div className="min-w-0">
+          <Step n={1} state={step1} title="3辺の長さを入力" id="step-size">
+            <DimensionInput
+              dimensions={dimensions}
+              onDimensionChange={handleDimensionChange}
+              validationErrors={visibleErrors}
+            />
+
+            {hasAnyInput && (
+              <button
+                type="button"
+                onClick={reset}
+                className="btn-quiet mt-4 min-h-[44px] px-4 text-[0.9375rem]"
+                disabled={loading}
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                リセット
+              </button>
+            )}
+
+            <p className="hint mt-6 border-t border-rule pt-4">
+              この計算機は寸法のみで配送料金を算出します。実際の配送可否は商品の重量制限もご確認ください。
+              専用包装が必要な配送方法は、別途包装材の購入が必要です。
+            </p>
+          </Step>
         </div>
 
-        {/* Notice */}
-        <div className="bg-blue-50 border-l-4 border-blue-500 text-blue-700 p-4 mb-6 rounded">
-          <div className="flex">
-            <div className="flex-shrink-0">
-              <div className="w-5 h-5 rounded-full bg-blue-600 flex items-center justify-center">
-                <span className="text-white text-xs font-bold">i</span>
-              </div>
-            </div>
-            <div className="ml-3">
-              <p className="font-medium">ご利用上の注意</p>
-              <p className="text-sm mt-1">
-                この計算機は寸法のみで配送料金を算出します。実際の配送可否は商品の重量制限もご確認ください。
-                専用包装が必要な配送方法は、別途包装材の購入が必要です。
-              </p>
-            </div>
-          </div>
+        <div className="min-w-0">
+          <Step n={2} state={step2} title="送料を比べて選ぶ" id="step-results">
+            <ShippingResults result={result} loading={loading} error={error} />
+          </Step>
         </div>
-
-        {/* Input Section */}
-        <div className="mb-8">
-          <DimensionInput
-            dimensions={dimensions}
-            onDimensionChange={handleDimensionChange}
-            validationErrors={validationErrors}
-            disabled={loading}
-          />
-        </div>
-
-        {/* Reset Button */}
-        {hasAnyInput && (
-          <div className="flex justify-center mb-6">
-            <button
-              onClick={reset}
-              className="flex items-center space-x-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors"
-              disabled={loading}
-            >
-              <RotateCcw className="w-4 h-4" />
-              <span>リセット</span>
-            </button>
-          </div>
-        )}
-
-        {/* Results Section */}
-        <div className="mb-8">
-          <ShippingResults result={result} loading={loading} error={error} />
-        </div>
-
-        {/* FAQ Section */}
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">よくある質問</h2>
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Q. 寸法の測り方を教えてください</h3>
-              <div className="text-gray-600 text-sm space-y-2">
-                <p>
-                  <strong>通常の配送方法：</strong>商品を梱包した状態での外寸を測定してください。
-                </p>
-                <p>
-                  <strong>専用BOX・封筒が必要な配送方法：</strong>
-                  商品の実寸（内寸基準）で判定されます。宅急便コンパクト、ゆうパケットプラス、ゆうパケットポストmini等の専用包装が必要な配送方法では、専用包装の内寸に収まるかで配送可否が決まります。
-                </p>
-                <p>長さ、幅、高さはどの順番で入力しても自動的に判定されます。</p>
-              </div>
-            </div>
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Q. 専用包装とは何ですか？</h3>
-              <p className="text-gray-600 text-sm">
-                一部の配送方法では、専用の箱や封筒、シールの購入が必要です。コンビニや郵便局で購入できます。
-                料金には包装材の費用も含まれています。
-              </p>
-            </div>
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Q. 重量制限について</h3>
-              <p className="text-gray-600 text-sm">
-                各配送方法には重量制限があります。結果に表示される制限重量を超える場合は、該当する配送方法はご利用いただけません。
-              </p>
-            </div>
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Q. 料金は税込みですか？</h3>
-              <p className="text-gray-600 text-sm">
-                表示されている料金は全て税込み価格です。メルカリで実際に支払う金額と同額です。
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Feedback Button */}
-        <FeedbackButton userDimensions={dimensions} calculationResult={result} />
       </div>
+
+      {/* Feedback Button */}
+      <FeedbackButton userDimensions={dimensions} calculationResult={result} />
     </div>
   );
 }

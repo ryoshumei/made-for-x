@@ -10,6 +10,7 @@ import type {
 } from '@/lib/korea-visa/template/schema';
 import { isFieldVisible } from '@/lib/korea-visa/form/visibility';
 import { DateParts, FieldLabel, OptionPills, TableRows, TextInput } from './fields';
+import { GATE_SIZE } from '@/components/ui/Step';
 
 export function FormView({
   template,
@@ -96,35 +97,57 @@ export function FormView({
       <div
         key={field.id}
         data-field={field.id}
-        className={field.needsReview ? 'rounded-md bg-red-50 p-2 -m-2' : undefined}
+        className={field.needsReview ? '-m-2 rounded-control bg-danger-bg p-2' : undefined}
       >
-        <FieldLabel field={field} warned={warned} />
+        <FieldLabel
+          field={field}
+          warned={warned}
+          htmlFor={
+            field.type === 'text' || field.type === 'multiline' ? `f-${field.id}` : undefined
+          }
+        />
         {control}
       </div>
     );
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {template.sections.map((section) => {
         const fields = bySection.get(section.id) ?? [];
         if (fields.length === 0) return null;
         return (
-          <section key={section.id} id={`section-${section.id}`}>
-            <h2 className="mb-3 border-b border-neutral-200 pb-1.5 text-base font-semibold text-neutral-800">
-              <span className="mr-2 text-blue-600">{section.index + 1}.</span>
-              {section.label.ko}
-              <span className="ml-2 text-sm font-normal text-neutral-500">{section.label.en}</span>
-              {section.label.ja && (
-                <span className="ml-2 text-sm font-normal text-neutral-500">
-                  {section.label.ja}
+          <section key={section.id} id={`section-${section.id}`} className="scroll-mt-20">
+            <h2 className="mb-5 flex items-center gap-3 border-b-2 border-ink pb-3 sm:gap-4">
+              <span
+                className={`tnum inline-flex shrink-0 items-center justify-center rounded-control bg-ink font-bold leading-none text-panel ${GATE_SIZE}`}
+              >
+                {section.index + 1}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-bold leading-snug text-ink sm:text-xl">
+                  {section.label.ko}
                 </span>
-              )}
-              <span className="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-normal text-neutral-500">
-                p.{fields[0].page + 1}
+                <span className="mt-0.5 block text-sm font-normal leading-snug text-ink-3">
+                  {section.label.en}
+                  {section.label.ja && <span className="ml-2">{section.label.ja}</span>}
+                </span>
+              </span>
+              {/* The PDF page this section prints on, as a gate number: outlined so it
+                  reads as a reference next to the filled section number. */}
+              <span
+                className={`tnum inline-flex shrink-0 flex-col items-center justify-center rounded-control border-2 border-ink-3/60 font-bold leading-none text-ink-2 ${GATE_SIZE}`}
+              >
+                <span className="sr-only">（PDF {fields[0].page + 1}ページ目）</span>
+                <span className="text-xs font-semibold leading-none" aria-hidden="true">
+                  p.
+                </span>
+                <span className="text-[1.375rem] leading-none sm:text-[2.5rem]" aria-hidden="true">
+                  {fields[0].page + 1}
+                </span>
               </span>
             </h2>
-            <div className="space-y-4">{fields.map(renderField)}</div>
+            <div className="space-y-6">{fields.map(renderField)}</div>
           </section>
         );
       })}

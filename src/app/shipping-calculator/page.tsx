@@ -1,10 +1,13 @@
 import React from 'react';
+import { Package } from 'lucide-react';
 import ShippingCalculator from '../../components/ShippingCalculator';
 import {
   ServiceStructuredData,
   BreadcrumbStructuredData,
   FAQStructuredData,
 } from '@/components/StructuredData';
+import FAQSection from '@/components/FAQSection';
+import PageSign from '@/components/ui/PageSign';
 
 export const metadata = {
   title: 'メルカリ配送料金計算器 - 最適な配送方法を瞬時に判定',
@@ -95,7 +98,14 @@ export default function ShippingCalculatorPage() {
         ]}
       />
       <FAQStructuredData items={FAQ_ITEMS} id="shipping-faq" />
+      <PageSign
+        icon={<Package />}
+        title="メルカリ配送料金計算器"
+        titleEn="Mercari Shipping Calculator"
+        lead="3辺の長さを入れると、らくらくメルカリ便・ゆうゆうメルカリ便の使える配送方法と送料を、安い順に比べられます。"
+      />
       <ShippingCalculator />
+      <FAQSection items={FAQ_ITEMS} />
     </>
   );
 }

@@ -2,26 +2,249 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Made for X: a wayfinding sign system.
+ * Sign yellow means "this is where you are / what to do next" and nothing else.
+ * Tokens are RGB channels; tailwind.config.ts maps them to utilities.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --c-sign: 255 204 0; /* #FFCC00 */
+  --c-sign-hover: 242 186 0;
+  --c-sign-ink: 11 11 11;
+  --c-sign-ink-2: 74 63 0; /* secondary text on yellow, tinted from the hue */
+
+  --c-ink: 11 11 11;
+  --c-ink-2: 74 77 82;
+  --c-ink-3: 99 103 110;
+
+  --c-ground: 238 239 240;
+  --c-panel: 255 255 255;
+  --c-panel-2: 245 245 246;
+  --c-rule: 214 216 219;
+  --c-rule-strong: 11 11 11;
+  /* Resting edge of a control: >= 3:1 against ground and panels (WCAG 1.4.11). */
+  --c-control: 126 130 136;
+
+  --c-frame: 11 11 11;
+  --c-frame-ink: 255 255 255;
+  --c-frame-ink-2: 185 188 193;
+  --c-frame-rule: 46 48 52;
+
+  --c-focus: 11 11 11;
+
+  /* Pictogram squares: black on light ground, inverted on dark ground,
+     always black on a yellow sign (see .on-sign). */
+  --c-picto-bg: 11 11 11;
+  --c-picto-fg: 255 255 255;
+
+  --c-danger: 200 37 27;
+  --c-danger-bg: 253 236 234;
+  --c-ok: 11 122 59;
+  --c-ok-bg: 231 246 236;
+  --c-warn: 154 70 0;
+  --c-warn-bg: 255 241 224;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+
+    --c-ink: 243 243 241;
+    --c-ink-2: 171 175 181;
+    --c-ink-3: 139 144 151;
+
+    --c-ground: 13 14 15;
+    --c-panel: 23 24 26;
+    --c-panel-2: 31 32 35;
+    --c-rule: 46 48 52;
+    --c-rule-strong: 243 243 241;
+    --c-control: 98 102 108;
+
+    --c-frame: 0 0 0;
+    --c-frame-rule: 38 40 44;
+
+    --c-focus: 255 204 0;
+
+    --c-picto-bg: 243 243 241;
+    --c-picto-fg: 11 11 11;
+
+    --c-danger: 255 123 112;
+    --c-danger-bg: 58 23 21;
+    --c-ok: 91 214 141;
+    --c-ok-bg: 15 42 26;
+    --c-warn: 253 186 116;
+    --c-warn-bg: 51 33 13;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+    line-height: 1.7;
+    line-break: strict;
+    word-break: auto-phrase;
+    /* auto-phrase keeps a phrase whole; when one phrase is wider than its box
+       (e.g. メルカリ配送料金計算器 on a 320-360px phone), break it anyway. */
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-feature-settings: 'palt';
+    line-height: 1.35;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-sign));
+    color: rgb(var(--c-sign-ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-focus));
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: rgb(var(--c-ink));
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: rgb(var(--c-ink));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    input[type='checkbox'],
+    input[type='radio'] {
+      accent-color: rgb(var(--c-sign));
+    }
+  }
+}
+
+@layer components {
+  /* Surfaces that carry their own focus colour. */
+  .on-sign {
+    --c-focus: 11 11 11;
+    --c-picto-bg: 11 11 11;
+    --c-picto-fg: 255 255 255;
+    @apply bg-sign text-sign-ink;
+  }
+
+  .on-frame {
+    --c-focus: 255 204 0;
+    @apply bg-frame text-frame-ink;
+  }
+
+  /* White pictogram in a black inset square, as on an airport sign. */
+  .picto {
+    @apply inline-flex shrink-0 items-center justify-center rounded-control;
+    background-color: rgb(var(--c-picto-bg));
+    color: rgb(var(--c-picto-fg));
+  }
+
+  .panel {
+    @apply rounded-panel border border-rule bg-panel;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold leading-snug text-ink;
+  }
+
+  .hint {
+    @apply text-sm leading-relaxed text-ink-3;
+  }
+
+  .field {
+    @apply block w-full rounded-control border border-control bg-panel px-3.5 py-3 text-base leading-relaxed text-ink transition-colors duration-150 placeholder:text-ink-3 hover:border-ink-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .field:focus-visible {
+    @apply border-ink;
+    outline-offset: 1px;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  select.field {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2363676E' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-size: 1.1rem;
+  }
+
+  /* Buttons: one sign-yellow primary per screen, everything else quiet. */
+  .btn {
+    @apply inline-flex min-h-[48px] select-none items-center justify-center gap-3 rounded-control px-5 text-base font-semibold leading-tight transition-colors duration-150 disabled:cursor-not-allowed;
+  }
+
+  .btn-sign {
+    @apply btn bg-sign pl-1.5 text-sign-ink hover:bg-sign-hover disabled:opacity-50 disabled:hover:bg-sign;
+    --c-focus: 11 11 11;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .btn-sign {
+      --c-focus: 255 204 0;
+    }
+  }
+
+  .btn-sign__arrow {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] bg-sign-ink text-white;
+  }
+
+  .btn-quiet {
+    @apply btn border border-rule-strong/80 bg-panel text-ink hover:bg-panel-2 disabled:opacity-50 disabled:hover:bg-panel;
+  }
+
+  .btn-ink {
+    @apply btn bg-ink text-panel hover:bg-ink/85 disabled:opacity-50;
+  }
+
+  .chip {
+    @apply inline-flex min-h-[40px] items-center rounded-control border border-control bg-panel px-3.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-control;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perspective {
+    perspective: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

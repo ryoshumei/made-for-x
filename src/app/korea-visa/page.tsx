@@ -1,4 +1,6 @@
+import { Stamp } from 'lucide-react';
 import { KoreaVisaTool } from '@/components/KoreaVisa';
+import PageSign from '@/components/ui/PageSign';
 import {
   ServiceStructuredData,
   BreadcrumbStructuredData,
@@ -89,6 +91,20 @@ export default function KoreaVisaPage() {
         ]}
       />
       <FAQStructuredData items={FAQ_ITEMS} id="korea-visa-faq" />
+      <PageSign
+        icon={<Stamp />}
+        title="韓国ビザ申請書 入力ツール"
+        titleEn="사증발급신청서 / Korea Visa Application Filler"
+        titleEnInHeading
+        lead={
+          <>
+            公式PDFにブラウザだけで記入し、そのままダウンロード。PDFと入力内容はブラウザ内で処理され、サーバーには送信されません。
+            <span className="mt-1 block text-sm font-medium text-sign-ink-2 sm:text-base" lang="en">
+              Fill the official PDF in your browser. Your PDF and answers never leave your browser.
+            </span>
+          </>
+        }
+      />
       <KoreaVisaTool />
       <FAQSection items={FAQ_ITEMS} />
     </>

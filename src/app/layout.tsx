@@ -1,24 +1,26 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import GoogleAnalytics from '../components/GoogleAnalytics';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { UI_CONSTANTS } from '@/config/models';
 import { OrganizationStructuredData, WebSiteStructuredData } from '@/components/StructuredData';
 import { HeaderNav } from '@/components/Header';
+import SiteFooter from '@/components/SiteFooter';
 
-const geistSans = localFont({
-  src: './fonts/GeistVF.woff',
-  variable: '--font-geist-sans',
-  weight: '100 900',
+// Signika was drawn for wayfinding and signage; Latin and numerals only.
+// Japanese falls through to the system gothic (see tailwind.config.ts).
+const signika = localFont({
+  src: './fonts/Signika-Latin-Variable.woff2',
+  variable: '--font-signika',
+  weight: '300 700',
+  display: 'swap',
 });
 
-const geistMono = localFont({
-  src: './fonts/GeistMonoVF.woff',
-  variable: '--font-geist-mono',
-  weight: '100 900',
-});
+export const viewport: Viewport = {
+  themeColor: '#0B0B0B',
+  colorScheme: 'light dark',
+};
 
 export const metadata: Metadata = {
   title: {
@@ -26,20 +28,13 @@ export const metadata: Metadata = {
     template: '%s | Made for X',
   },
   description:
-    'AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウン。日本での生活と仕事を効率化する無料ツールを提供します。',
+    'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力。日本での生活と仕事を効率化する無料ツールを提供します。',
   keywords: [
     'Made for X',
     '便利ツール',
     'AIメール作成',
     'メルカリ配送料計算',
-    '千葉県ごみ収集',
-    '日本郵便',
-    '輸出インボイス',
-    '休憩タイマー',
-    '祝日カウントダウン',
-    '連休プランナー',
-    'Chiba',
-    '千葉県',
+    '韓国ビザ申請書',
     'ビジネス効率化',
     '日本語ツール',
   ],
@@ -64,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
     description:
-      'AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウン。日本での生活と仕事を効率化する無料ツールを提供します。',
+      'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力。日本での生活と仕事を効率化する無料ツールを提供します。',
     url: 'https://madeforx.com',
     siteName: 'Made for X',
     locale: 'ja_JP',
@@ -73,8 +68,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
-    description:
-      'AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウンなどの無料ツール。',
+    description: 'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力などの無料ツール。',
   },
   robots: {
     index: true,
@@ -95,30 +89,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
-      >
+    <html lang="ja" className={signika.variable}>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="on-sign sr-only z-50 rounded-control px-4 py-3 font-semibold focus:not-sr-only focus:absolute focus:left-3 focus:top-3"
+        >
+          本文へスキップ
+        </a>
         <HeaderNav />
 
-        <main className="flex-grow flex flex-col bg-gray-50">{children}</main>
+        <main id="main" className="flex flex-grow flex-col">
+          {children}
+        </main>
 
-        <footer className="bg-gray-800 text-white p-4 text-center">
-          <p className="text-sm">
-            © 2025 madeforx.com All Rights Reserved. Powered by {UI_CONSTANTS.MODEL_DISPLAY_NAME}
-          </p>
-        </footer>
+        <SiteFooter />
 
         <OrganizationStructuredData
           name="Made for X"
           url="https://madeforx.com"
-          description="AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウンなど、日本での生活と仕事を効率化する無料ツールを提供します。"
+          description="AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力など、日本での生活と仕事を効率化する無料ツールを提供します。"
           logo="https://madeforx.com/logo.svg"
         />
         <WebSiteStructuredData
           name="Made for X"
           url="https://madeforx.com"
-          description="AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウンなど、日本での生活と仕事を効率化する無料ツールを提供します。"
+          description="AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力など、日本での生活と仕事を効率化する無料ツールを提供します。"
           publisher={{ name: 'Made for X', url: 'https://madeforx.com' }}
         />
 

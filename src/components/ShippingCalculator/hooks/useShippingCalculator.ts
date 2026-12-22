@@ -56,8 +56,11 @@ export function useShippingCalculator() {
     }));
   }, []);
 
-  // Calculate shipping options when debounced dimensions change
+  // Calculate shipping options when debounced dimensions change.
+  // Inputs stay editable while a request runs, so a newer size can arrive
+  // before an older answer: `cancelled` drops the stale answer.
   useEffect(() => {
+    let cancelled = false;
     const calculate = async () => {
       // Validate dimensions first
       const validation = validateDimensions(debouncedDimensions);
@@ -87,6 +90,7 @@ export function useShippingCalculator() {
 
       try {
         const result = await calculateShipping(debouncedDimensions);
+        if (cancelled) return;
         setState((prev) => ({
           ...prev,
           result,
@@ -94,6 +98,7 @@ export function useShippingCalculator() {
           error: null,
         }));
       } catch (error) {
+        if (cancelled) return;
         setState((prev) => ({
           ...prev,
           loading: false,
@@ -104,6 +109,9 @@ export function useShippingCalculator() {
     };
 
     calculate();
+    return () => {
+      cancelled = true;
+    };
   }, [debouncedDimensions, calculateShipping]);
 
   // Reset function

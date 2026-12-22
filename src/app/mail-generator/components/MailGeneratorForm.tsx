@@ -1,15 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
+import { ArrowRight, ChevronDown, Languages, Smile, Sparkles } from 'lucide-react';
 import ProgressBar from '@/components/ProgressBar';
-import {
-  shouldShowUpdateNotification,
-  shouldShowNewYearFeature,
-} from '@/utils/feature-notifications';
-import { MAIL_GENERATOR_CONSTANTS } from '@/config/models';
+import { shouldShowNewYearFeature } from '@/utils/feature-notifications';
+import { MAIL_GENERATOR_CONSTANTS, UI_CONSTANTS } from '@/config/models';
 import QuickActionTags from './QuickActionTags';
 import type { PageContext } from '@/config/quick-action-tags';
 import NativeLanguageSurvey from '@/components/NativeLanguageSurvey';
+import Step, { type StepState } from '@/components/ui/Step';
+import CharMeter from './CharMeter';
+import ResultPanel, { EXAMPLES } from './ResultPanel';
+import PrivacyNote from './PrivacyNote';
 
 interface FormData {
   recipient: string;
@@ -22,6 +24,8 @@ interface MailGeneratorFormProps {
   mode?: 'email' | 'chat';
 }
 
+type Busy = 'generate' | 'emoji' | 'polite' | null;
+
 export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormProps) {
   const [formData, setFormData] = useState<FormData>({
     recipient: '',
@@ -30,49 +34,70 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
     lang: 1,
   });
   const [result, setResult] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [showResult, setShowResult] = useState(false);
-  const [copyButtonText, setCopyButtonText] = useState('Copy');
-  const [progressMessage, setProgressMessage] = useState('AI生成中...');
+  const [busy, setBusy] = useState<Busy>(null);
+  const [error, setError] = useState<{ message: string; retry?: Busy } | null>(null);
+  const [fieldError, setFieldError] = useState('');
+  const [generatedFor, setGeneratedFor] = useState<string | null>(null);
   const [includeEmoji, setIncludeEmoji] = useState(false);
   const [showSurvey, setShowSurvey] = useState(false);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const resultRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (isLoading) {
-      try {
-        const completed = localStorage.getItem('survey_native_language_completed');
-        setShowSurvey(!completed);
-      } catch {
-        // localStorage unavailable
-      }
-    }
-  }, [isLoading]);
-
+  const isLoading = busy !== null;
   const maxLength = MAIL_GENERATOR_CONSTANTS.MAX_INPUT_LENGTH;
   const charCount = formData.text.length;
+  const messageType = mode === 'chat' ? 'チャット' : 'メール';
+
+  // Which step is lit: the next thing the visitor should do.
+  const hasText = formData.text.trim().length > 0;
+  const hasResult = result.length > 0;
+  const fresh = hasResult && generatedFor === formData.text;
+  const generating = busy === 'generate';
+  const step1: StepState = hasText ? 'done' : 'current';
+  const step2: StepState = !hasText ? 'todo' : generating || !fresh ? 'current' : 'done';
+  const step3: StepState =
+    generating || !hasResult ? 'todo' : step2 === 'done' ? 'current' : 'done';
 
   // Handle form field changes
   const handleInputChange = (field: keyof FormData, value: string | number) => {
     if (field === 'text' && typeof value === 'string' && value.length > maxLength) {
       value = value.substring(0, maxLength);
     }
+    if (field === 'text') setFieldError('');
     setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const revealResult = () => {
+    const el = resultRef.current;
+    if (!el || typeof window === 'undefined') return;
+    // Phones: the result area sits below the form, so bring it into view.
+    if (el.getBoundingClientRect().top > window.innerHeight - 160) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+
+  const startLoading = (kind: Busy) => {
+    try {
+      setShowSurvey(!localStorage.getItem('survey_native_language_completed'));
+    } catch {
+      // localStorage unavailable
+    }
+    setError(null);
+    setBusy(kind);
   };
 
   // Generate email or chat
   const handleGenerate = async () => {
     if (!formData.text.trim()) {
-      setResult('Please enter a text');
-      setShowResult(true);
+      setFieldError('用件を入力してください。');
+      textRef.current?.focus();
       return;
     }
 
-    setIsLoading(true);
-    const messageType = mode === 'chat' ? 'チャット' : 'メール';
-    setProgressMessage(`${messageType}生成中...`);
-    setResult('Processing please wait...');
-    setShowResult(true);
-    setCopyButtonText('Copy');
+    const requestedText = formData.text;
+    startLoading('generate');
+    revealResult();
 
     try {
       const endpoint =
@@ -94,24 +119,27 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
 
       const data = await response.json();
       setResult(data.result);
-    } catch (error) {
-      console.error('Error:', error);
-      setResult(`Error: Failed to generate ${messageType}`);
+      setGeneratedFor(requestedText);
+    } catch (err) {
+      console.error('Error:', err);
+      setError({
+        message: `${messageType}を作成できませんでした。通信状況を確認して、もう一度お試しください。`,
+        retry: 'generate',
+      });
     } finally {
-      setIsLoading(false);
+      setBusy(null);
     }
   };
 
-  // Add emoji
-  const handleAddEmoji = async () => {
+  // Rewrite the current result (add emoji / make more polite). On failure the
+  // previous result stays as it was.
+  const handleRefine = async (kind: 'emoji' | 'polite') => {
     if (!result || isLoading) return;
-
-    setIsLoading(true);
-    setProgressMessage('絵文字追加中...');
-    setResult('Processing please wait...');
+    const endpoint = kind === 'emoji' ? '/api/mail-generator/emoji' : '/api/mail-generator/polite';
+    startLoading(kind);
 
     try {
-      const response = await fetch('/api/mail-generator/emoji', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -120,61 +148,30 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
       });
 
       if (!response.ok) {
-        throw new Error('Failed to add emojis');
+        throw new Error(
+          kind === 'emoji' ? 'Failed to add emojis' : 'Failed to make text more polite'
+        );
       }
 
       const data = await response.json();
       setResult(data.result);
-    } catch (error) {
-      console.error('Error:', error);
-      setResult('Error: Failed to add emojis');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Make more polite
-  const handleMakePolite = async () => {
-    if (!result || isLoading) return;
-
-    setIsLoading(true);
-    setProgressMessage('丁寧語変換中...');
-    setResult('Processing please wait...');
-
-    try {
-      const response = await fetch('/api/mail-generator/polite', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ text: result, lang: formData.lang }),
+    } catch (err) {
+      console.error('Error:', err);
+      setError({
+        message:
+          kind === 'emoji'
+            ? '絵文字を追加できませんでした。もう一度お試しください。'
+            : '丁寧語に変換できませんでした。もう一度お試しください。',
+        retry: kind,
       });
-
-      if (!response.ok) {
-        throw new Error('Failed to make text more polite');
-      }
-
-      const data = await response.json();
-      setResult(data.result);
-    } catch (error) {
-      console.error('Error:', error);
-      setResult('Error: Failed to make text more polite');
     } finally {
-      setIsLoading(false);
+      setBusy(null);
     }
   };
 
-  // Copy to clipboard
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(result);
-      setCopyButtonText('Copied!');
-      setTimeout(() => setCopyButtonText('Copy'), 2000);
-    } catch (error) {
-      console.error('Copy error:', error);
-      setCopyButtonText('Error');
-      setTimeout(() => setCopyButtonText('Copy'), 2000);
-    }
+  const retry = () => {
+    if (error?.retry === 'emoji' || error?.retry === 'polite') handleRefine(error.retry);
+    else handleGenerate();
   };
 
   // Pre-fill with New Year email content
@@ -185,181 +182,120 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
     );
   };
 
+  const progressMessage =
+    busy === 'emoji'
+      ? '絵文字追加中...'
+      : busy === 'polite'
+        ? '丁寧語変換中...'
+        : `${messageType}生成中...`;
+
   return (
-    <>
-      <ProgressBar
-        isLoading={isLoading}
-        message={progressMessage}
-        estimatedTime={10}
-        additionalContent={showSurvey && isLoading ? <NativeLanguageSurvey /> : undefined}
-      />
-
-      {/* New Year Email Feature Banner - Time-limited until 2026-01-31 */}
-      {mode === 'email' && shouldShowNewYearFeature() && (
-        <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-lg p-4 mb-6">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center space-x-2">
-              <span className="text-lg">🎍</span>
-              <span className="text-gray-700 font-medium">年賀メール作成機能</span>
-              <span className="px-1.5 py-0.5 text-xs font-bold text-white bg-red-500 rounded-full">
-                NEW
-              </span>
-              <span className="px-1.5 py-0.5 text-xs font-bold text-white bg-orange-500 rounded-full">
-                期間限定
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={handleNewYearPreset}
-              className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-              disabled={isLoading}
-            >
-              年賀メールを作成
-            </button>
-          </div>
-          <p className="text-sm text-gray-500 mt-2">
-            ワンクリックで年賀メールの下書きを作成できます
-          </p>
-        </div>
-      )}
-
-      <div className="bg-white rounded-lg shadow-md p-6">
-        {/* Input Form */}
-        <form
-          className="space-y-6"
-          method="post"
-          action=""
-          onSubmit={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            handleGenerate();
-            return false;
-          }}
-          noValidate
+    <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <form
+        className="flex min-w-0 flex-col gap-7 sm:gap-9"
+        method="post"
+        action=""
+        onSubmit={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          handleGenerate();
+          return false;
+        }}
+        noValidate
+      >
+        <Step
+          n={1}
+          state={step1}
+          title="用件を書く"
+          id="step-request"
+          aside={
+            fieldError ? (
+              <p
+                id="requirements-error"
+                role="alert"
+                className="shrink-0 text-right text-sm font-semibold leading-tight text-danger"
+              >
+                {fieldError}
+              </p>
+            ) : (
+              <CharMeter count={charCount} id="requirements-count" />
+            )
+          }
         >
-          {mode === 'email' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Recipient */}
-              <div>
-                <label htmlFor="recipient" className="block text-sm font-medium text-gray-700 mb-2">
-                  宛先
-                </label>
-                <input
-                  type="text"
-                  id="recipient"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 placeholder-gray-500"
-                  placeholder="オプション"
-                  value={formData.recipient}
-                  onChange={(e) => handleInputChange('recipient', e.target.value)}
+          <div className="flex flex-col gap-4">
+            {/* New Year Email Feature - Time-limited until 2026-01-31 */}
+            {mode === 'email' && shouldShowNewYearFeature() && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-rule bg-panel px-4 py-3">
+                <p className="text-sm font-semibold text-ink">年賀メール作成機能（期間限定）</p>
+                <button
+                  type="button"
+                  onClick={handleNewYearPreset}
+                  className="btn-quiet min-h-[40px] px-4 text-sm"
                   disabled={isLoading}
-                />
-              </div>
-
-              {/* Signature */}
-              <div>
-                <label htmlFor="signature" className="block text-sm font-medium text-gray-700 mb-2">
-                  署名
-                </label>
-                <input
-                  type="text"
-                  id="signature"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 placeholder-gray-500"
-                  placeholder="オプション"
-                  value={formData.signature}
-                  onChange={(e) => handleInputChange('signature', e.target.value)}
-                  disabled={isLoading}
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Quick Action Tags */}
-          <QuickActionTags
-            pageContext={mode as PageContext}
-            onTagClick={(promptText) => handleInputChange('text', promptText)}
-            disabled={isLoading}
-          />
-
-          {/* Requirements */}
-          <div>
-            <label htmlFor="requirements" className="block text-sm font-medium text-gray-700 mb-2">
-              要件
-            </label>
-            <textarea
-              id="requirements"
-              rows={6}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-gray-900 placeholder-gray-500"
-              placeholder={
-                mode === 'chat'
-                  ? 'チャットメッセージの要件を入力してください'
-                  : 'こちらに要件を入力してください'
-              }
-              value={formData.text}
-              onChange={(e) => handleInputChange('text', e.target.value)}
-              disabled={isLoading}
-            />
-            <div className="flex justify-between items-center mt-2">
-              {charCount > maxLength * MAIL_GENERATOR_CONSTANTS.WARNING_THRESHOLD && (
-                <div className="text-red-600 text-sm font-medium">文字数が多すぎます</div>
-              )}
-              <div className="text-sm text-gray-500 ml-auto">
-                <span
-                  className={
-                    charCount > maxLength * MAIL_GENERATOR_CONSTANTS.WARNING_THRESHOLD
-                      ? 'text-red-600 font-medium'
-                      : ''
-                  }
                 >
-                  {charCount} 文字
-                </span>
-                <span>/{maxLength} 文字まで</span>
-              </div>
-            </div>
-
-            {/* Chat mode: Emoji option */}
-            {mode === 'chat' && (
-              <div className="mt-4">
-                <label className="flex items-center space-x-2 text-sm text-gray-700">
-                  <input
-                    type="checkbox"
-                    checked={includeEmoji}
-                    onChange={(e) => setIncludeEmoji(e.target.checked)}
-                    disabled={isLoading}
-                    className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                  />
-                  <span>絵文字を含める</span>
-                </label>
+                  年賀メールを作成
+                </button>
               </div>
             )}
-            <div className="flex justify-end mt-2">
-              <a
-                href="/mail-generator/privacy"
-                className="text-blue-600 text-sm hover:underline relative"
-              >
-                プライバシーポリシー
-                {shouldShowUpdateNotification() && (
-                  <span className="ml-1 px-1.5 py-0.5 text-xs font-bold text-white bg-yellow-500 rounded-full">
-                    更新
-                  </span>
-                )}
-              </a>
-            </div>
 
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 mt-6">
-              <button
-                type="submit"
+            <QuickActionTags
+              pageContext={mode as PageContext}
+              onTagClick={(promptText) => handleInputChange('text', promptText)}
+              disabled={isLoading}
+            />
+
+            <div>
+              <label htmlFor="requirements" className="sr-only">
+                要件
+              </label>
+              <textarea
+                ref={textRef}
+                id="requirements"
+                rows={4}
+                className="field h-[6.5rem] resize-y sm:h-auto sm:min-h-[9.5rem]"
+                placeholder={
+                  mode === 'chat'
+                    ? '例：明日のリリースを15時から始めることをチームに伝えたい'
+                    : '例：来週の打ち合わせの日程を調整したい。候補は火曜か水曜の午後'
+                }
+                value={formData.text}
+                onChange={(e) => handleInputChange('text', e.target.value)}
                 disabled={isLoading}
-                className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-colors"
-              >
-                {isLoading ? '作成中...' : '作成'}
-              </button>
-              <div className="flex items-center space-x-2">
-                <label htmlFor="language" className="text-sm font-medium text-gray-700">
-                  出力言語:
+                aria-invalid={fieldError ? true : undefined}
+                aria-describedby={fieldError ? 'requirements-error' : 'requirements-count'}
+              />
+            </div>
+          </div>
+        </Step>
+
+        <Step n={2} state={step2} title="言語を選んで作成" id="step-generate">
+          <div className="flex flex-col gap-4">
+            {mode === 'chat' && (
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-[0.9375rem] text-ink">
+                <input
+                  type="checkbox"
+                  checked={includeEmoji}
+                  onChange={(e) => setIncludeEmoji(e.target.checked)}
+                  disabled={isLoading}
+                  className="h-5 w-5 rounded-[3px]"
+                />
+                <span>絵文字を含める</span>
+              </label>
+            )}
+
+            <div className="flex items-end gap-3">
+              <div className="relative w-[8.25rem] shrink-0 sm:w-44">
+                <label htmlFor="language" className="sr-only">
+                  出力言語
                 </label>
+                <Languages
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3"
+                  aria-hidden="true"
+                />
                 <select
                   id="language"
-                  className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 bg-white"
+                  className="field min-h-[52px] pl-9"
+                  title="出力言語"
                   value={formData.lang}
                   onChange={(e) => handleInputChange('lang', parseInt(e.target.value))}
                   disabled={isLoading}
@@ -370,60 +306,124 @@ export default function MailGeneratorForm({ mode = 'email' }: MailGeneratorFormP
                   <option value={4}>繁體中文</option>
                 </select>
               </div>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] flex-1 justify-start pr-4 text-lg sm:flex-none sm:min-w-[13rem] sm:pr-6`}
+              >
+                {step2 !== 'done' && (
+                  <span className="btn-sign__arrow">
+                    <ArrowRight className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                )}
+                {isLoading
+                  ? '作成中...'
+                  : hasResult
+                    ? 'もう一度作成'
+                    : mode === 'chat'
+                      ? 'チャットを作成'
+                      : 'メールを作成'}
+              </button>
             </div>
-          </div>
-        </form>
 
-        {/* Result Output */}
-        {showResult && (
-          <div className="bg-gray-50 rounded-lg p-6 mt-8">
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <label htmlFor="result" className="text-lg font-medium text-gray-800">
-                  生成結果
-                </label>
-                <div className="flex space-x-2">
-                  <button
-                    onClick={handleAddEmoji}
-                    disabled={isLoading || !result || result === 'Processing please wait...'}
-                    className="bg-purple-600 text-white px-4 py-2 text-sm rounded-lg hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                  >
-                    絵文字を追加
-                  </button>
-                  <button
-                    onClick={handleMakePolite}
-                    disabled={isLoading || !result || result === 'Processing please wait...'}
-                    className="bg-indigo-600 text-white px-4 py-2 text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                  >
-                    もっと丁寧に
-                  </button>
-                  <button
-                    onClick={handleCopy}
-                    disabled={!result || result === 'Processing please wait...'}
-                    className={`px-4 py-2 text-sm rounded-lg text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
-                      copyButtonText === 'Copied!'
-                        ? 'bg-green-600 hover:bg-green-700'
-                        : copyButtonText === 'Error'
-                          ? 'bg-red-600 hover:bg-red-700'
-                          : 'bg-gray-600 hover:bg-gray-700'
-                    }`}
-                  >
-                    {copyButtonText}
-                  </button>
+            {mode === 'email' && (
+              <details className="group rounded-control border border-control bg-panel">
+                <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.9375rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  宛先・署名を入れる（任意）
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <div className="grid gap-4 border-t border-rule px-4 pb-4 pt-3.5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="recipient" className="label">
+                      宛先
+                    </label>
+                    <input
+                      type="text"
+                      id="recipient"
+                      className="field"
+                      placeholder="例：株式会社〇〇 山田様"
+                      value={formData.recipient}
+                      onChange={(e) => handleInputChange('recipient', e.target.value)}
+                      disabled={isLoading}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="signature" className="label">
+                      署名
+                    </label>
+                    <input
+                      type="text"
+                      id="signature"
+                      className="field"
+                      placeholder="例：△△株式会社 佐藤"
+                      value={formData.signature}
+                      onChange={(e) => handleInputChange('signature', e.target.value)}
+                      disabled={isLoading}
+                    />
+                  </div>
                 </div>
-              </div>
-              <textarea
-                id="result"
-                rows={12}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none bg-white text-gray-900"
-                value={result}
-                onChange={(e) => setResult(e.target.value)}
-                placeholder="生成された結果がここに表示されます。直接編集も可能です。"
-              />
-            </div>
+              </details>
+            )}
+
+            <PrivacyNote poweredBy={UI_CONSTANTS.POWERED_BY_TEXT} />
           </div>
-        )}
+        </Step>
+      </form>
+
+      <div className="min-w-0 lg:pt-0">
+        <ResultPanel
+          ref={resultRef}
+          n={3}
+          state={step3}
+          title="確認してコピー"
+          status={isLoading ? 'loading' : hasResult ? 'ready' : 'empty'}
+          result={result}
+          onResultChange={setResult}
+          example={mode === 'chat' ? EXAMPLES.chat : EXAMPLES.email}
+          emptyText={
+            mode === 'chat'
+              ? 'ここにメッセージができあがります'
+              : 'ここに完成したメールが表示されます'
+          }
+          loading={
+            <ProgressBar
+              isLoading={isLoading}
+              message={progressMessage}
+              estimatedTime={10}
+              additionalContent={showSurvey && isLoading ? <NativeLanguageSurvey /> : undefined}
+            />
+          }
+          error={error ? { message: error.message, onRetry: retry } : null}
+          copyLit={step3 === 'current'}
+          textareaLabel="生成結果"
+          placeholder="生成された結果がここに表示されます。直接編集も可能です。"
+          refine={
+            <>
+              <button
+                type="button"
+                onClick={() => handleRefine('polite')}
+                disabled={isLoading || !result}
+                className="btn-quiet min-h-[44px] flex-1 px-4 text-[0.9375rem] sm:flex-none"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                もっと丁寧に
+              </button>
+              <button
+                type="button"
+                onClick={() => handleRefine('emoji')}
+                disabled={isLoading || !result}
+                className="btn-quiet min-h-[44px] flex-1 px-4 text-[0.9375rem] sm:flex-none"
+              >
+                <Smile className="h-4 w-4" aria-hidden="true" />
+                絵文字を追加
+              </button>
+            </>
+          }
+        />
       </div>
-    </>
+    </div>
   );
 }

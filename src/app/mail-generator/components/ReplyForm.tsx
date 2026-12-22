@@ -1,14 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import ProgressBar from '@/components/ProgressBar';
-import {
-  shouldShowUpdateNotification,
-  shouldShowNewYearFeature,
-} from '@/utils/feature-notifications';
-import { MAIL_GENERATOR_CONSTANTS } from '@/config/models';
+import { shouldShowNewYearFeature } from '@/utils/feature-notifications';
+import { MAIL_GENERATOR_CONSTANTS, UI_CONSTANTS } from '@/config/models';
 import QuickActionTags from './QuickActionTags';
 import NativeLanguageSurvey from '@/components/NativeLanguageSurvey';
+import Step, { type StepState } from '@/components/ui/Step';
+import CharMeter from './CharMeter';
+import ResultPanel, { EXAMPLES } from './ResultPanel';
+import PrivacyNote from './PrivacyNote';
 
 interface FormData {
   receivedMail: string;
@@ -22,45 +24,65 @@ export default function ReplyForm() {
   });
   const [result, setResult] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [showResult, setShowResult] = useState(false);
-  const [copyButtonText, setCopyButtonText] = useState('Copy');
+  const [error, setError] = useState('');
+  const [fieldError, setFieldError] = useState('');
+  const [generatedFor, setGeneratedFor] = useState<FormData | null>(null);
   const [showSurvey, setShowSurvey] = useState(false);
-
-  useEffect(() => {
-    if (isLoading) {
-      try {
-        const completed = localStorage.getItem('survey_native_language_completed');
-        setShowSurvey(!completed);
-      } catch {
-        // localStorage unavailable
-      }
-    }
-  }, [isLoading]);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const resultRef = useRef<HTMLElement>(null);
 
   const maxLength = MAIL_GENERATOR_CONSTANTS.MAX_INPUT_LENGTH;
-  const receivedMailCharCount = formData.receivedMail.length;
-  const textCharCount = formData.text.length;
+
+  // Which step is lit: the next thing the visitor should do.
+  const hasMail = formData.receivedMail.trim().length > 0;
+  const hasText = formData.text.trim().length > 0;
+  const hasResult = result.length > 0;
+  const fresh =
+    hasResult &&
+    generatedFor?.text === formData.text &&
+    generatedFor?.receivedMail === formData.receivedMail;
+  // Pasting the received mail is optional: done only when it is there,
+  // receded (not checked) when the visitor skips straight to step 2.
+  const step1: StepState = hasMail ? 'done' : hasText ? 'todo' : 'current';
+  const step2: StepState =
+    isLoading || (hasText && !fresh) || (hasMail && !hasText)
+      ? 'current'
+      : hasText
+        ? 'done'
+        : 'todo';
+  const step3: StepState = isLoading || !hasResult ? 'todo' : step2 === 'done' ? 'current' : 'done';
 
   // Handle form field changes
   const handleInputChange = (field: keyof FormData, value: string) => {
     if (value.length > maxLength) {
       value = value.substring(0, maxLength);
     }
+    if (field === 'text') setFieldError('');
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   // Generate reply
   const handleGenerateReply = async () => {
     if (!formData.text.trim()) {
-      setResult('Please enter a text');
-      setShowResult(true);
+      setFieldError('入力してください');
+      textRef.current?.focus();
       return;
     }
 
+    const requested = { ...formData };
+    try {
+      setShowSurvey(!localStorage.getItem('survey_native_language_completed'));
+    } catch {
+      // localStorage unavailable
+    }
+    setError('');
     setIsLoading(true);
-    setResult('Processing please wait...');
-    setShowResult(true);
-    setCopyButtonText('Copy');
+
+    const el = resultRef.current;
+    if (el && el.getBoundingClientRect().top > window.innerHeight - 160) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
 
     try {
       const response = await fetch('/api/mail-generator/reply', {
@@ -77,24 +99,12 @@ export default function ReplyForm() {
 
       const data = await response.json();
       setResult(data.result);
-    } catch (error) {
-      console.error('Error:', error);
-      setResult('Error: Failed to generate reply');
+      setGeneratedFor(requested);
+    } catch (err) {
+      console.error('Error:', err);
+      setError('返信を作成できませんでした。通信状況を確認して、もう一度お試しください。');
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  // Copy to clipboard
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(result);
-      setCopyButtonText('Copied!');
-      setTimeout(() => setCopyButtonText('Copy'), 2000);
-    } catch (error) {
-      console.error('Copy error:', error);
-      setCopyButtonText('Error');
-      setTimeout(() => setCopyButtonText('Copy'), 2000);
     }
   };
 
@@ -107,186 +117,143 @@ export default function ReplyForm() {
   };
 
   return (
-    <>
-      <ProgressBar
-        isLoading={isLoading}
-        message="返信生成中..."
-        estimatedTime={8}
-        additionalContent={showSurvey && isLoading ? <NativeLanguageSurvey /> : undefined}
-      />
-
-      {/* New Year Reply Feature Banner - Time-limited until 2026-01-31 */}
-      {shouldShowNewYearFeature() && (
-        <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-lg p-4 mb-6">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center space-x-2">
-              <span className="text-lg">🎍</span>
-              <span className="text-gray-700 font-medium">年賀の挨拶を追加</span>
-              <span className="px-1.5 py-0.5 text-xs font-bold text-white bg-red-500 rounded-full">
-                NEW
-              </span>
-              <span className="px-1.5 py-0.5 text-xs font-bold text-white bg-orange-500 rounded-full">
-                期間限定
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={handleNewYearPreset}
-              className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-              disabled={isLoading}
-            >
-              年賀挨拶を追加
-            </button>
-          </div>
-          <p className="text-sm text-gray-500 mt-2">
-            返信に年賀の挨拶を含めます。追加の要件も入力できます。
-          </p>
-        </div>
-      )}
-
-      <div className="bg-white rounded-lg shadow-md p-6">
-        {/* Input Form */}
-        <form
-          className="space-y-6"
-          method="post"
-          action=""
-          onSubmit={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            handleGenerateReply();
-            return false;
-          }}
-          noValidate
+    <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <form
+        className="flex min-w-0 flex-col gap-7 sm:gap-9"
+        method="post"
+        action=""
+        onSubmit={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          handleGenerateReply();
+          return false;
+        }}
+        noValidate
+      >
+        <Step
+          n={1}
+          state={step1}
+          title="受信したメールを貼り付け（任意）"
+          id="step-received"
+          aside={<CharMeter count={formData.receivedMail.length} id="received-count" />}
         >
-          {/* Received Mail */}
-          <div>
-            <label htmlFor="receivedMail" className="block text-sm font-medium text-gray-700 mb-2">
-              受信したメール
-            </label>
-            <textarea
-              id="receivedMail"
-              rows={6}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-gray-900 placeholder-gray-500"
-              placeholder="受信したメールを入力してください"
-              value={formData.receivedMail}
-              onChange={(e) => handleInputChange('receivedMail', e.target.value)}
-              disabled={isLoading}
-            />
-            <div className="flex justify-between items-center mt-2">
-              {receivedMailCharCount > maxLength * MAIL_GENERATOR_CONSTANTS.WARNING_THRESHOLD && (
-                <div className="text-red-600 text-sm font-medium">文字数が多すぎます</div>
-              )}
-              <div className="text-sm text-gray-500 ml-auto">
-                <span
-                  className={
-                    receivedMailCharCount > maxLength * MAIL_GENERATOR_CONSTANTS.WARNING_THRESHOLD
-                      ? 'text-red-600 font-medium'
-                      : ''
-                  }
-                >
-                  {receivedMailCharCount} 文字
-                </span>
-                <span>/{maxLength} 文字まで</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Action Tags */}
-          <QuickActionTags
-            pageContext="reply"
-            onTagClick={(promptText) => handleInputChange('text', promptText)}
+          <label htmlFor="receivedMail" className="sr-only">
+            受信したメール
+          </label>
+          <textarea
+            id="receivedMail"
+            rows={4}
+            className="field h-[6.5rem] resize-y sm:h-auto sm:min-h-[9.5rem]"
+            placeholder="受け取ったメールの本文をここに貼り付けます"
+            value={formData.receivedMail}
+            onChange={(e) => handleInputChange('receivedMail', e.target.value)}
             disabled={isLoading}
+            aria-describedby="received-count"
           />
+        </Step>
 
-          {/* Reply Requirements */}
-          <div>
-            <label htmlFor="requirements" className="block text-sm font-medium text-gray-700 mb-2">
-              返信要件
-            </label>
-            <textarea
-              id="requirements"
-              rows={6}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-gray-900 placeholder-gray-500"
-              placeholder="こちらに要件を入力してください"
-              value={formData.text}
-              onChange={(e) => handleInputChange('text', e.target.value)}
+        <Step
+          n={2}
+          state={step2}
+          title="返信の要点を書いて作成"
+          id="step-reply"
+          aside={
+            fieldError ? (
+              <p
+                id="reply-error"
+                role="alert"
+                className="shrink-0 text-right text-sm font-semibold leading-tight text-danger"
+              >
+                {fieldError}
+              </p>
+            ) : (
+              <CharMeter count={formData.text.length} id="reply-count" />
+            )
+          }
+        >
+          <div className="flex flex-col gap-4">
+            {/* New Year Reply Feature - Time-limited until 2026-01-31 */}
+            {shouldShowNewYearFeature() && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-rule bg-panel px-4 py-3">
+                <p className="text-sm font-semibold text-ink">年賀の挨拶を追加（期間限定）</p>
+                <button
+                  type="button"
+                  onClick={handleNewYearPreset}
+                  className="btn-quiet min-h-[40px] px-4 text-sm"
+                  disabled={isLoading}
+                >
+                  年賀挨拶を追加
+                </button>
+              </div>
+            )}
+
+            <QuickActionTags
+              pageContext="reply"
+              onTagClick={(promptText) => handleInputChange('text', promptText)}
               disabled={isLoading}
             />
-            <div className="flex justify-between items-center mt-2">
-              {textCharCount > maxLength * MAIL_GENERATOR_CONSTANTS.WARNING_THRESHOLD && (
-                <div className="text-red-600 text-sm font-medium">文字数が多すぎます</div>
-              )}
-              <div className="text-sm text-gray-500 ml-auto">
-                <span
-                  className={
-                    textCharCount > maxLength * MAIL_GENERATOR_CONSTANTS.WARNING_THRESHOLD
-                      ? 'text-red-600 font-medium'
-                      : ''
-                  }
-                >
-                  {textCharCount} 文字
-                </span>
-                <span>/{maxLength} 文字まで</span>
-              </div>
-            </div>
-            <div className="flex justify-end mt-2">
-              <a
-                href="/mail-generator/privacy"
-                className="text-blue-600 text-sm hover:underline relative"
-              >
-                プライバシーポリシー
-                {shouldShowUpdateNotification() && (
-                  <span className="ml-1 px-1.5 py-0.5 text-xs font-bold text-white bg-yellow-500 rounded-full">
-                    更新
-                  </span>
-                )}
-              </a>
+
+            <div>
+              <label htmlFor="requirements" className="sr-only">
+                返信要件
+              </label>
+              <textarea
+                ref={textRef}
+                id="requirements"
+                rows={4}
+                className="field h-[6.5rem] resize-y sm:h-auto sm:min-h-[7.5rem]"
+                placeholder="例：水曜15時でOK。資料は前日までに送ると伝えたい"
+                value={formData.text}
+                onChange={(e) => handleInputChange('text', e.target.value)}
+                disabled={isLoading}
+                aria-invalid={fieldError ? true : undefined}
+                aria-describedby={fieldError ? 'reply-error' : 'reply-count'}
+              />
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-colors mt-6"
+              className={`${step2 === 'done' ? 'btn-quiet' : 'btn-sign'} min-h-[52px] w-full text-lg sm:w-auto sm:min-w-[13rem] sm:justify-start sm:self-start sm:pr-6`}
             >
-              {isLoading ? '作成中...' : '返信作成'}
+              {step2 !== 'done' && (
+                <span className="btn-sign__arrow">
+                  <ArrowRight className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+                </span>
+              )}
+              {isLoading ? '作成中...' : hasResult ? 'もう一度作成' : '返信を作成'}
             </button>
-          </div>
-        </form>
 
-        {/* Result Output */}
-        {showResult && (
-          <div className="bg-gray-50 rounded-lg p-6 mt-8">
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <label htmlFor="result" className="text-lg font-medium text-gray-800">
-                  返信結果
-                </label>
-                <button
-                  onClick={handleCopy}
-                  disabled={!result || result === 'Processing please wait...'}
-                  className={`px-4 py-2 text-sm rounded-lg text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
-                    copyButtonText === 'Copied!'
-                      ? 'bg-green-600 hover:bg-green-700'
-                      : copyButtonText === 'Error'
-                        ? 'bg-red-600 hover:bg-red-700'
-                        : 'bg-gray-600 hover:bg-gray-700'
-                  }`}
-                >
-                  {copyButtonText}
-                </button>
-              </div>
-              <textarea
-                id="result"
-                rows={12}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none bg-white text-gray-900"
-                value={result}
-                onChange={(e) => setResult(e.target.value)}
-                placeholder="生成された返信結果がここに表示されます。直接編集も可能です。"
-              />
-            </div>
+            <PrivacyNote poweredBy={UI_CONSTANTS.POWERED_BY_TEXT} />
           </div>
-        )}
+        </Step>
+      </form>
+
+      <div className="min-w-0">
+        <ResultPanel
+          ref={resultRef}
+          n={3}
+          state={step3}
+          title="確認してコピー"
+          status={isLoading ? 'loading' : hasResult ? 'ready' : 'empty'}
+          result={result}
+          onResultChange={setResult}
+          example={EXAMPLES.reply}
+          emptyText="ここに返信文が表示されます"
+          loading={
+            <ProgressBar
+              isLoading={isLoading}
+              message="返信生成中..."
+              estimatedTime={8}
+              additionalContent={showSurvey && isLoading ? <NativeLanguageSurvey /> : undefined}
+            />
+          }
+          error={error ? { message: error, onRetry: handleGenerateReply } : null}
+          copyLit={step3 === 'current'}
+          textareaLabel="返信結果"
+          placeholder="生成された返信結果がここに表示されます。直接編集も可能です。"
+        />
       </div>
-    </>
+    </div>
   );
 }

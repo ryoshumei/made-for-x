@@ -1,5 +1,5 @@
 import React from 'react';
-import { Ruler } from 'lucide-react';
+import { ChevronDown, CircleAlert } from 'lucide-react';
 import { ShippingDimensions } from './types';
 
 interface DimensionInputProps {
@@ -8,6 +8,12 @@ interface DimensionInputProps {
   validationErrors: string[];
   disabled?: boolean;
 }
+
+const FIELDS: { key: keyof ShippingDimensions; label: string; placeholder: string }[] = [
+  { key: 'length', label: '長さ', placeholder: '例 25' },
+  { key: 'width', label: '幅', placeholder: '例 18' },
+  { key: 'height', label: '高さ', placeholder: '例 2.5' },
+];
 
 export default function DimensionInput({
   dimensions,
@@ -22,99 +28,97 @@ export default function DimensionInput({
     }
   };
 
-  const inputClass = `
-    w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 
-    transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed text-gray-900
-    ${validationErrors.length > 0 ? 'border-red-300 focus:ring-red-500' : 'border-gray-300'}
-  `;
+  const hasErrors = validationErrors.length > 0;
+  // Which side is wrong (the rules mirror useShippingCalculator's validation).
+  const fieldProblem = (v: number): string | null =>
+    v > 200 ? '200cmを超えています' : v > 0 && v < 0.1 ? '0.1cm以上で入力してください' : null;
+  const badFields = FIELDS.filter(({ key }) => fieldProblem(dimensions[key]));
+  const messages =
+    badFields.length > 0
+      ? badFields.map(({ key, label }) => `${label}：${fieldProblem(dimensions[key])}`)
+      : validationErrors;
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md">
-      <div className="flex items-center space-x-2 mb-4">
-        <Ruler className="w-5 h-5 text-blue-600" />
-        <h2 className="text-lg font-semibold text-gray-800">商品の寸法を入力</h2>
+    <div>
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        {FIELDS.map(({ key, label, placeholder }) => (
+          <div key={key}>
+            <label htmlFor={key} className="label">
+              {label}
+            </label>
+            <div className="relative">
+              <input
+                id={key}
+                type="number"
+                inputMode="decimal"
+                min="0"
+                max="200"
+                step="0.1"
+                value={dimensions[key] === 0 ? '' : dimensions[key]}
+                onChange={(e) => handleInputChange(key, e.target.value)}
+                className="field tnum h-14 pr-10 text-xl font-bold placeholder:text-base placeholder:font-normal [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                placeholder={placeholder}
+                disabled={disabled}
+                aria-invalid={
+                  hasErrors && (badFields.length === 0 || !!fieldProblem(dimensions[key]))
+                    ? true
+                    : undefined
+                }
+                aria-describedby={hasErrors ? 'dimension-errors' : 'dimension-hint'}
+              />
+              <span
+                className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm font-semibold text-ink-3"
+                aria-hidden="true"
+              >
+                cm
+              </span>
+            </div>
+          </div>
+        ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        {/* Length Input */}
-        <div>
-          <label htmlFor="length" className="block text-sm font-medium text-gray-700 mb-2">
-            長さ (cm)
-          </label>
-          <input
-            id="length"
-            type="number"
-            min="0"
-            max="200"
-            step="0.1"
-            value={dimensions.length === 0 ? '' : dimensions.length}
-            onChange={(e) => handleInputChange('length', e.target.value)}
-            className={inputClass}
-            placeholder="例: 25.0"
-            disabled={disabled}
-          />
-        </div>
-
-        {/* Width Input */}
-        <div>
-          <label htmlFor="width" className="block text-sm font-medium text-gray-700 mb-2">
-            幅 (cm)
-          </label>
-          <input
-            id="width"
-            type="number"
-            min="0"
-            max="200"
-            step="0.1"
-            value={dimensions.width === 0 ? '' : dimensions.width}
-            onChange={(e) => handleInputChange('width', e.target.value)}
-            className={inputClass}
-            placeholder="例: 18.0"
-            disabled={disabled}
-          />
-        </div>
-
-        {/* Height Input */}
-        <div>
-          <label htmlFor="height" className="block text-sm font-medium text-gray-700 mb-2">
-            高さ (cm)
-          </label>
-          <input
-            id="height"
-            type="number"
-            min="0"
-            max="200"
-            step="0.1"
-            value={dimensions.height === 0 ? '' : dimensions.height}
-            onChange={(e) => handleInputChange('height', e.target.value)}
-            className={inputClass}
-            placeholder="例: 2.5"
-            disabled={disabled}
-          />
-        </div>
-      </div>
-
-      {/* Validation Errors */}
-      {validationErrors.length > 0 && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-          <ul className="text-sm text-red-700 space-y-1">
-            {validationErrors.map((error, index) => (
-              <li key={index} className="flex items-start">
-                <span className="text-red-500 mr-2">•</span>
-                {error}
-              </li>
+      {/* Errors take the hint's place, so nothing below moves. */}
+      {hasErrors ? (
+        <div
+          id="dimension-errors"
+          role="alert"
+          className="mt-3 flex min-h-[3rem] items-start gap-2 text-sm font-semibold leading-relaxed text-danger"
+        >
+          <CircleAlert className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+          <ul>
+            {messages.map((message, index) => (
+              <li key={index}>{message}</li>
             ))}
           </ul>
         </div>
+      ) : (
+        <p id="dimension-hint" className="hint mt-3 min-h-[3rem]">
+          小数も入力できます（例: 2.5cm）。どの順番で入力しても、自動で判定します。
+        </p>
       )}
 
-      {/* Help Text */}
-      <div className="mt-4 text-sm text-gray-600">
-        <p>
-          <strong>ヒント:</strong> 小数点も入力できます（例: 2.5cm）。
-          どの順番で入力しても自動的に最適な配送方法を見つけます。
-        </p>
-      </div>
+      <details className="group mt-3 rounded-control border border-control bg-panel">
+        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[0.9375rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          寸法の測り方
+          <ChevronDown
+            className="h-5 w-5 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <div className="space-y-2 border-t border-rule px-4 pb-4 pt-3 text-sm leading-relaxed text-ink-2">
+          <p>
+            <strong className="text-ink">通常の配送方法：</strong>
+            商品を梱包した状態での外寸を測定してください。
+          </p>
+          <p>
+            <strong className="text-ink">専用BOX・封筒が必要な配送方法：</strong>
+            商品の実寸（内寸基準）で判定されます。宅急便コンパクト、ゆうパケットプラス、ゆうパケットポストmini等の専用包装が必要な配送方法では、専用包装の内寸に収まるかで配送可否が決まります。
+          </p>
+          <p>
+            一部の配送方法では、専用の箱や封筒、シールの購入が必要です（コンビニや郵便局で購入できます）。表示料金は税込みで、包装材の費用も含まれています。
+          </p>
+        </div>
+      </details>
     </div>
   );
 }

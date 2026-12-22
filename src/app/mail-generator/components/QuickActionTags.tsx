@@ -18,6 +18,7 @@ export default function QuickActionTags({
   disabled = false,
 }: QuickActionTagsProps) {
   const tags = getTagsByContext(pageContext);
+  const labelId = `quick-tags-${pageContext}`;
 
   const handleTagClick = async (tag: QuickActionTag) => {
     if (disabled) return;
@@ -44,22 +45,26 @@ export default function QuickActionTags({
   };
 
   return (
-    <div className="mb-4">
-      <label className="block text-sm font-medium text-gray-700 mb-2">クイック入力:</label>
-      <div className="flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <button
-            key={tag.id}
-            type="button"
-            onClick={() => handleTagClick(tag)}
-            disabled={disabled}
-            className="inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-100 disabled:hover:text-gray-700"
-          >
-            <span className="mr-1.5">{tag.icon}</span>
-            {tag.label}
-          </button>
-        ))}
-      </div>
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+    >
+      <span id={labelId} className="shrink-0 pr-1 text-sm text-ink-3">
+        <span aria-hidden="true">例</span>
+        <span className="sr-only">例から選ぶ</span>
+      </span>
+      {tags.map((tag) => (
+        <button
+          key={tag.id}
+          type="button"
+          onClick={() => handleTagClick(tag)}
+          disabled={disabled}
+          className="chip shrink-0 px-2.5 sm:px-3.5"
+        >
+          {tag.label}
+        </button>
+      ))}
     </div>
   );
 }

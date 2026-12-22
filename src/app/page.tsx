@@ -1,24 +1,21 @@
 import HomePage from '@/components/Home/HomePage';
+import FeedbackButton from '@/components/Home/FeedbackButton';
 import { FAQStructuredData } from '@/components/StructuredData';
 import FAQSection from '@/components/FAQSection';
 
 export const metadata = {
   title: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
   description:
-    'AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウンなど、日本での生活と仕事を効率化する無料ツールを提供する総合プラットフォーム。',
+    'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力など、日本での生活と仕事を効率化する無料ツールを提供する総合プラットフォーム。',
   keywords: [
     'Made for X',
     'AIツール',
     'ビジネス効率化',
     'AIメール作成',
     'メルカリ配送料計算',
-    '千葉県ごみ収集',
-    '日本郵便',
-    '輸出インボイス',
+    '韓国ビザ申請書',
     '便利ツール',
     '自動化',
-    '休憩タイマー',
-    '祝日カウントダウン',
     '無料ツール',
   ],
   alternates: {
@@ -31,14 +28,13 @@ export const metadata = {
   openGraph: {
     title: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
     description:
-      'AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウンなど、日本での生活と仕事を効率化する無料ツール。',
+      'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力など、日本での生活と仕事を効率化する無料ツール。',
     type: 'website',
     url: 'https://madeforx.com',
   },
   twitter: {
     title: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
-    description:
-      'AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウンなどの無料ツール。',
+    description: 'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力などの無料ツール。',
     card: 'summary_large_image',
   },
 };
@@ -47,12 +43,12 @@ const FAQ_ITEMS = [
   {
     question: 'Made for Xとは何ですか？',
     answer:
-      'Made for Xは、日本での生活とビジネスを効率化する無料Webツール集です。AIメール作成、メルカリ配送料計算、千葉県ごみ収集スケジュール、日本郵便輸出インボイス、休憩タイマー、祝日カウントダウン、韓国ビザ申請書入力ツールなど、日常で役立つツールを提供しています。',
+      'Made for Xは、日本での生活とビジネスを効率化する無料Webツール集です。AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力ツールなど、日常で役立つツールを提供しています。',
   },
   {
     question: 'どのようなツールが利用できますか？',
     answer:
-      '7つの主要ツールを提供：(1) AIメール作成ツール、(2) メルカリ配送料計算器、(3) 千葉県ごみ収集スケジュール、(4) 日本郵便輸出インボイス作成、(5) 休憩タイマー、(6) 祝日カウントダウン・連休プランナー、(7) 韓国ビザ申請書入力ツール。',
+      '3つの主要ツールを提供：(1) AIメール作成ツール（返信メール・ビジネスチャットの作成にも対応）、(2) メルカリ配送料計算器、(3) 韓国ビザ申請書入力ツール。',
   },
   {
     question: '利用は無料ですか？',
@@ -72,6 +68,7 @@ export default function Home() {
       <FAQStructuredData items={FAQ_ITEMS} id="home-faq" />
       <HomePage />
       <FAQSection items={FAQ_ITEMS} />
+      <FeedbackButton />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Package2, Mail } from 'lucide-react';
+import { Mail, Package2 } from 'lucide-react';
 import { ShippingGroup as ShippingGroupType } from './types';
 import ShippingOptionCard from './ShippingOptionCard';
 
@@ -7,68 +7,31 @@ interface ShippingGroupProps {
   group: ShippingGroupType;
 }
 
+const CARRIER: Record<string, string> = {
+  らくらくメルカリ便: 'ヤマト運輸',
+  ゆうゆうメルカリ便: '日本郵政',
+};
+
 export default function ShippingGroup({ group }: ShippingGroupProps) {
-  const getGroupIcon = (categoryName: string) => {
-    switch (categoryName) {
-      case 'らくらくメルカリ便':
-        return <Package2 className="w-6 h-6 text-green-600" />;
-      case 'ゆうゆうメルカリ便':
-        return <Mail className="w-6 h-6 text-red-600" />;
-      default:
-        return <Package2 className="w-6 h-6 text-gray-600" />;
-    }
-  };
-
-  const getCarrierInfo = (categoryName: string) => {
-    switch (categoryName) {
-      case 'らくらくメルカリ便':
-        return {
-          carrier: 'ヤマト運輸',
-          color: 'text-green-600',
-          bgColor: 'bg-green-50',
-          borderColor: 'border-green-200',
-        };
-      case 'ゆうゆうメルカリ便':
-        return {
-          carrier: '日本郵政',
-          color: 'text-red-600',
-          bgColor: 'bg-red-50',
-          borderColor: 'border-red-200',
-        };
-      default:
-        return {
-          carrier: '',
-          color: 'text-gray-600',
-          bgColor: 'bg-gray-50',
-          borderColor: 'border-gray-200',
-        };
-    }
-  };
-
-  const carrierInfo = getCarrierInfo(group.categoryName);
+  const Icon = group.categoryName === 'ゆうゆうメルカリ便' ? Mail : Package2;
+  const carrier = CARRIER[group.categoryName] ?? '';
 
   return (
-    <div
-      className={`rounded-lg border ${carrierInfo.borderColor} ${carrierInfo.bgColor} overflow-hidden`}
-    >
+    <section className="overflow-hidden rounded-panel border border-rule bg-panel">
       {/* Group Header */}
-      <div className="p-4 bg-white border-b border-gray-200">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            {getGroupIcon(group.categoryName)}
-            <div>
-              <h2 className="text-lg font-semibold text-gray-900">{group.categoryName}</h2>
-              <p className={`text-sm ${carrierInfo.color}`}>{carrierInfo.carrier}</p>
-            </div>
-          </div>
-          <div className="text-right">
-            <span className="text-sm text-gray-500">{group.options.length}件のオプション</span>
-          </div>
+      <div className="flex items-center gap-3 border-b border-rule px-4 py-3">
+        <span className="picto h-9 w-9" aria-hidden="true">
+          <Icon className="h-[1.15rem] w-[1.15rem]" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-bold leading-snug text-ink">{group.categoryName}</h3>
+          {carrier && <p className="text-xs text-ink-3">{carrier}</p>}
         </div>
+        <span className="tnum shrink-0 text-sm text-ink-3">安い順に{group.options.length}件</span>
       </div>
 
       {/* Options */}
-      <div className="p-4 space-y-3">
+      <ul className="divide-y divide-rule">
         {group.options.map((option, index) => (
           <ShippingOptionCard
             key={option.id}
@@ -76,7 +39,7 @@ export default function ShippingGroup({ group }: ShippingGroupProps) {
             isRecommended={index === 0} // First option is recommended (cheapest)
           />
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

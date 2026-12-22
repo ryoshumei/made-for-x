@@ -12,7 +12,6 @@ export const AI_MODELS = {
 
   // Feature-specific models
   MAIL_GENERATOR: process.env.MAIL_MODEL || DEFAULT_MODEL,
-  CUSTOMS_CODE: process.env.CUSTOMS_MODEL || DEFAULT_MODEL,
   EMOJI_ENHANCEMENT: process.env.EMOJI_MODEL || DEFAULT_MODEL,
   POLITE_CONVERSION: process.env.POLITE_MODEL || DEFAULT_MODEL,
   MAIL_REPLY: process.env.REPLY_MODEL || DEFAULT_MODEL,

@@ -79,3 +79,9 @@ CLAUDE.md
 /public/pdf.worker.min.mjs
 /public/fonts/
 .gstack/
+
+# Impeccable design run artifacts (screenshots, build state); keep PRODUCT/DESIGN and surfaces
+/.impeccable/review/
+/.impeccable/build/
+/.impeccable/mocks/
+/.impeccable/questions/
