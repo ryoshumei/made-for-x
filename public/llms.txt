@@ -1,7 +1,7 @@
 # Made for X
 
-> 日本の生活とビジネスを支える無料Webツール集。AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力を提供。全ツール無料・会員登録不要。
-> Made for X is a collection of free web tools for life and business in Japan: AI business email writer, Mercari shipping cost calculator, and a Korea visa application form filler. All tools are free and require no sign-up.
+> 日本の生活とビジネスを支える無料Webツール集。AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力、名刺作成を提供。全ツール無料・会員登録不要。
+> Made for X is a collection of free web tools for life and business in Japan: AI business email writer, Mercari shipping cost calculator, Korea visa application form filler, and a business card maker. All tools are free and require no sign-up.
 
 サイトの言語は日本語です。運営: Made for X (https://madeforx.com)
 
@@ -12,6 +12,7 @@
 - [AIチャット形式メール作成](https://madeforx.com/mail-generator/chat): チャットで対話しながらビジネスメールを作成。複雑な要件も会話形式で伝えられる。
 - [メルカリ配送料金計算器](https://madeforx.com/shipping-calculator): 商品の縦・横・厚さ・重量を入力すると、らくらくメルカリ便（ネコポス・宅急便コンパクト・宅急便）とゆうゆうメルカリ便（ゆうパケット・ゆうパケットポスト・ゆうパケットプラス・ゆうパック）の全配送方法の料金を比較し、最安の配送方法を判定。
 - [韓国ビザ申請書 入力ツール](https://madeforx.com/korea-visa): 韓国ビザ申請書（사증발급신청서）をブラウザ上のフォームで入力し、公式PDFに書き込んでダウンロード。データはサーバーに送信されず、ブラウザ内で処理。非公式の入力補助ツール。
+- [名刺作成ツール](https://madeforx.com/business-card): メールの署名を貼ると、会社名・部署・肩書き・名前・住所・電話・メールを読みとって名刺に。6つのかたち、6色、英語のうら面、QRコードに対応し、塗り足し3mm・CMYK・文字アウトライン化ずみの入稿用PDF（91×55mm、縦書きは55×91mm）をダウンロードできる。入力内容は送信されず、ブラウザ内で処理。
 
 ## その他 (Other)
 

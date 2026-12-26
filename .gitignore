@@ -78,6 +78,13 @@ CLAUDE.md
 # Korea visa tool: assets copied from node_modules by scripts/copy-assets.mts
 /public/pdf.worker.min.mjs
 /public/fonts/
+
+# Business cards: font outlines cut from node_modules by scripts/build-card-fonts.mts
+/public/card-fonts/
+# ... and postal codes with English place names by scripts/build-postal-data.mts
+/public/card-postal/
+# ... and the cards of an empty page by scripts/build-card-examples.mts
+/public/card-example/
 .gstack/
 
 # Impeccable design run artifacts (screenshots, build state); keep PRODUCT/DESIGN and surfaces

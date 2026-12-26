@@ -1,11 +1,13 @@
 import { forwardRef, type ReactNode } from 'react';
 import { Check } from 'lucide-react';
 
-export type StepState = 'current' | 'done' | 'todo';
+/** `open`: it can be done already, though another step is lit. */
+export type StepState = 'current' | 'done' | 'open' | 'todo';
 
 const STATE_TEXT: Record<StepState, string> = {
   current: '（いまのステップ）',
   done: '（完了）',
+  open: '',
   todo: '',
 };
 
@@ -14,8 +16,9 @@ export const GATE_SIZE = 'h-12 w-12 text-[1.75rem] sm:h-[4.5rem] sm:w-[4.5rem] s
 
 /**
  * A numbered step marker, like a gate number. The current step is lit yellow,
- * finished steps turn black with a check, later steps recede. Changing state
- * re-mounts the face so it flips once, like a split-flap.
+ * finished steps turn black with a check, a step that is open already has a
+ * black frame, later steps recede. Changing state re-mounts the face so it
+ * flips once, like a split-flap.
  */
 export function StepMarker({ n, state }: { n: number; state: StepState }) {
   const face =
@@ -23,7 +26,9 @@ export function StepMarker({ n, state }: { n: number; state: StepState }) {
       ? 'bg-sign text-sign-ink'
       : state === 'done'
         ? 'bg-ink text-panel'
-        : 'border-2 border-ink-3/50 text-ink-3';
+        : state === 'open'
+          ? 'border-2 border-ink text-ink'
+          : 'border-2 border-ink-3/50 text-ink-3';
   return (
     <span className={`perspective inline-flex shrink-0 ${GATE_SIZE}`} aria-hidden="true">
       <span

@@ -6,15 +6,18 @@ export interface ToolEntry {
   href: string;
   /** short label for navigation */
   nav: string;
+  /** the end of that label, left away on phones so that every tool fits on one row */
+  navRest?: string;
   name: string;
   nameEn: string;
   /** one line: what you get */
   does: string;
-  icon: 'mail' | 'visa' | 'shipping';
+  icon: 'mail' | 'visa' | 'shipping' | 'card';
   extras?: { href: string; label: string }[];
   /**
    * false: links to this tool never prefetch (Next Link prefetch={false}).
-   * Used for the visa tool, whose bundle carries pdf-lib and fontkit.
+   * Used for the visa tool, whose bundle carries pdf-lib and fontkit, and for
+   * the business cards, whose bundle carries the layout and the phone numbers.
    */
   prefetch?: false;
 }
@@ -22,7 +25,8 @@ export interface ToolEntry {
 export const TOOLS: ToolEntry[] = [
   {
     href: '/mail-generator',
-    nav: 'メール作成',
+    nav: 'メール',
+    navRest: '作成',
     name: '日本語メール作成 AI',
     nameEn: 'Japanese Email Writer',
     does: '用件を書くだけで、丁寧なビジネスメールが完成します。',
@@ -48,5 +52,15 @@ export const TOOLS: ToolEntry[] = [
     nameEn: 'Mercari Shipping Calculator',
     does: '3辺の長さを入れると、使える配送方法と送料がすぐにわかります。',
     icon: 'shipping',
+  },
+  {
+    href: '/business-card',
+    nav: '名刺',
+    navRest: '作成',
+    name: '名刺作成ツール',
+    nameEn: 'Business Card Maker',
+    does: 'メールの署名を貼るだけで、英語のうら面つきの名刺と入稿用PDFができます。',
+    icon: 'card',
+    prefetch: false,
   },
 ];

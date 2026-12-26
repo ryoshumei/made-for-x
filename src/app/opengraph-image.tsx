@@ -7,7 +7,7 @@ export const alt = 'Made for X - 日本の生活とビジネスを支える無�
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const TOOLS = ['AIメール作成', '韓国ビザ申請書入力', 'メルカリ配送料計算'];
+const TOOLS = ['AIメール作成', '韓国ビザ申請書入力', 'メルカリ配送料計算', '名刺作成'];
 
 const GRID = [
   '#60a5fa',
@@ -75,7 +75,7 @@ export default async function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, width: 860 }}>
           {TOOLS.map((tool) => (
             <div
               key={tool}
@@ -87,9 +87,9 @@ export default async function OpenGraphImage() {
                 color: '#FFFFFF',
                 borderRadius: 8,
                 padding: '10px 28px 10px 10px',
+                width: 420,
                 fontSize: 32,
                 fontWeight: 700,
-                alignSelf: 'flex-start',
               }}
             >
               <div

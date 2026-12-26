@@ -28,13 +28,14 @@ export const metadata: Metadata = {
     template: '%s | Made for X',
   },
   description:
-    'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力。日本での生活と仕事を効率化する無料ツールを提供します。',
+    'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力、名刺作成。日本での生活と仕事を効率化する無料ツールを提供します。',
   keywords: [
     'Made for X',
     '便利ツール',
     'AIメール作成',
     'メルカリ配送料計算',
     '韓国ビザ申請書',
+    '名刺作成',
     'ビジネス効率化',
     '日本語ツール',
   ],
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
     description:
-      'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力。日本での生活と仕事を効率化する無料ツールを提供します。',
+      'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力、名刺作成。日本での生活と仕事を効率化する無料ツールを提供します。',
     url: 'https://madeforx.com',
     siteName: 'Made for X',
     locale: 'ja_JP',
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Made for X - 日本の生活とビジネスを支える無料ツール集',
-    description: 'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力などの無料ツール。',
+    description: 'AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力、名刺作成などの無料ツール。',
   },
   robots: {
     index: true,
@@ -108,13 +109,13 @@ export default function RootLayout({
         <OrganizationStructuredData
           name="Made for X"
           url="https://madeforx.com"
-          description="AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力など、日本での生活と仕事を効率化する無料ツールを提供します。"
+          description="AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力、名刺作成など、日本での生活と仕事を効率化する無料ツールを提供します。"
           logo="https://madeforx.com/logo.svg"
         />
         <WebSiteStructuredData
           name="Made for X"
           url="https://madeforx.com"
-          description="AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力など、日本での生活と仕事を効率化する無料ツールを提供します。"
+          description="AIメール作成、メルカリ配送料計算、韓国ビザ申請書入力、名刺作成など、日本での生活と仕事を効率化する無料ツールを提供します。"
           publisher={{ name: 'Made for X', url: 'https://madeforx.com' }}
         />
 

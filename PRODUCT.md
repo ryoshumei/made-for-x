@@ -10,7 +10,7 @@ web
 
 ## Users
 
-- People in Japan with one small job to finish now: write a Japanese business email, reply to one, write a Slack or Teams message, fill the Korean visa application PDF, or find the cheapest Mercari shipping method.
+- People in Japan with one small job to finish now: write a Japanese business email, reply to one, write a Slack or Teams message, fill the Korean visa application PDF, find the cheapest Mercari shipping method, or get business cards ready for a print shop.
 - Most arrive straight on a tool page from a search engine (Google, Bing, Yahoo Japan, DuckDuckGo). The home page is rarely the entry.
 - The mail generator gets by far the most use, then the reply mode, the Korea visa filler and the shipping calculator; the chat mode and the home page get the least.
 - Many mail-generator visitors write Japanese as a second language _(inferred: the tool offers four output languages and runs a native-language survey)_.
@@ -21,7 +21,7 @@ Free, no-sign-up web tools for life and work in Japan. Success: a first-time vis
 
 ## Positioning
 
-Single-purpose tools that work without an account: the AI mail writer turns a one-line request into a finished, polite Japanese business email (or English and Chinese); the Korea visa filler writes onto the official PDF entirely inside the browser; the shipping calculator compares every Rakuraku and Yuyu Mercari option from three measurements.
+Single-purpose tools that work without an account: the AI mail writer turns a one-line request into a finished, polite Japanese business email (or English and Chinese); the Korea visa filler writes onto the official PDF entirely inside the browser; the shipping calculator compares every Rakuraku and Yuyu Mercari option from three measurements; the business card maker turns a pasted e-mail signature into a two-sided PDF for a print shop, entirely inside the browser.
 
 ## Operating Context
 
@@ -29,10 +29,11 @@ Single-purpose tools that work without an account: the AI mail writer turns a on
 - Mail generator: type a request, optionally a recipient and signature, choose the output language, generate, edit, copy. Refine with "add emoji" and "more polite". Reply mode takes the received mail plus what to answer. Chat mode writes Slack/Teams messages, with an emoji option.
 - Korea visa: a long official form in Korean with English and Japanese labels; live PDF preview; auto-saved draft in the browser; download wipes the draft.
 - Shipping calculator: three dimensions in cm, results update automatically, cheapest option per service flagged.
+- Business cards: paste a signature, look at the card, tap a line to correct it, choose a shape and a colour, download the PDF. The text stays in the tab and is gone when it is closed; only groups of letter shapes and lists of romanised place names are loaded, from the site itself.
 
 ## Capabilities and Constraints
 
-- Fixed URLs: /, /mail-generator, /mail-generator/reply, /mail-generator/chat, /mail-generator/privacy, /korea-visa, /shipping-calculator, plus the 404 page.
+- Fixed URLs: /, /mail-generator, /mail-generator/reply, /mail-generator/chat, /mail-generator/privacy, /korea-visa, /shipping-calculator, /business-card, plus the 404 page.
 - Tool behaviour and API contracts do not change. Page titles and meta descriptions stay; wording changes only when clearly better for search, never dropping keywords.
 - Site language: Japanese, with existing bilingual Japanese/English microcopy; the visa form carries Korean, English and Japanese labels.
 - The mail-generator privacy policy text is legal text and stays word for word.
