@@ -1,7 +1,8 @@
 /**
  * The simplified store: bundled-template-only loading, draft restore, and
  * the two data-deletion paths (clear all / wipe after download) — both must
- * leave NO values in memory and NO draft in localStorage.
+ * leave NO values in memory and NO draft in localStorage. Only where the
+ * browser still asks about the file do the values stay on the page.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -98,4 +99,19 @@ it('completeDownload wipes like clearAll and raises the notice', async () => {
   // next edit hides the notice
   useKoreaVisaStore.getState().setValue('s1_given_name', 'HYUKJIN');
   expect(useKoreaVisaStore.getState().downloadNoticeVisible).toBe(false);
+});
+
+it('where the browser asks first, the form stays filled, but nothing stays stored', async () => {
+  await useKoreaVisaStore.getState().loadPdf(sampleBytes());
+  useKoreaVisaStore.getState().setValue('s1_family_name', 'LIANG');
+  useKoreaVisaStore.getState().completeDownload(true);
+  await flushDebounce(); // typed a moment before: that draft must not be written any more
+  const s = useKoreaVisaStore.getState();
+  expect(s.values).toEqual({ s1_family_name: 'LIANG' });
+  expect([s.downloadNoticeVisible, s.draftSavedAt]).toEqual([true, null]);
+  expect(localStorage.getItem(DRAFT_KEY)).toBeNull();
+
+  // whoever leaves and comes back finds an empty form, as after any other download
+  await useKoreaVisaStore.getState().loadPdf(sampleBytes());
+  expect(useKoreaVisaStore.getState().values).toEqual({});
 });

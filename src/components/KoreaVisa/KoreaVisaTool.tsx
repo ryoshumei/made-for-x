@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, CircleAlert, Download, Info, Trash2, TriangleAlert } from 'lucide-react';
 import { useKoreaVisaStore } from '@/lib/korea-visa/form/state';
 import { useFilledPdf } from '@/lib/korea-visa/fill/useFilledPdf';
+import { isAppleTouch, save } from '@/lib/save-file';
 import { FormView } from './FormView';
 import { PdfPreview } from './PdfPreview';
 
@@ -14,6 +15,9 @@ const FORM_VERSION_JA =
   '収録様式: 사증발급신청서 — 出入国管理法施行規則 別紙第17号書式（2022年2月7日改正）・2026-07-19収録';
 const FORM_VERSION_EN =
   'Bundled form: Visa Application Form, MOJ Enforcement Rule attachment No. 17 (rev. 2022-02-07, bundled 2026-07-19)';
+
+/** Safari there asks whether it may save the file, and tells nobody what the answer was. */
+const isAskedFirst = () => isAppleTouch(navigator.userAgent, navigator.maxTouchPoints);
 
 export function KoreaVisaTool() {
   const s = useKoreaVisaStore();
@@ -57,17 +61,16 @@ export function KoreaVisaTool() {
 
   const download = () => {
     if (!filledBytes || stale) return;
-    const blob = new Blob([filledBytes.slice() as unknown as BlobPart], {
-      type: 'application/pdf',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'visa-application-filled.pdf';
-    a.click();
-    URL.revokeObjectURL(url);
-    // Privacy wipe: once the user has the file, nothing personal stays behind.
-    s.completeDownload();
+    const file = new File(
+      [filledBytes.slice() as unknown as BlobPart],
+      'visa-application-filled.pdf',
+      { type: 'application/pdf' }
+    );
+    // as a PDF an iPhone would open it in this tab, over the form
+    save(file, isAskedFirst());
+    // Privacy wipe: once the user has the file, nothing personal stays behind. Whoever is
+    // still asked may say no, so there what they typed stays on the page, and only there.
+    s.completeDownload(isAskedFirst());
   };
 
   const onClearClick = () => {
@@ -183,8 +186,9 @@ export function KoreaVisaTool() {
                 role="status"
                 className="rounded-control bg-ok-bg px-2.5 py-1 text-xs font-semibold text-ok"
               >
-                ダウンロードしました。入力内容は削除されました / Downloaded — your entered data has
-                been cleared
+                {isAskedFirst()
+                  ? '確認が出たら「ダウンロード」を押してください。入力内容は、クリアするか、このページを離れるまで残ります / Tap Download when Safari asks — your entries stay until you clear them or leave this page'
+                  : 'ダウンロードしました。入力内容は削除されました / Downloaded — your entered data has been cleared'}
               </span>
             )}
             {s.draftRestored && (

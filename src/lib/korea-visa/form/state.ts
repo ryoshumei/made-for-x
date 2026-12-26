@@ -26,7 +26,7 @@ interface KoreaVisaState {
   draftSavedAt: string | null;
   /** True when loadPdf restored a saved draft (drives the restore chip). */
   draftRestored: boolean;
-  /** True right after a download wiped the data (drives the notice banner). */
+  /** True right after the file was asked for (drives the notice banner). */
   downloadNoticeVisible: boolean;
 
   loadPdf(bytes: Uint8Array): Promise<void>;
@@ -37,8 +37,11 @@ interface KoreaVisaState {
   setError(error: string): void;
   /** すべてクリア: wipe entered values AND the stored draft. */
   clearAll(): void;
-  /** Post-download privacy wipe: clearAll + the "data cleared" notice. */
-  completeDownload(): void;
+  /**
+   * Post-download privacy wipe: clearAll + the notice. With `keepsValues` only
+   * the stored draft goes, and the form stays filled until it is cleared or left.
+   */
+  completeDownload(keepsValues?: boolean): void;
 }
 
 export const useKoreaVisaStore = create<KoreaVisaState>((set, get) => {
@@ -127,9 +130,10 @@ export const useKoreaVisaStore = create<KoreaVisaState>((set, get) => {
       set({ values: {}, draftRestored: false, draftSavedAt: null, downloadNoticeVisible: false });
     },
 
-    completeDownload() {
+    completeDownload(keepsValues = false) {
+      const { values } = get();
       get().clearAll();
-      set({ downloadNoticeVisible: true });
+      set({ downloadNoticeVisible: true, ...(keepsValues && { values }) });
     },
   };
 });
