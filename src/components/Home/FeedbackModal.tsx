@@ -26,6 +26,7 @@ const TOOL_OPTIONS = [
   { value: 'mail-generator', label: 'Japanese Email Generator (メール作成 AI)' },
   { value: 'shipping-calculator', label: 'Mercari Shipping Calculator (配送料金計算器)' },
   { value: 'korea-visa', label: 'Korea Visa Application Filler (韓国ビザ申請書 入力ツール)' },
+  { value: 'business-card', label: 'Business Card Maker (名刺作成ツール)' },
   { value: 'homepage', label: 'Homepage (ホームページ)' },
   { value: 'general', label: 'General Platform (プラットフォーム全般)' },
 ];

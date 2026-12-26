@@ -1,0 +1,1563 @@
+/*
+ * The business card tool. Everything here loads with this page only.
+ * Colours are the site's tokens (src/app/globals.css); the paper is white in
+ * both schemes, because the card is printed on white paper.
+ */
+/* view.ts keeps things in their place. A browser that does so too would hold on to what
+   comes after the tool, and move the tool instead */
+:root:has(.tool) {
+  overflow-anchor: none;
+}
+.tool {
+  --edge: 1rem;
+  --step: 150ms cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0 var(--edge) 2.5rem;
+}
+/* on a phone everything is one column, with the card on top */
+.column {
+  display: contents;
+}
+.beside {
+  order: -1;
+  min-width: 0;
+}
+.card {
+  margin-inline: calc(-1 * var(--edge));
+  scroll-margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .tool {
+    --edge: 1.5rem;
+    gap: 2.25rem;
+    padding-block: 2rem 3rem;
+  }
+  .card {
+    margin-inline: 0;
+  }
+}
+@media (min-width: 1024px) {
+  /* one goes down the left side, 1, 2, 3; the card stays beside what changes it */
+  .tool {
+    column-gap: 3rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .column {
+    display: grid;
+    gap: 2.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  /* as high as steps 1 and 2: the card goes no further down than they do, and never
+     lies on step 3. A sticky thing right in the grid would go down to the grid's end */
+  .beside {
+    order: 0;
+  }
+  .card {
+    position: sticky;
+    top: 0.5rem;
+  }
+  .file {
+    grid-column: 1 / -1;
+  }
+}
+
+/* a note for people who opened the page inside an app */
+.outside {
+  background: rgb(var(--c-warn-bg));
+  color: rgb(var(--c-warn));
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.outside a {
+  display: flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* a press was heard, and the page is not ready yet: early.ts */
+.early {
+  display: none;
+}
+.tool[data-early] .early {
+  position: fixed;
+  z-index: 2;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  border-radius: 6px;
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-panel));
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* ---- small parts */
+
+.wide {
+  width: 100%;
+}
+.link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 0.25rem;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--c-ink-3) / 0.6);
+  text-underline-offset: 0.22em;
+}
+.tag {
+  display: inline-block;
+  flex: none;
+  border: 1px solid rgb(var(--c-ink-3) / 0.6);
+  border-radius: 3px;
+  background: rgb(var(--c-panel));
+  color: rgb(var(--c-ink-3));
+  padding-inline: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+.hint {
+  color: rgb(var(--c-ink-3));
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  scroll-margin: 1rem;
+}
+.hint[data-warn] {
+  color: rgb(var(--c-warn));
+}
+.hint[data-done] {
+  color: rgb(var(--c-ok));
+}
+
+/* ---- step 1: the text */
+
+.head {
+  display: flex;
+  min-height: 2.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+}
+/* what the page says about the text is seen together with the name of the box and its links */
+.head + .hint {
+  scroll-margin-top: 3.5rem;
+}
+.wide + .early + .head {
+  margin-top: 0.5rem;
+}
+.name {
+  flex: 1 0 auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+/* the marks lie behind the text, in a copy of it that nobody sees; the copy gives the box its height */
+.text {
+  position: relative;
+  display: grid;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgb(var(--c-control));
+  border-radius: 4px;
+  background: rgb(var(--c-panel));
+  transition: border-color var(--step);
+}
+.text:has(textarea:focus-visible) {
+  border-color: rgb(var(--c-ink));
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: 1px;
+}
+.text textarea,
+.mirror,
+.example {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  line-break: anywhere;
+}
+.text textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  outline: none;
+  background: transparent;
+  color: rgb(var(--c-ink));
+}
+.text textarea::-webkit-scrollbar {
+  display: none;
+}
+/* an example, until there is something in the box: the browser knows that before the page does */
+.example {
+  color: rgb(var(--c-ink-3));
+  pointer-events: none;
+}
+.text textarea:not(:placeholder-shown) + .example {
+  display: none;
+}
+.mirror {
+  min-height: 9.25rem;
+  max-height: 19rem;
+  overflow: hidden;
+  color: transparent;
+}
+.mirror mark {
+  border-radius: 2px;
+  background: none;
+  color: transparent;
+  text-decoration: underline rgb(var(--c-sign)) 2px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.25em;
+  transition: background-color var(--step);
+}
+.mirror mark[data-is='left'] {
+  text-decoration: underline wavy rgb(var(--c-warn)) 1px;
+  text-underline-offset: 0.3em;
+}
+/* the card says something else here now */
+.mirror mark[data-is='old'] {
+  text-decoration: line-through rgb(var(--c-ink-2)) 1.5px;
+}
+.mirror mark[data-on] {
+  background: rgb(var(--c-sign) / 0.35);
+}
+.text .tag {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+}
+.head + .hint {
+  margin: -0.25rem 0 0.5rem;
+}
+
+/* one of several, as in: whose card, which sides */
+.options > legend {
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.options > label {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0.375rem 0.375rem 0;
+  cursor: pointer;
+}
+.options > label > span {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border: 1px solid rgb(var(--c-control));
+  border-radius: 4px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.options :focus-visible + span {
+  border-color: rgb(var(--c-ink));
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: 2px;
+}
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* lines that found no place on the card */
+.rest {
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  background: rgb(var(--c-warn-bg));
+  color: rgb(var(--c-warn));
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.rest .link {
+  margin-top: 0.25rem;
+  color: inherit;
+}
+.rest .pieces > li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.rest .pieces > li > span {
+  flex: 1;
+  min-width: 0;
+  color: rgb(var(--c-ink));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+/* its height, not its least height: Safari has a least height of its own for a choice */
+.pieces select,
+.countries {
+  flex: none;
+  width: 8.5rem;
+  height: 2.75rem;
+  border: 1px solid rgb(var(--c-control));
+  border-radius: 4px;
+  background: rgb(var(--c-panel));
+  color: rgb(var(--c-ink));
+  padding-inline: 0.5rem;
+  font-size: 1rem;
+}
+.examples {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 calc(-1 * var(--edge)) 0.75rem;
+  overflow-x: auto;
+  padding: 3px var(--edge);
+  scrollbar-width: none;
+}
+.examples > * {
+  flex: none;
+}
+.examples > span {
+  margin-right: 0.125rem;
+  color: rgb(var(--c-ink-3));
+  font-size: 0.875rem;
+}
+.examples > button {
+  padding-inline: 0.6875rem;
+}
+.countries {
+  width: auto;
+  max-width: 100%;
+  font-weight: 400;
+}
+
+/* one true sentence, and all of it under it */
+.promise {
+  color: rgb(var(--c-ink-3));
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  scroll-margin: 1rem;
+}
+.promise summary {
+  display: flex;
+  min-height: 2.75rem;
+  cursor: pointer;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  list-style: none;
+}
+.promise summary::-webkit-details-marker {
+  display: none;
+}
+/* beside the lock always, and beside the link as long as that leaves it some room */
+.promise summary > span:not(.more) {
+  flex: 1 1 min(14em, 100% - 2rem);
+  text-wrap: pretty;
+}
+/* each sentence in one piece, if there is room for it */
+.promise summary > span > span {
+  display: inline-block;
+}
+.more {
+  flex: none;
+  margin-left: auto;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--c-ink-3) / 0.6);
+  text-underline-offset: 0.22em;
+}
+.promise[open] .more {
+  text-decoration-color: transparent;
+}
+.promise > div,
+.promise > dl {
+  border-top: 1px solid rgb(var(--c-rule));
+  padding-block: 0.75rem;
+}
+.promise p + p,
+.promise p + ul,
+.promise ul + p {
+  margin-top: 0.625rem;
+}
+.promise li {
+  margin-left: 1.1em;
+  list-style: disc;
+}
+.promise dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.375rem 1rem;
+}
+.promise dt {
+  color: rgb(var(--c-ink-2));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- the card on its desk */
+
+/*
+ * The buttons over the card, the card and the bar under it fit into the window
+ * together, whatever its height: the paper takes what the others leave. Its
+ * height decides, and its width follows from its shape.
+ */
+.card {
+  --window: 100vh;
+  --tabs: 3.75rem;
+  /* a line, its field, and two lines of what is said about it */
+  --bar: 7rem;
+}
+@supports (height: 100svh) {
+  .card {
+    --window: 100svh;
+  }
+}
+@media (min-width: 1024px) {
+  /* a bar that has more to say than there is room for takes it from the desk */
+  .card,
+  .stage {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+  .card {
+    --tabs: 4.5rem;
+    max-height: calc(var(--window) - 1rem);
+  }
+}
+/* a phone held sideways, a small laptop with large letters */
+@media (min-width: 560px) and (max-height: 30rem) {
+  .card {
+    --tabs: 3.25rem;
+    --bar: 5.5rem;
+  }
+}
+.stage {
+  position: relative;
+  container-type: inline-size;
+}
+.tabs {
+  display: flex;
+  min-height: var(--tabs);
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.5rem;
+  padding: 0.25rem var(--edge);
+}
+.tabs > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.tabs button {
+  min-height: 2.75rem;
+  border: 1px solid rgb(var(--c-control));
+  border-radius: 4px;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (max-width: 339px) {
+  .tabs button {
+    padding-inline: 0.5rem;
+  }
+}
+.tabs button[aria-pressed='true'],
+.options :checked + span {
+  border-color: rgb(var(--c-ink));
+  color: rgb(var(--c-panel));
+}
+/* where one is: there is nothing to press, so it has no hover */
+.here {
+  background: rgb(var(--c-ink));
+  transition:
+    color var(--step),
+    border-color var(--step),
+    background-color var(--step);
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.875rem;
+}
+.desk {
+  /* above and below the paper together */
+  --air: 2.5rem;
+  /* for words under the paper */
+  --words: 0rem;
+  --paper: calc(min(33.75rem, 100cqw - 2 * var(--edge)) * 55 / 91);
+  --most: calc(var(--paper) + var(--air) + var(--words));
+  --room: calc(var(--window) - var(--tabs) - var(--bar) - 1rem);
+  --desk: clamp(9rem, var(--room), var(--most));
+  position: relative;
+  display: grid;
+  height: var(--desk);
+  min-height: 9rem;
+  flex: 0 1 auto;
+  place-items: center;
+  overflow: hidden;
+  background: rgb(var(--c-panel-4));
+  padding-bottom: var(--words);
+  container-type: size;
+}
+.desk[data-upright] {
+  --paper: 20rem;
+}
+.desk:has(> .key) {
+  --words: 1.25rem;
+}
+@media (min-width: 640px) {
+  /* one height for every shape, and nothing moves when the printer's lines come: 3 mm more
+     on every side, and the words about them */
+  .desk {
+    --air: 3.5rem;
+    --most: 26.25rem;
+    border-radius: 6px 6px 0 0;
+  }
+  .desk:has(> .key) {
+    --air: 5.8rem;
+    --words: 0rem;
+  }
+  .desk[data-upright] {
+    --paper: 21.25rem;
+  }
+  .desk[data-upright]:has(> .key) {
+    --air: 5rem;
+  }
+}
+@media (min-width: 560px) and (max-height: 30rem) {
+  .desk {
+    --air: 1.5rem;
+  }
+  .desk:has(> .key),
+  .desk[data-upright]:has(> .key) {
+    --air: 2.5rem;
+    --words: 1.25rem;
+  }
+}
+.paper {
+  position: relative;
+  height: min(var(--paper), 100cqh - var(--air));
+  overflow: hidden;
+  background: #fff;
+  /* the one thing on the page that is an object, and no sign */
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.1),
+    0 8px 20px -8px rgb(0 0 0 / 0.25);
+}
+/* with the lines of the printer it is a sheet that is still to be cut */
+.paper[data-guide] {
+  overflow: visible;
+  box-shadow: none;
+}
+/* not what the text says any more, and the new card can't come */
+.paper[data-old] {
+  opacity: 0.4;
+}
+.paper > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+/* the printer's two lines: magenta and cyan, as in every template of a print shop */
+.guide > * {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.guide > [data-cut] {
+  stroke: #e0245e;
+  stroke-width: 1.5px;
+}
+.guide > [data-safe] {
+  stroke: #0a84c6;
+  stroke-width: 1.25px;
+  stroke-dasharray: 5 4;
+}
+.key {
+  position: absolute;
+  inset: auto 0 0.375rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.key > span::before {
+  display: inline-block;
+  width: 1rem;
+  margin-right: 0.375rem;
+  border-top: 2px solid #e0245e;
+  content: '';
+  vertical-align: middle;
+}
+.key > [data-safe]::before {
+  border-top: 2px dashed #0a84c6;
+}
+
+/* every line of the card can be chosen; the finger may land a little beside it */
+.line {
+  position: absolute;
+  margin: -0.25rem;
+  padding: 0.25rem;
+  box-sizing: content-box;
+  border-radius: 2px;
+  transition: background-color var(--step);
+}
+.guesses {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.guesses > path {
+  fill: none;
+  stroke: #9a4600;
+  stroke-dasharray: 4 3;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.guesses > [data-on-colour] {
+  stroke: #fff;
+}
+.line[aria-pressed='true'] {
+  outline: 2px solid #0b0b0b;
+  outline-offset: -2px;
+  background: rgb(255 204 0 / 0.35);
+  mix-blend-mode: multiply;
+}
+.line[data-on-colour][aria-pressed='true'] {
+  outline-color: #fff;
+  background: rgb(255 255 255 / 0.18);
+  mix-blend-mode: normal;
+}
+.line:focus-visible {
+  outline: 2px solid #0b0b0b;
+  outline-offset: 2px;
+}
+.line[data-on-colour]:focus-visible {
+  outline-color: #fff;
+}
+
+/* what isn't there yet, in the page's letters and not in the card's */
+.gaps {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.375rem;
+  overflow: hidden;
+  container-type: size;
+}
+.gaps > button {
+  display: flex;
+  max-width: 100%;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1.5px dashed #7e8288;
+  border-radius: 4px;
+  background: #fff;
+  color: #4a4d52;
+  padding: 0.125rem 0.5rem 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: left;
+  transition: border-color var(--step);
+}
+.gaps > button[aria-pressed='true'] {
+  border-color: #0b0b0b;
+  color: #0b0b0b;
+}
+.gaps > button:focus-visible {
+  outline: 2px solid #0b0b0b;
+  outline-offset: -2px;
+}
+/* as many as there is room for; the list in step 3 has them all */
+@container (max-height: 6rem) {
+  .gaps > button:nth-child(n + 3) {
+    display: none;
+  }
+}
+@container (max-height: 4rem) {
+  .gaps > button:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+.waiting {
+  position: absolute;
+  color: #4a4d52;
+  font-size: 0.875rem;
+}
+.waiting[data-small] {
+  inset: auto 0 0.25rem;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.75rem;
+  text-align: center;
+}
+.trouble {
+  position: absolute;
+  inset: auto var(--edge) 1rem;
+  display: flex;
+  max-width: 33.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline: auto;
+  border-radius: 6px;
+  background: rgb(var(--c-danger-bg));
+  color: rgb(var(--c-danger));
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.trouble p {
+  flex: 1 1 14rem;
+}
+
+@media (min-width: 640px) {
+  .tabs {
+    padding-inline: 0;
+  }
+}
+
+/* ---- the bar under the card */
+
+.bar {
+  display: flex;
+  min-height: 4rem;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  border-block: 1px solid rgb(var(--c-rule));
+  background: rgb(var(--c-panel));
+  padding: 0.5rem var(--edge);
+}
+.bar[data-blank] {
+  display: none;
+}
+.say {
+  flex: 1 1 10rem;
+  color: rgb(var(--c-ink-3));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+/* a question, or what is in the way, takes the place of the hint */
+.next {
+  position: relative;
+  flex: 1 1 10rem;
+  padding-left: 1.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.next[data-tone='ask'] {
+  color: rgb(var(--c-warn));
+}
+.next[data-tone='stop'] {
+  color: rgb(var(--c-danger));
+}
+.next > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.bar > .ways {
+  width: 100%;
+  margin-block: 0.25rem;
+}
+.hidden {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+}
+/* the name of the line is the way to another line: a select lies over it */
+.picker {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.picker > span {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid rgb(var(--c-ink));
+  border-radius: 4px;
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-panel));
+  padding-inline: 0.75rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    border-color var(--step),
+    background-color var(--step);
+}
+.picker[data-idle] > span {
+  border-color: rgb(var(--c-control));
+  background: rgb(var(--c-panel));
+  color: rgb(var(--c-ink));
+  font-weight: 500;
+}
+.picker > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+  opacity: 0;
+  font-size: 1rem;
+}
+.picker:has(:focus-visible) > span {
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: 2px;
+}
+/* on a phone the field has a row of its own, below the line's name and what to do with it */
+.inputs {
+  display: contents;
+}
+.acts {
+  display: flex;
+  flex: none;
+  flex-direction: row-reverse;
+  gap: 0.625rem;
+  margin-left: auto;
+}
+.inputs > span {
+  display: flex;
+  order: 1;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* two ways to the same line: each says what it is */
+.inputs label {
+  flex: none;
+  width: 4.25rem;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.8125rem;
+}
+.inputs input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 2.75rem;
+  border: 1px solid rgb(var(--c-control));
+  border-radius: 4px;
+  background: rgb(var(--c-panel));
+  color: rgb(var(--c-ink));
+  padding-inline: 0.75rem;
+  font-size: 1rem;
+  transition: border-color var(--step);
+}
+.inputs input:focus-visible {
+  border-color: rgb(var(--c-ink));
+  outline-offset: 1px;
+}
+.inputs input::placeholder {
+  color: rgb(var(--c-ink-3));
+}
+.inputs:not([data-two]) > [data-part='zip'] {
+  order: 0;
+  flex: none;
+  width: 6.5rem;
+}
+.done {
+  flex: none;
+  min-height: 2.75rem;
+  border: 1px solid rgb(var(--c-rule-strong) / 0.8);
+  border-radius: 4px;
+  padding-inline: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.note {
+  order: 2;
+  width: 100%;
+  color: rgb(var(--c-ink-3));
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.note[data-warn] {
+  color: rgb(var(--c-warn));
+}
+
+@media (min-width: 640px) {
+  .bar {
+    min-height: 4.5rem;
+    border: 1px solid rgb(var(--c-rule));
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    padding-inline: 0.75rem;
+  }
+  .inputs {
+    display: flex;
+    flex: 1 1 14rem;
+    gap: 0.375rem;
+  }
+  .inputs > span {
+    flex: 1 1 0;
+  }
+  .inputs[data-two] {
+    order: 1;
+    flex-basis: 100%;
+    gap: 0.75rem;
+  }
+  .inputs[data-two] label {
+    width: auto;
+  }
+  .acts {
+    flex-direction: row;
+  }
+}
+@media (min-width: 1024px) {
+  .bar[data-blank] {
+    display: flex;
+  }
+}
+
+/* ---- step 2: shapes and colours */
+
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem;
+}
+.shape {
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.shape:has(:checked) {
+  font-weight: 700;
+}
+.tile {
+  --tile: 5.5rem;
+  display: grid;
+  height: var(--tile);
+  margin-bottom: 0.25rem;
+  place-items: center;
+  border: 2.5px solid transparent;
+  border-radius: 4px;
+  background: rgb(var(--c-panel-4));
+  transition: border-color var(--step);
+}
+.shape:has(:checked) .tile {
+  border-color: rgb(var(--c-ink));
+}
+.shape:has(:focus-visible) .tile {
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: 2px;
+}
+/* in a wide tile its height is what counts */
+.small {
+  display: block;
+  width: min(82%, (var(--tile, 100rem) - 1.25rem) * 91 / 55);
+  aspect-ratio: 91 / 55;
+  overflow: hidden;
+  background: #fff;
+}
+.small[data-upright] {
+  width: auto;
+  height: calc(var(--tile) - 0.75rem);
+  aspect-ratio: 55 / 91;
+}
+.small > img,
+.picture > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.picture {
+  display: block;
+}
+/* on the desk the picture is held by its insets instead, 3 mm past the paper */
+.small > .picture {
+  height: 100%;
+}
+.shapes + .hint {
+  margin-top: 0.5rem;
+}
+.inks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0.875rem;
+}
+.inks label {
+  cursor: pointer;
+}
+.auto {
+  flex: none;
+}
+.ink {
+  max-width: 2.875rem;
+  flex: 1 1 2.125rem;
+}
+.ink > span:not(:last-child),
+.auto > span {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  border: 2.5px solid transparent;
+  border-radius: 4px;
+  transition: border-color var(--step);
+}
+.ink > span:not(:last-child)::before {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid rgb(var(--c-ink) / 0.35);
+  border-radius: 3px;
+  background: var(--own);
+  content: '';
+}
+.auto > span {
+  padding-inline: 0.6875rem;
+  font-size: 0.875rem;
+}
+.inks :checked + span {
+  border-color: rgb(var(--c-ink));
+  font-weight: 700;
+}
+.inks :focus-visible + span {
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .tile {
+    --tile: 6.5rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .shapes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* ---- step 3: what will be printed, line by line, and the file */
+
+.file .options {
+  margin-bottom: 0.625rem;
+}
+.both {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.both > button {
+  min-width: 0;
+  flex: 0 1 calc(50% - 0.25rem);
+  border: 2.5px solid transparent;
+  border-radius: 4px;
+  background: rgb(var(--c-panel-4));
+  padding: 0.625rem 0.375rem 0.25rem;
+  font-size: 0.75rem;
+  transition: border-color var(--step);
+}
+.both .small {
+  width: 88%;
+  margin: 0 auto 0.375rem;
+}
+.both .small[data-upright] {
+  width: min(100%, 7rem * 55 / 91);
+  height: auto;
+}
+.how {
+  margin-bottom: 0.625rem;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.how > span {
+  display: block;
+}
+
+/* the name of a line, what the front says, and under it the back */
+.proof {
+  margin-bottom: 1rem;
+  border-top: 1px solid rgb(var(--c-rule));
+}
+.proof > li {
+  display: grid;
+  column-gap: 0.75rem;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  border-bottom: 1px solid rgb(var(--c-rule));
+  padding-block: 0.3125rem;
+}
+.proof > li > :not(.label) {
+  grid-column: 2;
+}
+.proof > [data-whole] > :not(.label) {
+  grid-column: 1 / -1;
+}
+.label {
+  grid-row: 1;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.8125rem;
+  line-height: 2.25rem;
+}
+[data-warn] > .label {
+  color: inherit;
+}
+/* beside a side with two lines the words begin at the top: a button would put them in the middle */
+.cell {
+  display: grid;
+  align-items: start;
+}
+.said,
+.plain {
+  min-height: 2.25rem;
+  padding-block: 0.375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* the tint under a finger or a pointer reaches a little further than the words */
+.said {
+  margin-inline: -0.375rem;
+  border-radius: 4px;
+  padding-inline: 0.375rem;
+  text-align: left;
+  transition: background-color var(--step);
+}
+.said:active {
+  background: rgb(var(--c-ink) / 0.12);
+}
+.number {
+  white-space: nowrap;
+}
+[data-side='back'] > .said,
+[data-side='back'] > .plain {
+  padding-top: 0;
+  color: rgb(var(--c-ink-2));
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+/* the same broken line as on the card: this English was made here */
+.said[data-guess] > span:first-child {
+  text-decoration: underline dashed rgb(var(--c-control)) 1px;
+  text-underline-offset: 0.28em;
+}
+/* what a side doesn't say, and beside it, or below if there is no room, the way to change that */
+.absent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  color: rgb(var(--c-ink-3));
+  font-size: 0.875rem;
+}
+.dash {
+  display: none;
+  color: rgb(var(--c-ink-3));
+  line-height: 2.25rem;
+}
+.ask {
+  padding-bottom: 0.5rem;
+  font-size: 0.9375rem;
+}
+.cell:has(> .absent) + .ask {
+  margin-top: 0.25rem;
+}
+/* on one line with the name of its row */
+.label + .ask {
+  margin-top: 0.4rem;
+}
+.ask > p {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-bottom: 0.375rem;
+  line-height: 1.5;
+}
+.ask > p > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  margin-top: 0.15rem;
+}
+.ask[data-tone='tip'] svg {
+  color: rgb(var(--c-ink-3));
+}
+.proof > [data-warn],
+.absent[data-warn],
+.ask[data-tone='ask'] {
+  color: rgb(var(--c-warn));
+}
+.ask[data-tone='stop'] {
+  color: rgb(var(--c-danger));
+}
+/* a line ends between two facts, or after a comma */
+.ask small,
+.fine small,
+.next small {
+  display: block;
+  color: rgb(var(--c-ink-3));
+  font-size: 0.8125rem;
+  font-weight: 400;
+  word-break: keep-all;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.ways > button {
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding-block: 0.25rem;
+  text-align: left;
+}
+/* what the card says until somebody answers */
+.ways > [data-now] {
+  border-color: rgb(var(--c-ink));
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink));
+}
+/*
+ * What is on no line: a short piece has its choice beside it, a long one below.
+ * The box is higher than a line of words and reaches 2px past it on both sides.
+ * From there on 6px are its own, whatever comes next: words, a box, or a line.
+ */
+.proof > [data-row='rest'] {
+  padding-block: 0.5rem;
+}
+.proof .pieces > li + li {
+  margin-top: 1rem;
+}
+.proof .pieces > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.125rem 0.75rem;
+}
+.proof .pieces > li > span {
+  padding-block: 0.375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* as wide as its longest words */
+.proof .pieces select {
+  width: auto;
+  height: 2.5rem;
+  margin-block: -0.125rem;
+}
+.proof .pieces + .link {
+  margin-top: 0.5rem;
+}
+
+.fine {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-left: 1.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.fine > svg {
+  position: absolute;
+  top: 0.125rem;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: rgb(var(--c-ok));
+}
+.files {
+  display: grid;
+  gap: 0.5rem;
+}
+.files > [aria-disabled] {
+  border-color: rgb(var(--c-control));
+  color: rgb(var(--c-ink-3));
+}
+.files + .hint {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+}
+/* the name of a file, and the sentence before it, in one piece */
+.got > span {
+  display: inline-block;
+}
+.hint + div > .wide {
+  margin-top: 0.75rem;
+}
+/* what happened to the file, and then the shop's rules */
+.rules {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 1023px) {
+  /* a button on each side, one under the other */
+  .cell:has(> .absent) + .cell > .absent {
+    margin-top: 0.375rem;
+  }
+}
+@media (min-width: 1024px) {
+  .sheet {
+    display: flex;
+    flex-direction: column;
+  }
+  /* both sides beside each other, each under its picture; one side alone has the whole width */
+  .how {
+    order: -1;
+  }
+  .sheet:not([data-two]) .both {
+    display: none;
+  }
+  .both,
+  .proof[data-two] > li {
+    display: grid;
+    column-gap: 1.5rem;
+    grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .both {
+    margin-bottom: 0;
+    border-top: 1px solid rgb(var(--c-rule));
+    padding-block: 1rem 0.625rem;
+  }
+  .both > button {
+    width: fit-content;
+    margin: -2.5px;
+    background: none;
+    color: rgb(var(--c-ink-2));
+    padding: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-align: left;
+  }
+  .both > :first-child {
+    grid-column: 2;
+  }
+  .both .small {
+    width: 15rem;
+    max-width: 100%;
+    margin: 0 0 0.5rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+  }
+  .both .small[data-upright] {
+    width: 7rem;
+  }
+  .proof > li {
+    column-gap: 1.5rem;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+  .proof[data-two] > li > :not(.label) {
+    grid-column: 2 / -1;
+  }
+  .proof[data-two] > li > [data-side='front'] {
+    grid-column: 2;
+  }
+  .proof[data-two] > li > [data-side='back'] {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  [data-side='back'] > .said,
+  [data-side='back'] > .plain {
+    padding-top: 0.375rem;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .dash {
+    display: block;
+  }
+  /* rows of one height: a button beside the words reaches into the padding */
+  .absent {
+    margin-block: -0.125rem;
+  }
+  .proof[data-two] .pieces > li {
+    display: grid;
+    align-items: start;
+    column-gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  /* what the print shop asks for, and beside it what one gets */
+  .last {
+    display: grid;
+    column-gap: 3rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+  }
+  .last > :nth-child(2) {
+    grid-row: 1 / -1;
+    grid-column: 2;
+  }
+  .hint + div > .wide,
+  .rules {
+    margin-top: 0;
+  }
+}
+
+/*
+ * ---- one step of colour (DESIGN.md)
+ * Most controls wear the site's step classes. These are the ones whose colour
+ * lies on another element than the one under the pointer, and the paper's own.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .shape:hover input:not(:checked) + .tile,
+  .inks label:hover input:not(:checked) + span,
+  .both > button:hover {
+    border-color: rgb(var(--c-control));
+  }
+  .said:hover {
+    background: rgb(var(--c-ink) / 0.06);
+  }
+  .picker[data-idle]:hover > span {
+    border-color: rgb(var(--c-ink));
+  }
+  .picker:not([data-idle]):hover > span {
+    background: rgb(var(--c-ink) / 0.85);
+  }
+  .text:hover,
+  .pieces select:hover,
+  .countries:hover,
+  .inputs input:hover {
+    border-color: rgb(var(--c-ink-2));
+  }
+  .gaps > button:hover {
+    border-color: #0b0b0b;
+  }
+  .promise:not([open]) summary:hover .more {
+    text-decoration-color: currentcolor;
+  }
+  .line:hover:not([aria-pressed='true']) {
+    background: rgb(11 11 11 / 0.08);
+  }
+  .line[data-on-colour]:hover:not([aria-pressed='true']) {
+    background: rgb(255 255 255 / 0.16);
+  }
+}
+.picker[data-idle]:active > span {
+  border-color: rgb(var(--c-ink));
+  background: rgb(var(--c-panel-3));
+}
+.line:active:not([aria-pressed='true']) {
+  background: rgb(11 11 11 / 0.12);
+}
+.line[data-on-colour]:active:not([aria-pressed='true']) {
+  background: rgb(255 255 255 / 0.24);
+}
+
+/* ---- words on their way from the text to the card */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.layer > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 3px;
+  background: rgb(var(--c-sign));
+  color: rgb(var(--c-sign-ink));
+  padding-inline: 0.3125rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+  transform-origin: 0 0;
+  white-space: nowrap;
+}
+
+/*
+ * ---- high contrast
+ * The system takes every colour away. What says that something is chosen gets one
+ * of its own, and the colours one chooses from stay what they are.
+ */
+@media (forced-colors: active) {
+  .here,
+  .tabs button[aria-pressed='true'],
+  .picker:not([data-idle]) > span {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .tile,
+  .inks label > span:not(:last-child),
+  .auto > span {
+    border-color: Canvas;
+  }
+  .shape:has(:checked) .tile,
+  .inks label > :checked + span:not(:last-child),
+  .auto > :checked + span,
+  .ways > [data-now] {
+    border-color: Highlight;
+  }
+  .mirror {
+    forced-color-adjust: none;
+  }
+  .mirror mark {
+    text-decoration-color: CanvasText;
+  }
+  /* buttons whose colour is all that makes them one */
+  .wide {
+    border: 1px solid ButtonBorder;
+  }
+  .ink > span:not(:last-child)::before,
+  .paper,
+  .small {
+    forced-color-adjust: none;
+  }
+  .line[aria-pressed='true'] {
+    outline-color: Highlight;
+  }
+}

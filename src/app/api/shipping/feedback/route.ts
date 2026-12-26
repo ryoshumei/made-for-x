@@ -3,6 +3,7 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
+// Submit only: there is no way to read feedback back out, because the texts are visitors' own
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -50,38 +51,6 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error('Error submitting feedback:', error);
-
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
-  }
-}
-
-// GET method to retrieve feedback (optional, for admin purposes)
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const limit = parseInt(searchParams.get('limit') || '50');
-    const offset = parseInt(searchParams.get('offset') || '0');
-
-    const feedbacks = await prisma.shippingFeedback.findMany({
-      orderBy: {
-        createdAt: 'desc',
-      },
-      take: Math.min(limit, 100), // Maximum 100 items
-      skip: offset,
-    });
-
-    const total = await prisma.shippingFeedback.count();
-
-    return NextResponse.json({
-      feedbacks,
-      total,
-      limit,
-      offset,
-    });
-  } catch (error) {
-    console.error('Error fetching feedback:', error);
 
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   } finally {

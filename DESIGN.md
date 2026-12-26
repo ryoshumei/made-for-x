@@ -281,7 +281,7 @@ Dark mode is the same terminal at night: the frame turns fully black, the ground
 - One yellow page sign opens every page: pictogram square, Japanese title, English line, one-sentence lead.
 - Gate-number step markers that flip like a split-flap board when their state changes.
 - Exactly one lit (yellow) button on screen at a time.
-- Flat: tone and hairlines, zero shadows.
+- Flat: tone and hairlines, no shadows. The one exception is the business card, which is an object and no sign.
 - Pictograms and numbers sit in squares.
 - Japanese first, English second, in one font stack.
 - Light and dark come from the same tokens; the yellow never changes.
@@ -411,13 +411,15 @@ State changes that are not hover (a step marker flipping, a fold-out's chevron t
 
 ## Elevation & Depth
 
-Flat. The build has no box-shadows at all. Depth comes from three things: tone (ground, then panel, then tray), 1px hairlines, and the two lit planes, yellow sign and black frame. The only overlay is the dialog, which sits over a 60% black scrim and rises 4px as it fades in.
+Flat. Nothing that belongs to the site has a box-shadow. Depth comes from three things: tone (ground, then panel, then tray), 1px hairlines, and the two lit planes, yellow sign and black frame. The only overlay is the dialog, which sits over a 60% black scrim and rises 4px as it fades in.
 
 Keyboard focus is a 2px solid outline at a 2px offset: black on light surfaces and on yellow, yellow on the black frame and on dark grounds. Fields use a 1px offset and also darken their border.
 
 ### Named Rules
 
 **The Flat Plate Rule.** No drop shadows and no blur. A sign is a printed plate; hierarchy comes from yellow, black and hairlines. Why: shadows make cards float, and this layout is ruled, not stacked.
+
+**The One Object Exception.** The business card in the preview is a picture of a piece of paper, so it lies on its desk with a soft shadow (`0 1px 2px` at 10% black and `0 8px 20px -8px` at 25%). It is the only shadow of the site. With the printer's lines on, it is a sheet that is still to be cut, and the shadow is gone.
 
 ## Shapes
 
@@ -463,7 +465,7 @@ Confident and plain: a filled plate with a clear label and nothing else.
 
 ### Navigation
 
-- **Header (the frame):** Frame Black, 56px tall (64px from 640px), the mark on the left ("Made for X" appears beside it from 640px), the three tools on the right. There is no menu button: three short links fit on a phone. Links are 14px semibold Frame Grey, 40px tall (15px and 44px from 640px); hover and focus add a 10% white fill (15% pressed) and the text stays as it is; the current tool is lit Sign Yellow with Sign Black text.
+- **Header (the frame):** Frame Black, 56px tall (64px from 640px), the mark on the left ("Made for X" appears beside it from 640px), the tools on the right. There is no menu button: four short links fit on a phone, where メール作成 and 名刺作成 lose their ending (`navRest` in `tools.ts`). When somebody has set very large letters, the links take a second row and the frame grows with them; nothing scrolls sideways and nothing is cut off. Links are 14px semibold Frame Grey, 40px tall (15px and 44px from 640px); hover and focus add a 10% white fill (15% pressed) and the text stays as it is; the current tool is lit Sign Yellow with Sign Black text.
 - **Mode tabs (on the page sign):** three equal tabs (メール作成, 返信作成, チャット作成), 44px tall with a 1px black outline at 70%; the current tab inverts to black with yellow text. Their icons appear from 640px.
 - **Footer:** the frame again: the mark, one line of description, tool links in Frame Grey with no underline at rest, whose underline appears in Frame Grey on hover and focus, a seam, and the legal line.
 
@@ -474,7 +476,7 @@ The yellow band every page opens with, edge to edge: a pictogram square (48px on
 ### Step Marker
 
 - **Shape:** a gate-number square beside the step title: 48px with 28px numerals on phones, 72px with Monument numerals from 640px.
-- **States:** current is Sign Yellow with a black numeral; done is solid Ink with a check; not reached is a 2px Receded Grey outline at 50% with the numeral and title in Receded Grey. An optional step the visitor skips goes back to "not reached" instead of showing a check.
+- **States:** current is Sign Yellow with a black numeral; done is solid Ink with a check; open (it can be done already, though another step is lit) is a 2px Ink outline with the numeral and title in Ink; not reached is a 2px Receded Grey outline at 50% with the numeral and title in Receded Grey. An optional step the visitor skips goes back to "not reached" instead of showing a check.
 - **Motion:** a state change re-mounts the face so it flips once (220ms, rotating from 90° to flat under a 400px perspective, easing cubic-bezier(0.16, 1, 0.3, 1)). With reduced motion it simply changes.
 
 ### Answer Sign
@@ -484,6 +486,17 @@ When a tool computes one best answer, the answer leads the results as a small ye
 ### Tool Bands
 
 The home page and the 404 list every tool as a band on the yellow sign: a 2px black outline, a pictogram square, the name, the English name, one line of what it does, and a black arrow square. Hover and focus deepen the band's yellow one step (Deep Sign Yellow), pressed one more (Pressed Sign Yellow); the squares, the text and the arrow stay exactly as they are.
+
+### The Card on Its Desk
+
+The business card is shown at up to 540px on a desk of Pressed Grey, with no border and the site's only shadow (The One Object Exception). Paper is `#fff` in light and dark alike: the card is printed on white paper, so the page shows it the way it will look. For the same reason everything drawn on the paper keeps its colour in dark mode.
+
+- **Place:** from 1024px the desk stays beside steps 1 and 2 while they scroll, and step 3 runs below the two at full width. The buttons for the side, the card and the field of the chosen line always fit into the window together: in a low window, or on a phone held sideways, the card gets smaller. Below 1024px everything is one column, with the desk on top.
+- **Lines:** every line of the card is a button. Hover lays 8% black over it, a press 12%; the chosen one gets a 2px black outline and a pale yellow wash (white on a coloured field). The bar under the desk holds its field and never moves the desk.
+- **Guesses:** English the tool wrote by itself has a broken amber line under it until somebody confirms it.
+- **Printer's lines:** the cutting line is magenta and the safe area cyan, the two colours print shops use in their templates. They are the only literal colours besides the paper and what is drawn on it, and they appear only while 切る線 is on.
+- **Marks in the text:** what was read from the signature is underlined in Sign Yellow, what was not in wavy Caution Amber; choosing a line of the card washes its words in the text.
+- **Motion:** after pasting, each word flies from the text to its line; changing the shape moves every line from its old place to its new one; the card turns over between its sides. Nothing waits for these, and with reduced motion there are none.
 
 ### Progress Board
 
@@ -519,7 +532,7 @@ A bottom sheet on phones (6px top corners) and a centred panel up to 32rem on de
 
 ### Don't:
 
-- **Don't** use drop shadows, blur or floating cards.
+- **Don't** use drop shadows, blur or floating cards. The business card on its desk is the one exception.
 - **Don't** animate a hover beyond one colour step: no sliding arrows, no growing or lifting, no inverting a whole card, and no part inside a control changing on its own.
 - **Don't** use yellow for warnings, notification badges or decoration; warnings are amber.
 - **Don't** put pictograms or step numbers in circles or pills.
