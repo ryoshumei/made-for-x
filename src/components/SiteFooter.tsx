@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import PoweredBy from '@/components/PoweredBy';
 import { TOOLS } from '@/components/ui/tools';
-import { UI_CONSTANTS } from '@/config/models';
 
 export default function SiteFooter() {
   return (
@@ -46,7 +46,8 @@ export default function SiteFooter() {
         </div>
 
         <p className="mt-10 border-t border-frame-rule pt-5 text-xs leading-relaxed text-frame-ink-2">
-          © 2025 madeforx.com All Rights Reserved. Powered by {UI_CONSTANTS.MODEL_DISPLAY_NAME}
+          © 2025 madeforx.com All Rights Reserved.
+          <PoweredBy />
         </p>
       </div>
     </footer>
