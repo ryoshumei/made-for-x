@@ -3,7 +3,7 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-// POST method to submit general feedback
+// Submit only: there is no way to read feedback back out, because the texts are visitors' own
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -47,47 +47,6 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error submitting feedback:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
-}
-
-// GET method to retrieve feedback (optional, for admin purposes)
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const limit = parseInt(searchParams.get('limit') || '50');
-    const offset = parseInt(searchParams.get('offset') || '0');
-
-    // Validate pagination parameters
-    const validLimit = Math.min(Math.max(1, limit), 100); // Max 100 items per request
-    const validOffset = Math.max(0, offset);
-
-    const feedbacks = await prisma.generalFeedback.findMany({
-      take: validLimit,
-      skip: validOffset,
-      orderBy: {
-        createdAt: 'desc',
-      },
-      select: {
-        id: true,
-        feedbackTypes: true,
-        toolFeedback: true,
-        customFeedback: true,
-        createdAt: true,
-        // Exclude sensitive information like IP and userAgent from public API
-      },
-    });
-
-    return NextResponse.json({
-      feedbacks,
-      pagination: {
-        limit: validLimit,
-        offset: validOffset,
-        count: feedbacks.length,
-      },
-    });
-  } catch (error) {
-    console.error('Error fetching feedback:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

@@ -3,7 +3,7 @@
  */
 
 import { NextRequest } from 'next/server';
-import { POST, GET } from '../route';
+import * as route from '../route';
 import { PrismaClient } from '@prisma/client';
 
 // Mock Prisma. Every PrismaClient instance must share the SAME model object:
@@ -13,8 +13,6 @@ import { PrismaClient } from '@prisma/client';
 jest.mock('@prisma/client', () => {
   const mockShippingFeedback = {
     create: jest.fn(),
-    findMany: jest.fn(),
-    count: jest.fn(),
   };
   return {
     PrismaClient: jest.fn().mockImplementation(() => ({
@@ -24,6 +22,7 @@ jest.mock('@prisma/client', () => {
   };
 });
 
+const { POST } = route;
 const mockPrisma = new PrismaClient() as jest.Mocked<PrismaClient>;
 
 describe('/api/shipping/feedback', () => {
@@ -183,81 +182,8 @@ describe('/api/shipping/feedback', () => {
     });
   });
 
-  describe('GET', () => {
-    it('returns feedback list with default pagination', async () => {
-      const mockFeedbacks = [
-        { id: 1, userDimensions: {}, feedbackTypes: {}, createdAt: new Date() },
-        { id: 2, userDimensions: {}, feedbackTypes: {}, createdAt: new Date() },
-      ];
-
-      (mockPrisma.shippingFeedback.findMany as jest.Mock).mockResolvedValue(mockFeedbacks);
-      (mockPrisma.shippingFeedback.count as jest.Mock).mockResolvedValue(2);
-
-      const request = new NextRequest('http://localhost:3000/api/shipping/feedback');
-      const response = await GET(request);
-      const data = await response.json();
-
-      expect(response.status).toBe(200);
-      // Dates come back JSON-serialized as ISO strings
-      expect(data.feedbacks).toEqual(
-        mockFeedbacks.map((f) => ({ ...f, createdAt: f.createdAt.toISOString() }))
-      );
-      expect(data.total).toBe(2);
-      expect(data.limit).toBe(50);
-      expect(data.offset).toBe(0);
-      expect(mockPrisma.shippingFeedback.findMany).toHaveBeenCalledWith({
-        orderBy: { createdAt: 'desc' },
-        take: 50,
-        skip: 0,
-      });
-    });
-
-    it('applies custom pagination parameters', async () => {
-      const mockFeedbacks = [
-        { id: 1, userDimensions: {}, feedbackTypes: {}, createdAt: new Date() },
-      ];
-
-      (mockPrisma.shippingFeedback.findMany as jest.Mock).mockResolvedValue(mockFeedbacks);
-      (mockPrisma.shippingFeedback.count as jest.Mock).mockResolvedValue(1);
-
-      const request = new NextRequest(
-        'http://localhost:3000/api/shipping/feedback?limit=10&offset=20'
-      );
-      const response = await GET(request);
-      const data = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(data.limit).toBe(10);
-      expect(data.offset).toBe(20);
-      expect(mockPrisma.shippingFeedback.findMany).toHaveBeenCalledWith({
-        orderBy: { createdAt: 'desc' },
-        take: 10,
-        skip: 20,
-      });
-    });
-
-    it('limits maximum items to 100', async () => {
-      const request = new NextRequest('http://localhost:3000/api/shipping/feedback?limit=200');
-      await GET(request);
-
-      expect(mockPrisma.shippingFeedback.findMany).toHaveBeenCalledWith({
-        orderBy: { createdAt: 'desc' },
-        take: 100, // Should be capped at 100
-        skip: 0,
-      });
-    });
-
-    it('handles database errors in GET', async () => {
-      (mockPrisma.shippingFeedback.findMany as jest.Mock).mockRejectedValue(
-        new Error('Database error')
-      );
-
-      const request = new NextRequest('http://localhost:3000/api/shipping/feedback');
-      const response = await GET(request);
-      const data = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(data.error).toBe('Internal server error');
-    });
+  it('gives nobody what others have written', () => {
+    // Next.js answers every method that isn't here with 405
+    expect(Object.keys(route)).toEqual(['POST']);
   });
 });
